@@ -62,12 +62,29 @@
                     </ul>
                 </div>
 
-                <div>
+                <div class="category">
                     <h3>商品特色</h3>
-                    <label><input type="checkbox">無麩質</label>
-                    <label><input type="checkbox">減糖</label>
-                    <label><input type="checkbox">季節限定</label>
-                    <label><input type="checkbox">人氣推薦</label>
+                    <label><input type="checkbox" name="feature" value="gluten_free">無麩質</label>
+                    <label><input type="checkbox" name="feature" value="low_sugar">減糖</label>
+                    <label><input type="checkbox" name="feature" value="season">季節限定</label>
+                    <label><input type="checkbox" name="feature" value="popular">人氣推薦</label>
+                </div>
+
+                <div class="category">
+                    <h3>口味</h3>
+                    <label><input type="checkbox" name="favor" value="strawberry">草莓</label>
+                    <label><input type="checkbox" name="favor" value="matcha">抹茶</label>
+                    <label><input type="checkbox" name="favor" value="tea">焙茶/伯爵</label>
+                    <label><input type="checkbox" name="favor" value="chocolate">巧克力</label>
+                </div>
+
+                <div class="category">
+                    <h3>商品價格</h3>
+                    <label><input type="radio" name="price" value="0-500">$0~500</label>
+                    <label><input type="radio" name="price" value="501-1000">$500~1000</label>
+                    <label><input type="radio" name="price" value="1000up">$1000以上</label>
+
+                    <button class="clear_choose">清除篩選</button>
                 </div>
 
             </aside>
