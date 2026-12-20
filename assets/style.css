@@ -408,3 +408,213 @@ button.clear_choose:hover {
     color: white;
     background-color: #C77F5A;
 }
+
+/* 購物車（填寫資訊區塊） */
+.order_info {
+    max-width: 850px;
+    margin: 45px auto;
+    padding: 30px 40px;
+    background-color: #FFF9F2;
+    border: 2px solid #B89578;
+    border-radius: 18px;
+}
+
+.order_info h2 {
+    margin: 0 0 25px;
+    padding-bottom: 15px;
+    color: #684F3D;
+    font-size: 25px;
+    text-align: center;
+    border-bottom: 1px solid #D2B69D;
+}
+
+.order_info_category {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin-bottom: 20px;
+}
+
+.order_info_category label {
+    color: #684F3D;
+    font-size: 16px;
+    font-weight: bold;
+}
+
+.order_info_category input, .order_info_category select, .order_info_category textarea {
+    width: 100%;
+    padding: 11px 13px;
+    color: #514238;
+    background-color: #FBF6ED;
+    border: 1px solid #B89578;
+    border-radius: 8px;
+    outline: none;
+}
+
+.order_info_category input:focus, .order_info_category select:focus, .order_info_category textarea:focus {
+    border-color: #C77F5A;
+    box-shadow: 0 0 4px #D8B69B;
+}
+
+.order_info_category textarea {
+    min-height: 110px;
+    resize: vertical;
+}
+
+#orderForm button {
+    display: block;
+    width: 180px;
+    margin: 25px auto 0;
+    padding: 12px;
+    color: white;
+    background-color: #C77F5A;
+    border: none;
+    border-radius: 8px;
+    font-size: 16px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+#orderForm button:hover {
+    background-color: #A96545;
+}
+
+/* 手機RWD */
+@media (max-width:600px) {
+    header {
+        padding: 15px 4%;
+        gap: 15px;
+        display: flex;
+        flex-direction: column;
+        align-items: stretch;
+    }    
+
+    .brand a {
+        font-size: 24px;
+    }
+
+    nav {
+        gap: 8px 14px;
+        display: flex;
+        flex-wrap: nowrap;
+        justify-content: space-between;
+        gap: 0;
+        width: 100%;
+    }
+
+    nav a {
+        font-size: 14px;
+        white-space: nowrap;
+    }
+
+    .utilities {
+        width: 100%;
+        flex-wrap: wrap;
+        gap: 10px;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+    }
+
+    .utilities input {
+        width: 100%;
+        min-width: 0;
+    }
+
+    .ourproduct_intro {
+        padding: 25px 15px;
+    }
+
+    .ourproduct_intro h1 {
+        font-size: 23px;
+    }
+
+    .AllProduct {
+        flex-direction: column;
+        margin: 0 4%;
+    }
+
+    .AllProduct .sidebar {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 10px;
+        width: 100%;
+    }
+
+    .AllProduct .category {
+        margin-bottom: 0;
+    }
+
+    .product_content {
+        width: 100%;
+    }
+
+    .product_grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 10px;
+    }
+
+    .product_card {
+        padding: 7px;
+        min-width: 0;
+    }
+
+    .product_card > img {
+        height: 110px;
+    }
+
+    .product_info h3 {
+        overflow-wrap: break-word;
+        font-size: 14px;
+    }
+
+    .product_button a, .product_button button {
+        max-width: 100%;
+        min-width: 0;
+    }
+
+    .product_button {
+        flex-direction: column;
+    }
+
+    .order_info {
+        margin: 25px 4%;
+        padding: 25px 18px;
+    }
+
+    footer {
+        grid-template-columns: 1fr;
+        padding: 25px 5%;
+    }
+
+    footer > div, footer p:nth-of-type(1), footer p:nth-of-type(2), footer p:nth-of-type(3), footer p:nth-of-type(4), footer .copyright {
+        grid-column: 1;
+        grid-row: auto;
+    }
+
+    footer p:nth-of-type(4) {
+        text-align: left;
+        margin-top: 10px;
+    }
+
+    footer .copyright {
+        margin-top: 10px;
+    }
+}
+
+@media (min-width:1600px) {
+    header {
+        max-width: 1600px;
+        margin: 0 auto;
+    }
+
+    main {
+        max-width: 1600px;
+        margin: 0 auto;
+    }
+
+    footer {
+        max-width: 1600px;
+        margin: 50px auto 0;
+    }
+}
