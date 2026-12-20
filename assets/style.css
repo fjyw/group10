@@ -87,3 +87,13 @@ nav a:hover {
     white-space: nowrap;
     font-size: 15px;
 }
+
+.utilities a:hover {
+    color: #C77F5A;
+}
+
+.utilities img {
+    width: 22px;
+    height: 22px;
+    object-fit: contain;
+}
