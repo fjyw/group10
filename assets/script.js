@@ -41,4 +41,25 @@ document.addEventListener("DOMContentLoaded", function() {
             });
         });
     }
+
+    // 依商品分類篩選
+    const categoryLink = document.querySelectorAll(".category_link");
+
+    categoryLink.forEach(function(link) {
+        link.addEventListener("click", function(event) {
+            event.preventDefault();
+
+            const category = link.dataset.category;
+
+            productCard.forEach(function(card) {
+                const productCategory = card.dataset.category;
+
+                if(category === "all" || productCategory === category) {
+                    card.style.display = "";
+                } else {
+                    card.style.display = "none";
+                }
+            });
+        });
+    });
 });
