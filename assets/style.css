@@ -602,6 +602,8 @@ button.clear_choose:hover {
     }
 }
 
+
+/* 桌機rwd */
 @media (min-width:1600px) {
     header {
         max-width: 1600px;
