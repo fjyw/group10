@@ -338,3 +338,50 @@ button.clear_choose:hover {
     border-radius: 5px;
     font-size: 12px;
 }
+
+.rating {
+    margin: 5px 0;
+    color: #C58A50;
+    font-size: 13px;
+}
+
+.price {
+    margin: 5px 0 10px;
+    color: #684F3D;
+    font-size: 20px;
+    font-weight: bold;
+}
+
+.product_button {
+    display: flex;
+    gap: 8px;
+}
+
+.product_button a, .product_button button {
+    flex: 1;
+    padding: 7px 4px;
+    text-align: center;
+    border: 1px solid #B89578;
+    border-radius: 7px;
+    font-size: 13px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.product_button a {
+    background-color: #FFF9F2;
+}
+
+.product_button a:hover {
+    background-color: #F1E0CE;
+}
+
+.product_button button {
+    color: white;
+    background-color: #C77F5A;
+    border-color: #C77F5A;
+}
+
+.product_button button:hover {
+    background-color: #A96545;
+}
