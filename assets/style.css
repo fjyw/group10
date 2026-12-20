@@ -1,3 +1,4 @@
+/* 共同設定 */
 * {
     box-sizing: border-box;
 }
@@ -162,4 +163,24 @@ footer .copyright {
     padding-top: 12px;
     border-top: 1px solid #B89578;
     text-align: center;
+}
+
+
+/* 商品全覽頁 */
+main > div:first-child {
+    margin: 20px 5%;
+    font-size: 14px;
+}
+
+main > div:first-child a:hover {
+    color: #C77F5A;
+}
+
+.ourproduct_intro {
+    margin: 20px 5% 30px;
+    padding: 35px 20px;
+    text-align: center;
+    background-color: #F8EEDF;
+    border: 2px solid #B89578;
+    border: 18px;
 }
