@@ -202,3 +202,139 @@ main > div:first-child a:hover {
     gap: 30px;
     margin: 0 5%;
 }
+
+.AllProduct .sidebar {
+    width: 250px;
+    flex-shrink: 0;
+}
+
+.AllProduct .category {
+    margin-bottom: 15px;
+    padding: 15px;
+    background-color: #FFF9F2;
+    border: 2px solid #B89578;
+    border-radius: 15px;
+}
+
+.AllProduct .category h3 {
+    margin: 0 0 12px;
+    color: #684F3D;
+    font-size: 18px;
+}
+
+.AllProduct .category ul {
+    margin: 0;
+    padding-left: 22px;
+}
+
+.AllProduct .category li {
+    margin: 6px 0;
+    font-size: 14px;
+}
+
+.AllProduct .category li a:hover {
+    color: #C77F5A;
+}
+
+.AllProduct .category label {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin: 9px 0;
+    font-size: 14px;
+    cursor: pointer;
+}
+
+.AllProduct .category input {
+    accent-color: #B98567;
+    cursor: pointer;
+}
+
+button.clear_choose {
+    width: 100%;
+    margin-top: 12px;
+    padding: 8px;
+    color: #684F3D;
+    background-color: #FFF9F2;
+    border: 1px solid #B89578;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+button.clear_choose:hover {
+    color: white;
+    background-color: #B98567;
+}
+
+.product_content {
+    flex: 1;
+    min-width: 0;
+}
+
+.productcard_top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 15px;
+}
+
+.productcard_top h3 {
+    margin: 0;
+    font-size: 18px;
+}
+
+.productcard_top select {
+    padding: 8px 12px;
+    color: #514238;
+    background-color: #FFF9F2;
+    border: 1px solid #B89578;
+    border-radius: 8px;
+    outline: none;
+}
+
+.product_grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 18px;
+}
+
+.product_card {
+    padding: 10px;
+    background-color: #FFF9F2;
+    border: 2px solid #B89578;
+    border-radius: 15px;
+    transition: transform 0.3s, box-shadow 0.3s;
+}
+
+.product_card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 6px 12px #D8C4AF;
+}
+
+.product_card > img {
+    display: block;
+    width: 100%;
+    height: 135px;
+    margin-bottom: 10px;
+    object-fit: cover;
+    background-color: #F6EBDD;
+    border: 1px solid #B89578;
+    border-radius: 10px;
+}
+
+.product_info h3 {
+    margin: 8px 0;
+    font-size: 16px;
+    color: #514238;
+}
+
+.tag {
+    display: inline-block;
+    margin-right: 4px;
+    padding: 2px 7px;
+    color: #684F3D;
+    background-color: #F1E0CE;
+    border-radius: 5px;
+    font-size: 12px;
+}
