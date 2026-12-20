@@ -184,3 +184,21 @@ main > div:first-child a:hover {
     border: 2px solid #B89578;
     border: 18px;
 }
+
+.ourproduct_intro h1 {
+    margin: 0 0 8px;
+    color: #684F3D;
+    font-size: 30px;
+}
+
+.ourproduct_intro p {
+    margin: 0;
+    font-size: 16px;
+}
+
+.AllProduct {
+    display: flex;
+    align-items: flex-start;
+    gap: 30px;
+    margin: 0 5%;
+}
