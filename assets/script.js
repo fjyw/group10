@@ -23,43 +23,79 @@ document.addEventListener("DOMContentLoaded", function() {
         });
     }
 
-    // 搜尋關鍵字功能
     const search = document.getElementById("search");
     const productCard = document.querySelectorAll(".product_card");
+    const categoryLink = document.querySelectorAll(".category_link");
 
-    if(search && productCard.length > 0) {
-        search.addEventListener("input", function() {
-            const keyword = search.value.trim().toLowerCase();
-            productCard.forEach(function(card) {
-                const productName = card.dataset.name.toLowerCase();
+    let selectedCategory = "all";
 
-                if(productName.includes(keyword)) {
-                    card.style.display = "";
-                } else {
-                    card.style.display = "none";
-                }
+    function chooseProduct() {
+        const keyword = search.value.trim().toLowerCase();
+
+        const selectedFeature = Array.from(
+            document.querySelectorAll('input[name="feature"]:checked')
+        ) .map(function(input) {
+            return input.value;
+        });
+
+        const selectedFlavor = Array.from(
+            document.querySelectorAll('input[name="flavor"]:checked')
+        ) .map(function(input) {
+            return input.value;
+        });
+
+        const selectedPrice = document.querySelector('input[name="price"]:checked');
+
+        productCard.forEach(function(card){
+            const productName = card.dataset.name.toLowerCase();
+            const productCategory = card.dataset.category;
+            const productFeature = card.dataset.features.split(" ");
+            const productFlavor = card.dataset.flavor;
+            const productPrice = Number(card.dataset.price);
+
+            const matchName = productName.includes(keyword);
+            const matchCategory = selectedCategory === "all" || productCategory === selectedCategory;
+            const matchFeature = selectedFeature.length === 0 || selectedFeature.some(function(feature) {
+                return productFeature.includes(feature);
             });
+
+            const matchFlavor = selectedFlavor.length === 0 || selectedFlavor.includes(productFlavor);
+
+            let matchPrice = true;
+
+            if(selectedPrice) {
+                if(selectedPrice.value === "0-500") {
+                    matchPrice = productPrice <= 500;
+                } else if(selectedPrice.value === "501-1000") {
+                    matchPrice = productPrice >= 501 && productPrice <= 1000;
+                } else if(selectedPrice.value === "1001up") {
+                    matchPrice = productPrice >= 1001;
+                }
+            }
+
+            if(matchName && matchCategory && matchFeature && matchFlavor && matchPrice) {
+                card.style.display = "";
+            } else {
+                card.style.display = "none";
+            }
         });
     }
 
-    // 依商品分類篩選
-    const categoryLink = document.querySelectorAll(".category_link");
+    if(search && productCard.length > 0) {
+        search.addEventListener("input", chooseProduct);
+    }
 
     categoryLink.forEach(function(link) {
         link.addEventListener("click", function(event) {
             event.preventDefault();
-
-            const category = link.dataset.category;
-
-            productCard.forEach(function(card) {
-                const productCategory = card.dataset.category;
-
-                if(category === "all" || productCategory === category) {
-                    card.style.display = "";
-                } else {
-                    card.style.display = "none";
-                }
-            });
+            selectedCategory = link.dataset.category;
+            chooseProduct();
         });
+    });
+
+    const chooseInput = document.querySelectorAll('input[name="feature"], input[name="flavor"], input[name="price"]')
+
+    chooseInput.forEach(function(input) {
+        input.addEventListener("change", chooseProduct);
     });
 });
