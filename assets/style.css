@@ -385,3 +385,26 @@ button.clear_choose:hover {
 .product_button button:hover {
     background-color: #A96545;
 }
+
+.page_number {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    margin-top: 25px;
+}
+
+.page_number a {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 32px;
+    height: 32px;
+    border-radius: 7px;
+    transition: 0.3s;
+}
+
+.page_number a:hover, .page_number .now_page {
+    color: white;
+    background-color: #C77F5A;
+}
