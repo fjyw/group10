@@ -290,6 +290,7 @@ document.addEventListener("DOMContentLoaded", function() {
     const search = document.getElementById("search");
     const categoryLink = document.querySelectorAll(".category_link");
     const clear = document.getElementById("clear");
+    const sortSelect = document.getElementById("sortSelect");
 
     let selectedCategory = "all";
 
@@ -354,6 +355,22 @@ document.addEventListener("DOMContentLoaded", function() {
                    matchFlavor && matchPrice;
         });
 
+        const sortType = sortSelect ? sortSelect.value : "recommend";
+
+        if(sortType === "price_LtoH") {
+            filteredProducts.sort(function(a, b) {
+                return a.price - b.price;
+            });
+        } else if(sortType === "price_HtoL") {
+            filteredProducts.sort(function(a, b) {
+                return b.price - a.price;
+            });
+        } else if(sortType === "popular") {
+            filteredProducts.sort(function(a, b) {
+                return Number(b.features.includes("popular")) - Number(a.features.includes("popular"));
+            });
+        }
+
         // 篩選後回到第一頁
         currentPage = 1;
         showProducts(filteredProducts);
@@ -382,6 +399,10 @@ document.addEventListener("DOMContentLoaded", function() {
     chooseInput.forEach(function(input) {
         input.addEventListener("change", chooseProduct);
     });
+
+    if(sortSelect) {
+        sortSelect.addEventListener("change", chooseProduct);
+    }
 
     if(clear) {
         clear.addEventListener("click", function() {
