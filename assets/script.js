@@ -2,6 +2,7 @@ const product = [
     {
         id: 1,
         name: "無麩質減糖生乳捲",
+        image: "../assets/images/product1.jpg",
         category: "roll",
         sizes: [
             { name: "單片", price: 90 },
@@ -14,6 +15,7 @@ const product = [
     {
         id: 2,
         name: "北海道鮮乳生乳捲",
+        image: "../assets/images/product2.jpg",
         category: "roll",
         sizes: [
             { name: "單片", price: 85 },
@@ -26,6 +28,7 @@ const product = [
     {
         id: 3,
         name: "日式茶香生乳捲",
+        image: "../assets/images/product3.jpg",
         category: "roll",
         sizes: [
             { name: "單片", price: 80 },
@@ -38,6 +41,7 @@ const product = [
     {
         id: 4,
         name: "黑糖風味生乳捲",
+        image: "../assets/images/product4.jpg",
         category: "roll",
         sizes: [
             { name: "單片", price: 90 },
@@ -50,6 +54,7 @@ const product = [
     {
         id: 5,
         name: "手作巴斯克蛋糕",
+        image: "../assets/images/product5.jpg",
         category: "cake",
         sizes: [
             { name: "6吋", price: 680 },
@@ -62,6 +67,7 @@ const product = [
     {
         id: 6,
         name: "經典糖霜蛋糕",
+        image: "../assets/images/product6.jpg",
         category: "cake",
         sizes: [
             { name: "6吋", price: 610 },
@@ -74,6 +80,7 @@ const product = [
     {
         id: 7,
         name: "法式手作甜塔",
+        image: "../assets/images/product7.jpg",
         category: "cake",
         sizes: [
             { name: "6吋", price: 750 },
@@ -86,6 +93,7 @@ const product = [
     {
         id: 8,
         name: "經典茶香蛋糕",
+        image: "../assets/images/product8.jpg",
         category: "cake",
         sizes: [
             { name: "6吋", price: 600 },
@@ -98,6 +106,7 @@ const product = [
     {
         id: 9,
         name: "手工鑽石餅乾",
+        image: "../assets/images/product9.jpg",
         category: "cookie",
         sizes: [
             { name: "小包", price: 150 },
@@ -110,6 +119,7 @@ const product = [
     {
         id: 10,
         name: "法式手工沙布列",
+        image: "../assets/images/product10.jpg",
         category: "cookie",
         sizes: [
             { name: "小包", price: 160 },
@@ -122,6 +132,7 @@ const product = [
     {
         id: 11,
         name: "無麩質手工餅乾",
+        image: "../assets/images/product11.jpg",
         category: "cookie",
         sizes: [
             { name: "小包", price: 180 },
@@ -134,6 +145,7 @@ const product = [
     {
         id: 12,
         name: "減糖手工曲奇",
+        image: "../assets/images/product12.jpg",
         category: "cookie",
         sizes: [
             { name: "小包", price: 150 },
@@ -146,6 +158,7 @@ const product = [
     {
         id: 13,
         name: "綜合手作甜點禮盒",
+        image: "../assets/images/product13.jpg",
         category: "gift",
         sizes: [
             { name: "小盒", price: 1100 },
@@ -158,6 +171,7 @@ const product = [
     {
         id: 14,
         name: "生乳捲雙享禮盒",
+        image: "../assets/images/product14.jpg",
         category: "gift",
         sizes: [
             { name: "小盒", price: 1100 },
@@ -170,6 +184,7 @@ const product = [
     {
         id: 15,
         name: "季節限定茶香禮盒",
+        image: "../assets/images/product15.jpg",
         category: "gift",
         sizes: [
             { name: "小盒", price: 650 },
@@ -346,21 +361,36 @@ document.addEventListener("DOMContentLoaded", function() {
         cartList.innerHTML = cart.map(function(item) {
             const subtotal = item.price * item.quantity;
     
-            return `
-                <div class="cart_item">
+        return `
+            <div class="cart_item">
+
+                <img class="cart_product_image"
+                    src="${item.image}"
+                    alt="${item.name}">
+        
+                <div class="cart_product_info">
                     <h3>${item.name}</h3>
-                    <p>尺寸：${item.size}</p>
+                    <p>規格：${item.size}</p>
                     <p>口味：${item.flavor}</p>
                     <p>單價：$${item.price}</p>
+        
                     <div class="cart_quantity">
+                        <span>數量</span>
                         <button type="button" class="minusCart" data-id="${item.id}" data-size="${item.size}" data-flavor="${item.flavor}">－</button>
                         <span>${item.quantity}</span>
                         <button type="button" class="plusCart" data-id="${item.id}" data-size="${item.size}" data-flavor="${item.flavor}">＋</button>
                     </div>
-                    <p>小計：$${subtotal}</p>
                 </div>
-            `;
-        }).join("");
+        
+                <div class="cart_item_action">
+                    <p class="cart_subtotal">$${subtotal}</p>
+                    <button type="button" class="deleteCart" data-id="${item.id}" data-size="${item.size}" data-flavor="${item.flavor}">
+                        刪除商品
+                    </button>
+                </div>
+            </div>
+        `;
+    }).join("");
     
         // 計算所有商品總金額
         const total = cart.reduce(function(sum, item) {
@@ -377,8 +407,8 @@ document.addEventListener("DOMContentLoaded", function() {
 
         const button = e.target;
     
-        // 只處理增加和減少按鈕
-        if(!button.classList.contains("plusCart") && !button.classList.contains("minusCart")) {
+        // 判斷是否為增加、減少或刪除按鈕
+        if(!button.classList.contains("plusCart") && !button.classList.contains("minusCart") && !button.classList.contains("deleteCart")) {
             return;
         }
     
@@ -398,11 +428,17 @@ document.addEventListener("DOMContentLoaded", function() {
     
         if(!item) return;
     
-        // 修改數量
+        // 修改數量或刪除商品
         if(button.classList.contains("plusCart")) {
             item.quantity++;
-        } else if(item.quantity > 1) {
-            item.quantity--;
+        } else if(button.classList.contains("minusCart")) {
+            if(item.quantity > 1) {
+                item.quantity--;
+            }
+        } else if(button.classList.contains("deleteCart")) {
+            cart = cart.filter(function(cartItem) {
+                return !(cartItem.id === id && cartItem.size === size && cartItem.flavor === flavor);
+            });
         }
     
         // 儲存並更新畫面
@@ -537,6 +573,7 @@ document.addEventListener("DOMContentLoaded", function() {
                 cart.push({
                     id: selectedProduct.id,
                     name: selectedProduct.name,
+                    image: selectedProduct.image,
                     size: size.name,
                     flavor: flavor,
                     price: size.price,
@@ -573,6 +610,22 @@ document.addEventListener("DOMContentLoaded", function() {
                 addressCategory.style.display = "flex";
                 address.required = false;
             }
+        });
+
+        const orderDate = document.getElementById("date");
+        
+        if(orderDate) {
+            const today = new Date();
+            const year = today.getFullYear();
+            const month = String(today.getMonth() + 1).padStart(2, "0");
+            const day = String(today.getDate()).padStart(2, "0");
+            orderDate.min = `${year}-${month}-${day}`;
+        }
+
+        orderForm.addEventListener("submit", function(event) {
+            event.preventDefault();
+    
+            alert("訂購資訊填寫完成！請繼續進行付款流程。");
         });
     }
 
