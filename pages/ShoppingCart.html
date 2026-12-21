@@ -28,8 +28,8 @@
             <input type="text" id="search" name="keyword" placeholder="搜尋商品...">
 
             <a href="ShoppingCart.html">
-                <img src="" alt="shopping_cart">
-                購物車
+                <img src="" alt="購物車">
+                購物車（<span id="cartCount">0</span>）
             </a>
 
             <a href="#">
@@ -38,6 +38,16 @@
             </a>
         </div>
     </header>
+
+    <section class="shopping_cart">
+        <h2>購物車</h2>
+    
+        <div id="cartList"></div>
+    
+        <div class="cart_total">
+            <p>商品總金額：$<span id="cartTotal">0</span></p>
+        </div>
+    </section>
 
     <section class="order_info">
         <h2>填寫訂購資訊</h2>
