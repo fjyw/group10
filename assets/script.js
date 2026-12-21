@@ -4,7 +4,7 @@ const product = [
         name: "招牌無麩質減糖生乳捲",
         category: "roll",
         price: 500,
-        flavor: ["奶香"],
+        flavor: ["原味", "招牌"],
         features: ["gluten_free", "low_sugar"]
     },
 
@@ -13,7 +13,7 @@ const product = [
         name: "北海道十勝原味生乳捲",
         category: "roll",
         price: 450,
-        flavor: ["奶香"],
+        flavor: ["原味", "招牌"],
         features: ["gluten_free", "low_sugar"]
     },
 
@@ -112,7 +112,7 @@ const product = [
         name: "綜合烘焙禮盒",
         category: "gift",
         price: 1200,
-        flavor: ["焙茶", "伯爵"],
+        flavor: ["原味", "招牌"],
         features: ["low_sugar", "recommend"]
     },
 
@@ -121,7 +121,7 @@ const product = [
         name: "午茶雙享生乳捲禮盒",
         category: "gift",
         price: 1100,
-        flavor: ["奶香"],
+        flavor: ["焙茶", "伯爵"],
         features: ["gluten_free", "recommend"]
     },
 
@@ -326,7 +326,10 @@ document.addEventListener("DOMContentLoaded", function() {
                 });
 
             const flavorMap = {
-                strawberry: ["草莓"],
+                lemon: ["檸檬"],
+                oat: ["燕麥"],
+                cheese: ["乳酪"],
+                origin: ["原味", "招牌"],
                 matcha: ["抹茶"],
                 tea: ["焙茶", "伯爵"],
                 chocolate: ["巧克力"]
