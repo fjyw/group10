@@ -1,136 +1,181 @@
 const product = [
     {
         id: 1,
-        name: "招牌無麩質減糖生乳捲",
+        name: "無麩質減糖生乳捲",
         category: "roll",
-        price: 500,
-        flavor: ["原味", "招牌"],
+        sizes: [
+            { name: "單片", price: 90 },
+            { name: "整條", price: 500 }
+        ],
+        flavor: ["原味", "抹茶", "焙茶"],
         features: ["gluten_free", "low_sugar"]
     },
 
     {
         id: 2,
-        name: "北海道十勝原味生乳捲",
+        name: "北海道鮮乳生乳捲",
         category: "roll",
-        price: 450,
-        flavor: ["原味", "招牌"],
-        features: ["gluten_free", "low_sugar"]
-    },
-
-    {
-        id: 3,
-        name: "靜岡抹茶生乳捲",
-        category: "roll",
-        price: 400,
-        flavor: ["抹茶"],
-        features: ["low_sugar", "season"]
-    },
-
-    {
-        id: 4,
-        name: "宇治焙茶黑糖生乳捲",
-        category: "roll",
-        price: 520,
-        flavor: ["焙茶", "伯爵"],
+        sizes: [
+            { name: "單片", price: 85 },
+            { name: "整條", price: 450 }
+        ],
+        flavor: ["原味", "抹茶", "焙茶"],
         features: ["recommend", "season"]
     },
 
     {
-        id: 5,
-        name: "焦香巴斯克乳酪蛋糕",
-        category: "cake",
-        price: 680,
-        flavor: ["乳酪"],
+        id: 3,
+        name: "日式茶香生乳捲",
+        category: "roll",
+        sizes: [
+            { name: "單片", price: 80 },
+            { name: "整條", price: 480 }
+        ],
+        flavor: ["抹茶", "焙茶", "伯爵"],
+        features: ["low_sugar", "gluten_free"]
+    },
+
+    {
+        id: 4,
+        name: "黑糖風味生乳捲",
+        category: "roll",
+        sizes: [
+            { name: "單片", price: 90 },
+            { name: "整條", price: 490 }
+        ],
+        flavor: ["黑糖"],
         features: ["recommend"]
     },
 
     {
-        id: 6,
-        name: "檸檬糖霜老奶奶蛋糕",
+        id: 5,
+        name: "手作巴斯克蛋糕",
         category: "cake",
-        price: 580,
-        flavor: ["檸檬"],
-        features: ["season"]
+        sizes: [
+            { name: "6吋", price: 680 },
+            { name: "8吋", price: 880 }
+        ],
+        flavor: ["原味", "抹茶", "巧克力"],
+        features: ["low_sugar", "recommend"]
+    },
+
+    {
+        id: 6,
+        name: "經典糖霜蛋糕",
+        category: "cake",
+        sizes: [
+            { name: "6吋", price: 610 },
+            { name: "8吋", price: 780 }
+        ],
+        flavor: ["檸檬", "伯爵", "巧克力"],
+        features: ["gluten_free"]
     },
 
     {
         id: 7,
-        name: "法式生巧克力塔",
+        name: "法式手作甜塔",
         category: "cake",
-        price: 750,
-        flavor: ["巧克力"],
-        features: ["low_sugar"]
+        sizes: [
+            { name: "6吋", price: 750 },
+            { name: "8吋", price: 950 }
+        ],
+        flavor: ["巧克力", "檸檬", "乳酪"],
+        features: ["gluten_free", "season"]
     },
 
     {
         id: 8,
-        name: "經典伯爵紅茶蛋糕",
+        name: "經典茶香蛋糕",
         category: "cake",
-        price: 300,
-        flavor: ["焙茶", "伯爵"],
-        features: ["gluten_free", "low_sugar"]
+        sizes: [
+            { name: "6吋", price: 600 },
+            { name: "8吋", price: 800 }
+        ],
+        flavor: ["伯爵", "焙茶", "抹茶"],
+        features: ["low_sugar", "gluten_free"]
     },
 
     {
         id: 9,
-        name: "伯爵紅茶鑽石餅乾",
+        name: "手工鑽石餅乾",
         category: "cookie",
-        price: 390,
-        flavor: ["焙茶", "伯爵"],
-        features: ["recommend", "gluten_free"]
+        sizes: [
+            { name: "小包", price: 150 },
+            { name: "大包", price: 390 }
+        ],
+        flavor: ["伯爵", "奶油", "巧克力"],
+        features: ["recommend"]
     },
 
     {
         id: 10,
-        name: "法式海鹽可可沙布列",
+        name: "法式手工沙布列",
         category: "cookie",
-        price: 410,
-        flavor: ["巧克力"],
-        features: ["low_sugar", "gluten_free"]
+        sizes: [
+            { name: "小包", price: 160 },
+            { name: "大包", price: 410 }
+        ],
+        flavor: ["海鹽可可", "奶油", "抹茶"],
+        features: ["season"]
     },
 
     {
         id: 11,
-        name: "燕麥手工餅乾",
+        name: "無麩質手工餅乾",
         category: "cookie",
-        price: 580,
-        flavor: ["燕麥"],
-        features: ["low_sugar", "recommend"]
+        sizes: [
+            { name: "小包", price: 180 },
+            { name: "大包", price: 480 }
+        ],
+        flavor: ["原味", "巧克力", "蔓越莓"],
+        features: ["gluten_free"]
     },
 
     {
         id: 12,
-        name: "減糖巧克力曲奇",
+        name: "減糖手工曲奇",
         category: "cookie",
-        price: 390,
-        flavor: ["巧克力"],
-        features: ["low_sugar", "gluten_free"]
+        sizes: [
+            { name: "小包", price: 150 },
+            { name: "大包", price: 390 }
+        ],
+        flavor: ["巧克力", "抹茶", "奶油"],
+        features: ["low_sugar", "season"]
     },
 
     {
         id: 13,
-        name: "綜合烘焙禮盒",
+        name: "綜合手作甜點禮盒",
         category: "gift",
-        price: 1200,
-        flavor: ["原味", "招牌"],
-        features: ["low_sugar", "recommend"]
+        sizes: [
+            { name: "小盒", price: 1100 },
+            { name: "大盒", price: 1500 }
+        ],
+        flavor: ["固定內容"],
+        features: ["recommend"]
     },
 
     {
         id: 14,
-        name: "午茶雙享生乳捲禮盒",
+        name: "生乳捲雙享禮盒",
         category: "gift",
-        price: 1100,
-        flavor: ["焙茶", "伯爵"],
-        features: ["gluten_free", "recommend"]
+        sizes: [
+            { name: "小盒", price: 1100 },
+            { name: "大盒", price: 1500 }
+        ],
+        flavor: ["原味", "抹茶" , "焙茶"],
+        features: ["season", "low_sugar"]
     },
 
     {
         id: 15,
-        name: "季節限定茶香甜點禮盒",
+        name: "季節限定茶香禮盒",
         category: "gift",
-        price: 650,
-        flavor: ["焙茶", "伯爵"],
+        sizes: [
+            { name: "小盒", price: 650 },
+            { name: "大盒", price: 950 }
+        ],
+        flavor: ["固定內容"],
         features: ["season", "low_sugar"]
     }
 ];
@@ -150,14 +195,14 @@ function showProducts(productData) {
     // 計算目前頁面要顯示的商品
     const start = (currentPage - 1) * productsPerPage;
     const end = start + productsPerPage;
-    const currentProducts = productData.slice(start, end);
+    const pageProducts = productData.slice(start, end);
 
     // 更新商品數量
     if (productCount) {
         productCount.textContent = `共${productData.length}件商品`;
     }
 
-    currentProducts.forEach(function(product) {
+    pageProducts.forEach(function(product) {
         const card = document.createElement("div");
         card.className = "product_card";
 
@@ -166,7 +211,7 @@ function showProducts(productData) {
         card.dataset.category = product.category;
         card.dataset.features = product.features.join(" ");
         card.dataset.flavor = product.flavor.join(" ");
-        card.dataset.price = product.price;
+        card.dataset.price = Math.min(...product.sizes.map(size => size.price));
 
         const featureNames = {
             gluten_free: "無麩質",
@@ -179,14 +224,18 @@ function showProducts(productData) {
             return `<span class="tag">${featureNames[feature]}</span>`;
         }).join("");
 
+        const priceText = product.sizes.map(function(size) {
+            return `${size.name} $${size.price}`;
+        }).join(" / ");
+
         card.innerHTML = `
             <img src="" alt="${product.name}">
 
             <div class="product_info">
                 <h3>${product.name}</h3>
                 ${tags}
-                <p class="rating">★★★★★5.0 (100則評論)</p>
-                <p class="price">$${product.price}</p>
+                <p class="rating">尚無評價</p>
+                <p class="price">${priceText}</p>
 
                 <div class="product_button">
                     <a href="ProductDetail.html?id=${product.id}">查看資訊</a>
@@ -262,7 +311,247 @@ function showPageNumbers(totalProducts) {
 
 document.addEventListener("DOMContentLoaded", function() {
 
+    function updateCartCount() {
+        const cartCount = document.getElementById("cartCount");
+    
+        if(!cartCount) return;
+    
+        const cart = JSON.parse(localStorage.getItem("cart")) || [];
+    
+        const totalQuantity = cart.reduce(function(total, item) {
+            return total + item.quantity;
+        }, 0);
+    
+        cartCount.textContent = totalQuantity;
+    }
+
+    function showCart() {
+        const cartList = document.getElementById("cartList");
+        const cartTotal = document.getElementById("cartTotal");
+    
+        // 如果目前頁面沒有購物車清單，就不執行
+        if(!cartList || !cartTotal) return;
+    
+        // 讀取購物車資料
+        const cart = JSON.parse(localStorage.getItem("cart")) || [];
+    
+        // 購物車沒有商品
+        if(cart.length === 0) {
+            cartList.innerHTML = "<p>目前購物車沒有商品。</p>";
+            cartTotal.textContent = 0;
+            return;
+        }
+    
+        // 顯示商品資料
+        cartList.innerHTML = cart.map(function(item) {
+            const subtotal = item.price * item.quantity;
+    
+            return `
+                <div class="cart_item">
+                    <h3>${item.name}</h3>
+                    <p>尺寸：${item.size}</p>
+                    <p>口味：${item.flavor}</p>
+                    <p>單價：$${item.price}</p>
+                    <div class="cart_quantity">
+                        <button type="button" class="minusCart" data-id="${item.id}" data-size="${item.size}" data-flavor="${item.flavor}">－</button>
+                        <span>${item.quantity}</span>
+                        <button type="button" class="plusCart" data-id="${item.id}" data-size="${item.size}" data-flavor="${item.flavor}">＋</button>
+                    </div>
+                    <p>小計：$${subtotal}</p>
+                </div>
+            `;
+        }).join("");
+    
+        // 計算所有商品總金額
+        const total = cart.reduce(function(sum, item) {
+            return sum + item.price * item.quantity;
+        }, 0);
+    
+        cartTotal.textContent = total;
+    }
+
+    const cartList = document.getElementById("cartList");
+    
+    if(cartList) {
+        cartList.addEventListener("click", function(e) {
+
+        const button = e.target;
+    
+        // 只處理增加和減少按鈕
+        if(!button.classList.contains("plusCart") && !button.classList.contains("minusCart")) {
+            return;
+        }
+    
+        const id = Number(button.dataset.id);
+        const size = button.dataset.size;
+        const flavor = button.dataset.flavor;
+    
+        // 讀取購物車
+        let cart = JSON.parse(localStorage.getItem("cart")) || [];
+    
+        // 找到對應商品
+        const item = cart.find(function(item) {
+            return item.id === id &&
+                   item.size === size &&
+                   item.flavor === flavor;
+        });
+    
+        if(!item) return;
+    
+        // 修改數量
+        if(button.classList.contains("plusCart")) {
+            item.quantity++;
+        } else if(item.quantity > 1) {
+            item.quantity--;
+        }
+    
+        // 儲存並更新畫面
+        localStorage.setItem("cart", JSON.stringify(cart));
+    
+        showCart();
+        updateCartCount();
+    });
+}
+
+    updateCartCount();
+    showCart();
     showProducts(product);
+
+    const cartModal = document.getElementById("cartModal");
+    const modalProductName = document.getElementById("modalProductName");
+    const sizeOptions = document.getElementById("sizeOptions");
+    const flavorOptions = document.getElementById("flavorOptions");
+    const cartQuantity = document.getElementById("cartQuantity");
+    const closeCartModal = document.getElementById("closeCartModal");
+
+    let selectedProduct = null;
+
+    // 點擊加入購物車，開啟商品選擇視窗
+    const productList = document.getElementById("productList");
+
+    if(productList) {
+        productList.addEventListener("click", function(event) {
+
+            if(!event.target.classList.contains("addCart")) return;
+
+            const productId = Number(event.target.dataset.productId);
+
+            selectedProduct = product.find(function(item) {
+                return item.id === productId;
+            });
+
+            if(!selectedProduct) return;
+
+            // 顯示商品名稱
+            modalProductName.textContent = selectedProduct.name;
+
+            // 產生尺寸選項
+            sizeOptions.innerHTML = selectedProduct.sizes.map(function(size, index) {
+                return `
+                    <label>
+                        <input type="radio" name="size" value="${index}"
+                            ${index === 0 ? "checked" : ""} required>
+                        ${size.name} $${size.price}
+                    </label>
+                `;
+            }).join("");
+
+            // 產生口味選項
+            if(selectedProduct.flavor.length > 1 ||
+               selectedProduct.flavor[0] !== "固定內容") {
+
+                flavorOptions.innerHTML = selectedProduct.flavor.map(function(flavor, index) {
+                    return `
+                        <label>
+                            <input type="radio" name="flavor" value="${flavor}"
+                                ${index === 0 ? "checked" : ""} required>
+                            ${flavor}
+                        </label>
+                    `;
+                }).join("");
+
+            } else {
+                flavorOptions.innerHTML = "<p>固定內容，無須選擇口味</p>";
+            }
+
+            // 數量恢復為 1
+            cartQuantity.value = 1;
+
+            // 開啟視窗
+            cartModal.showModal();
+        });
+    }
+
+    // 關閉視窗
+    if(closeCartModal) {
+        closeCartModal.addEventListener("click", function() {
+            cartModal.close();
+        });
+    }
+
+    const productChooseForm = document.getElementById("productChooseForm");
+
+    if(productChooseForm) {
+        productChooseForm.addEventListener("submit", function(event) {
+            event.preventDefault();
+
+            if(!selectedProduct) return;
+
+            // 取得選擇的尺寸
+            const selectedSize = productChooseForm.querySelector(
+                'input[name="size"]:checked'
+            );
+
+            const size = selectedProduct.sizes[Number(selectedSize.value)];
+
+            // 取得選擇的口味
+            const selectedFlavor = productChooseForm.querySelector(
+                'input[name="flavor"]:checked'
+            );
+
+            const flavor = selectedFlavor
+                ? selectedFlavor.value
+                : "固定內容";
+
+            // 取得數量
+            const quantity = Number(cartQuantity.value);
+
+            if(!Number.isInteger(quantity) || quantity < 1) {
+                alert("請輸入正確的商品數量！");
+                return;
+            }
+
+            // 讀取原本的購物車資料
+            let cart = JSON.parse(localStorage.getItem("cart")) || [];
+
+            // 檢查是否已有相同商品、尺寸和口味
+            const existingProduct = cart.find(function(item) {
+                return item.id === selectedProduct.id &&
+                       item.size === size.name &&
+                       item.flavor === flavor;
+            });
+
+            if(existingProduct) {
+                existingProduct.quantity += quantity;
+            } else {
+                cart.push({
+                    id: selectedProduct.id,
+                    name: selectedProduct.name,
+                    size: size.name,
+                    flavor: flavor,
+                    price: size.price,
+                    quantity: quantity
+                });
+            }
+
+            // 儲存購物車
+            localStorage.setItem("cart", JSON.stringify(cart));
+            updateCartCount();
+
+            alert("商品已加入購物車！");
+            cartModal.close();
+        });
+    }
 
     // 訂購資訊選宅配到家顯示填地址的欄位，選門市自取的話填地址的欄位會隱藏
     const orderForm = document.getElementById("orderForm");
@@ -327,12 +616,16 @@ document.addEventListener("DOMContentLoaded", function() {
 
             const flavorMap = {
                 lemon: ["檸檬"],
-                oat: ["燕麥"],
                 cheese: ["乳酪"],
-                origin: ["原味", "招牌"],
+                origin: ["原味"],
                 matcha: ["抹茶"],
                 tea: ["焙茶", "伯爵"],
-                chocolate: ["巧克力"]
+                chocolate: ["巧克力"],
+                black_sugar: ["黑糖"],
+                butter: ["奶油"],
+                sea_salt_cocoa: ["海鹽可可"],
+                cranberry: ["蔓越莓"],
+                fixed: ["固定內容"]
             };
 
             const matchFlavor = selectedFlavor.length === 0 || selectedFlavor.some(function(flavor) {
@@ -345,28 +638,30 @@ document.addEventListener("DOMContentLoaded", function() {
             let matchPrice = true;
 
             if(selectedPrice) {
-                if(selectedPrice.value === "0-500") {
-                    matchPrice = item.price <= 500;
-                } else if(selectedPrice.value === "501-1000") {
-                    matchPrice = item.price >= 501 && item.price <= 1000;
-                } else if(selectedPrice.value === "1001up") {
-                    matchPrice = item.price >= 1001;
-                }
+                matchPrice = item.sizes.some(function(size) {
+                    if(selectedPrice.value === "0-500") {
+                        return size.price >= 0 && size.price <= 500;
+                    } else if(selectedPrice.value === "501-1000") {
+                        return size.price >= 501 && size.price <= 1000;
+                    } else if(selectedPrice.value === "1001up") {
+                        return size.price >= 1001;
+                    }
+                });
             }
 
             return matchName && matchCategory && matchFeature &&
                    matchFlavor && matchPrice;
         });
 
-        const sortType = sortSelect ? sortSelect.value : "recommend";
+        const sortType = sortSelect ? sortSelect.value : "";
 
         if(sortType === "price_LtoH") {
             filteredProducts.sort(function(a, b) {
-                return a.price - b.price;
+                return a.sizes[0].price - b.sizes[0].price;
             });
         } else if(sortType === "price_HtoL") {
             filteredProducts.sort(function(a, b) {
-                return b.price - a.price;
+                return b.sizes[0].price - a.sizes[0].price;
             });
         }
 
@@ -417,6 +712,11 @@ document.addEventListener("DOMContentLoaded", function() {
             });
     
             selectedCategory = "all";
+            
+            if(sortSelect) {
+                sortSelect.value = "";
+            }
+
             currentPage = 1;
             currentProducts = product;
     
