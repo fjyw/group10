@@ -32,7 +32,7 @@ const product = [
         category: "roll",
         price: 520,
         flavor: ["焙茶", "伯爵"],
-        features: ["popular", "season"]
+        features: ["recommend", "season"]
     },
 
     {
@@ -41,7 +41,7 @@ const product = [
         category: "cake",
         price: 680,
         flavor: ["乳酪"],
-        features: ["popular"]
+        features: ["recommend"]
     },
 
     {
@@ -77,7 +77,7 @@ const product = [
         category: "cookie",
         price: 390,
         flavor: ["焙茶", "伯爵"],
-        features: ["popular", "gluten_free"]
+        features: ["recommend", "gluten_free"]
     },
 
     {
@@ -95,7 +95,7 @@ const product = [
         category: "cookie",
         price: 580,
         flavor: ["燕麥"],
-        features: ["low_sugar", "popular"]
+        features: ["low_sugar", "recommend"]
     },
 
     {
@@ -113,7 +113,7 @@ const product = [
         category: "gift",
         price: 1200,
         flavor: ["焙茶", "伯爵"],
-        features: ["low_sugar", "popular"]
+        features: ["low_sugar", "recommend"]
     },
 
     {
@@ -122,7 +122,7 @@ const product = [
         category: "gift",
         price: 1100,
         flavor: ["奶香"],
-        features: ["gluten_free", "popular"]
+        features: ["gluten_free", "recommend"]
     },
 
     {
@@ -172,7 +172,7 @@ function showProducts(productData) {
             gluten_free: "無麩質",
             low_sugar: "減糖",
             season: "季節限定",
-            popular: "人氣推薦"
+            recommend: "店家推薦"
         };
 
         const tags = product.features.map(function(feature) {
@@ -365,15 +365,11 @@ document.addEventListener("DOMContentLoaded", function() {
             filteredProducts.sort(function(a, b) {
                 return b.price - a.price;
             });
-        } else if(sortType === "popular") {
-            filteredProducts.sort(function(a, b) {
-                return Number(b.features.includes("popular")) - Number(a.features.includes("popular"));
-            });
         }
 
         // 篩選後回到第一頁
         currentPage = 1;
-        showProducts(filteredProducts);
+        currentProducts = filteredProducts;
         showProducts(currentProducts);
     }
 
