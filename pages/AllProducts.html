@@ -29,7 +29,7 @@
 
             <a href="ShoppingCart.html">
                 <img src="" alt="shopping_cart">
-                購物車
+                購物車（<span id="cartCount">0</span>）
             </a>
 
             <a href="#">
@@ -72,13 +72,16 @@
 
                 <div class="category">
                     <h3>口味</h3>
-                    <label><input type="checkbox" name="flavor" value="origin">原味/招牌</label>
-                    <label><input type="checkbox" name="flavor" value="cheese">乳酪</label>
+                    <label><input type="checkbox" name="flavor" value="origin">原味</label>
                     <label><input type="checkbox" name="flavor" value="lemon">檸檬</label>
-                    <label><input type="checkbox" name="flavor" value="oat">燕麥</label>
                     <label><input type="checkbox" name="flavor" value="matcha">抹茶</label>
-                    <label><input type="checkbox" name="flavor" value="tea">焙茶/伯爵</label>
+                    <label><input type="checkbox" name="flavor" value="tea">焙茶／伯爵</label>
                     <label><input type="checkbox" name="flavor" value="chocolate">巧克力</label>
+                    <label><input type="checkbox" name="flavor" value="black_sugar">黑糖</label>
+                    <label><input type="checkbox" name="flavor" value="butter">奶油</label>
+                    <label><input type="checkbox" name="flavor" value="sea_salt_cocoa">海鹽可可</label>
+                    <label><input type="checkbox" name="flavor" value="cranberry">蔓越莓</label>
+                    <label><input type="checkbox" name="flavor" value="fixed">固定內容</label>
                 </div>
 
                 <div class="category">
@@ -96,125 +99,46 @@
                     <h3 id="productCount">共15件商品</h3>
 
                     <select name="sort" id="sortSelect">
-                        <option>請選擇排序方式</option>
+                        <option value="">請選擇排序方式</option>
                         <option value="price_LtoH">價格由低至高</option>
                         <option value="price_HtoL">價格由高至低</option>
                     </select>
                 </div>
 
-                <div class="product_grid" id="productList">
-                    <div class="product_card" data-product-id="1" data-name="招牌無麩質減糖生乳捲" data-category="roll" data-features="gluten_free low_sugar" data-price="500">
-                        <img src="" alt="招牌無麩質減糖生乳捲">
-
-                        <div class="product_info">
-                            <h3>招牌無麩質減糖生乳捲</h3>
-                            <span class="tag">無麩質</span>
-                            <span class="tag">減糖</span>
-                            <p class="rating">★★★★★5.0 (100則評論)</p>
-                            <p class="price">$500</p>
-
-                            <div class="product_button">
-                                <a href="ProductDetail.html?id=1">查看資訊</a>
-                                <button type="button" class="addCart" data-product-id="1">加入購物車</button>
-                            </div>
-                        </div> 
-                    </div>
-
-                    <div class="product_card" data-product-id="2" data-name="靜岡抹茶生乳捲" data-category="roll" data-features="gluten_free"  data-flavor="matcha" data-price="400">
-                        <img src="" alt="靜岡抹茶生乳捲">
-
-                        <div class="product_info">
-                            <h3>靜岡抹茶生乳捲</h3>
-                            <span class="tag">無麩質</span>
-                            <p class="rating">★★★★★5.0 (100則評論)</p>
-                            <p class="price">$400</p>
-
-                            <div class="product_button">
-                                <a href="ProductDetail.html?id=2">查看資訊</a>
-                                <button type="button" class="addCart" data-product-id="2">加入購物車</button>
-                            </div>
-                        </div> 
-                    </div>
-
-                    <div class="product_card" data-product-id="3" data-name="經典伯爵紅茶蛋糕" data-category="cake" data-features="low_sugar" data-flavor="tea" data-price="300">
-                        <img src="" alt="經典伯爵紅茶蛋糕">
-
-                        <div class="product_info">
-                            <h3>經典伯爵紅茶蛋糕</h3>
-                            <span class="tag">減糖</span>
-                            <p class="rating">★★★★★5.0 (100則評論)</p>
-                            <p class="price">$300</p>
-
-                            <div class="product_button">
-                                <a href="ProductDetail.html?id=3">查看資訊</a>
-                                <button type="button" class="addCart" data-product-id="3">加入購物車</button>
-                            </div>
-                        </div> 
-                    </div>
-
-                    <div class="product_card" data-product-id="4" data-name="燕麥手工餅乾" data-category="cookie" data-features="low_sugar" data-price="580">
-                        <img src="" alt="燕麥手工餅乾">
-
-                        <div class="product_info">
-                            <h3>燕麥手工餅乾</h3>
-                            <span class="tag">減糖</span>
-                            <p class="rating">★★★★★5.0 (100則評論)</p>
-                            <p class="price">$580</p>
-
-                            <div class="product_button">
-                                <a href="ProductDetail.html?id=4">查看資訊</a>
-                                <button type="button" class="addCart" data-product-id="4">加入購物車</button>
-                            </div>
-                        </div> 
-                    </div>
-
-                    <div class="product_card" data-product-id="5" data-name="綜合烘焙禮盒" data-category="gift" data-features="gluten_free" data-price="1200">
-                        <img src="" alt="綜合烘焙禮盒">
-
-                        <div class="product_info">
-                            <h3>綜合烘焙禮盒</h3>
-                            <span class="tag">無麩質</span>
-                            <p class="rating">★★★★★5.0 (100則評論)</p>
-                            <p class="price">$1200</p>
-
-                            <div class="product_button">
-                                <a href="ProductDetail.html?id=5">查看資訊</a>
-                                <button type="button" class="addCart" data-product-id="5">加入購物車</button>
-                            </div>
-                        </div> 
-                    </div>
-
-
-                    <div class="product_card" data-product-id="6" data-name="減糖巧克力曲奇" data-category="cookie" data-features="low_sugar"  data-flavor="chocolate" data-price="390">
-                        <img src="" alt="減糖巧克力曲奇">
-
-                        <div class="product_info">
-                            <h3>減糖巧克力曲奇</h3>
-                            <span class="tag">減糖</span>
-                            <p class="rating">★★★★★5.0 (100則評論)</p>
-                            <p class="price">$390</p>
-
-                            <div class="product_button">
-                                <a href="ProductDetail.html?id=6">查看資訊</a>
-                                <button type="button" class="addCart" data-product-id="6">加入購物車</button>
-                            </div>
-                        </div> 
-                    </div>
-
-                </div>
-
-                <!-- <div class="page_number">
-                    <a href="#">＜</a>
-                    <a href="#" class="now_page">1</a>
-                    <a href="#">2</a>
-                    <a href="#">3</a>
-                    <a href="#">＞</a>
-                </div> -->
+                <div class="product_grid" id="productList"></div>
 
                 <div class="page_number"></div>
             </section>
         </div>
     </main>
+
+    <dialog id="cartModal">
+        <div class="cart_modal_content">
+            <button type="button" id="closeCartModal">✕</button>
+
+            <h2 id="modalProductName">選擇商品規格</h2>
+
+            <form id="productChooseForm">
+                <div class="modal_category">
+                    <h3>選擇尺寸</h3>
+                    <div id="sizeOptions"></div>
+                </div>
+
+                <div class="modal_category">
+                    <h3>選擇口味</h3>
+                    <div id="flavorOptions"></div>
+                </div>
+
+                <div class="modal_category">
+                    <label for="cartQuantity">選擇數量</label>
+                    <input type="number" id="cartQuantity"
+                           min="1" value="1" required>
+                </div>
+
+                <button type="submit">確認加入購物車</button>
+            </form>
+        </div>
+    </dialog>
 
     <footer>
         <div>
