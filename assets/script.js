@@ -54,7 +54,7 @@ const product = [
     {
         id: 5,
         name: "手作巴斯克蛋糕",
-        image: "../assets/images/product5.jpg",
+        image: "../assets/images/product5.png",
         category: "cake",
         sizes: [
             { name: "6吋", price: 680 },
@@ -67,7 +67,7 @@ const product = [
     {
         id: 6,
         name: "經典糖霜蛋糕",
-        image: "../assets/images/product6.jpg",
+        image: "../assets/images/product6.png",
         category: "cake",
         sizes: [
             { name: "6吋", price: 610 },
@@ -80,7 +80,7 @@ const product = [
     {
         id: 7,
         name: "法式手作甜塔",
-        image: "../assets/images/product7.jpg",
+        image: "../assets/images/product7.png",
         category: "cake",
         sizes: [
             { name: "6吋", price: 750 },
@@ -93,7 +93,7 @@ const product = [
     {
         id: 8,
         name: "經典茶香蛋糕",
-        image: "../assets/images/product8.jpg",
+        image: "../assets/images/product8.png",
         category: "cake",
         sizes: [
             { name: "6吋", price: 600 },
@@ -106,7 +106,7 @@ const product = [
     {
         id: 9,
         name: "手工鑽石餅乾",
-        image: "../assets/images/product9.jpg",
+        image: "../assets/images/product9.png",
         category: "cookie",
         sizes: [
             { name: "小包", price: 150 },
@@ -119,7 +119,7 @@ const product = [
     {
         id: 10,
         name: "法式手工沙布列",
-        image: "../assets/images/product10.jpg",
+        image: "../assets/images/product10.png",
         category: "cookie",
         sizes: [
             { name: "小包", price: 160 },
@@ -132,7 +132,7 @@ const product = [
     {
         id: 11,
         name: "無麩質手工餅乾",
-        image: "../assets/images/product11.jpg",
+        image: "../assets/images/product11.png",
         category: "cookie",
         sizes: [
             { name: "小包", price: 180 },
@@ -244,7 +244,7 @@ function showProducts(productData) {
         }).join(" / ");
 
         card.innerHTML = `
-            <img src="" alt="${product.name}">
+            <img src="${product.image}" alt="${product.name}">
 
             <div class="product_info">
                 <h3>${product.name}</h3>
