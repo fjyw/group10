@@ -327,7 +327,7 @@ button.clear_choose:hover {
 
 .product_info h3 {
     margin: 5px 0;
-    font-size: 15px;
+    font-size: 17px;
     color: #514238;
 }
 
@@ -350,7 +350,7 @@ button.clear_choose:hover {
 .price {
     margin: 5px 0 10px;
     color: #684F3D;
-    font-size: 20px;
+    font-size: 17px;
     font-weight: bold;
 }
 
@@ -801,13 +801,131 @@ button.clear_choose:hover {
         margin: 0 auto;
     }
 
+    header nav a {
+        font-size: 18px;
+    }
+    
+    header .utilities a {
+        font-size: 18px;
+    }
+
+    header .utilities input {
+        font-size: 18px;
+    }
+
+    main > div:first-child {
+        font-size: 17px;
+    }
+
     main {
         max-width: 1600px;
         margin: 0 auto;
     }
 
+    .ourproduct_intro h1 {
+        font-size: 30px;
+    }
+    
+    .ourproduct_intro p {
+        font-size: 19px;
+    }
+    
+    .sidebar .category h3 {
+        font-size: 17px;
+    }
+    
+    .sidebar .category label,
+    .sidebar .category a {
+        font-size: 17px;
+    }
+    
+    .sidebar .clear_choose {
+        font-size: 17px;
+    }
+
+    .product_grid img{
+        width: 95%;
+        height: 50%;
+        display: block;
+        margin-left: auto;
+        margin-right: auto;
+    }
+
+    .AllProduct {
+        font-size: 18px;
+    }
+    
+    .AllProduct h2 {
+        font-size: 28px;
+    }
+    
+    .AllProduct h3 {
+        font-size: 22px;
+    }
+    
+    .AllProduct p,
+    .AllProduct label,
+    .AllProduct select,
+    .AllProduct input,
+    .AllProduct button,
+    .AllProduct a {
+        font-size: 18px;
+    }
+    
+    .product_info h3 {
+        font-size: 21px;
+    }
+    
+    .product_card {
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        height: 100%;
+    }
+
+    .productcard_top h3 {
+        font-size: 20px;
+    }
+
+    .productcard_top {
+        margin-bottom: 25px;
+    }
+    
+    .productcard_top select {
+        font-size: 18px;
+    }    
+
+    .price {
+        font-size: 22px;
+    }
+    
+    .tag {
+        font-size: 15px;
+    }
+
+    .product_grid {
+        column-gap: 35px;
+        row-gap: 35px;
+    }
+    
+    .page_number button {
+        font-size: 17px;
+    }
+
     footer {
         max-width: 1600px;
         margin: 50px auto 0;
+    }
+
+    footer h2 {
+        font-size: 26px;
+    }
+    
+    footer p {
+        font-size: 18px;
+    }
+    
+    footer .copyright {
+        font-size: 16px;
     }
 }
