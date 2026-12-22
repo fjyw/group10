@@ -692,7 +692,11 @@ button.clear_choose:hover {
 
     .product_info h3 {
         overflow-wrap: break-word;
-        font-size: 14px;
+        font-size: 15px;
+    }
+
+    .price {
+        font-size: 15px;
     }
 
     .product_button a, .product_button button {
