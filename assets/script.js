@@ -145,7 +145,7 @@ const product = [
     {
         id: 12,
         name: "減糖手工曲奇",
-        image: "../assets/images/product12.jpg",
+        image: "../assets/images/product12.png",
         category: "cookie",
         sizes: [
             { name: "小包", price: 150 },
@@ -158,7 +158,7 @@ const product = [
     {
         id: 13,
         name: "綜合手作甜點禮盒",
-        image: "../assets/images/product13.jpg",
+        image: "../assets/images/product13.png",
         category: "gift",
         sizes: [
             { name: "小盒", price: 1100 },
@@ -171,7 +171,7 @@ const product = [
     {
         id: 14,
         name: "生乳捲雙享禮盒",
-        image: "../assets/images/product14.jpg",
+        image: "../assets/images/product14.png",
         category: "gift",
         sizes: [
             { name: "小盒", price: 1100 },
@@ -184,7 +184,7 @@ const product = [
     {
         id: 15,
         name: "季節限定茶香禮盒",
-        image: "../assets/images/product15.jpg",
+        image: "../assets/images/product15.png",
         category: "gift",
         sizes: [
             { name: "小盒", price: 650 },
