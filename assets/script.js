@@ -212,6 +212,17 @@ function showProducts(productData) {
     const end = start + productsPerPage;
     const pageProducts = productData.slice(start, end);
 
+    if (productData.length === 0) {
+        productList.innerHTML = "<p class='no_products'>沒有符合條件的商品。</p>";
+    
+        if (productCount) {
+            productCount.textContent = "共0件商品";
+        }
+    
+        showPageNumbers(0);
+        return;
+    }
+
     // 更新商品數量
     if (productCount) {
         productCount.textContent = `共${productData.length}件商品`;
@@ -273,8 +284,12 @@ function showPageNumbers(totalProducts) {
     if (!pageNumber) return;
 
     const totalPages = Math.ceil(totalProducts / productsPerPage);
-
     pageNumber.innerHTML = "";
+
+    // 沒有商品時，不顯示頁碼
+    if(totalPages === 0) {
+        return;
+    }
 
     // 上一頁
     const prev = document.createElement("a");
@@ -624,7 +639,16 @@ document.addEventListener("DOMContentLoaded", function() {
 
         orderForm.addEventListener("submit", function(event) {
             event.preventDefault();
-    
+        
+            // 讀取購物車資料
+            const cart = JSON.parse(localStorage.getItem("cart")) || [];
+        
+            // 確認購物車是否有商品
+            if(cart.length === 0) {
+                alert("購物車目前沒有商品，請先選購商品！");
+                return;
+            }
+        
             alert("訂購資訊填寫完成！請繼續進行付款流程。");
         });
     }
@@ -634,7 +658,11 @@ document.addEventListener("DOMContentLoaded", function() {
     const clear = document.getElementById("clear");
     const sortSelect = document.getElementById("sortSelect");
 
-    let selectedCategory = "all";
+    const urlParams = new URLSearchParams(window.location.search);
+    const urlCategory = urlParams.get("category");
+    const validCategories = ["all", "roll", "cake", "cookie", "gift"];
+
+    let selectedCategory = validCategories.includes(urlCategory)? urlCategory: "all";
 
     function chooseProduct() {
 
@@ -708,13 +736,20 @@ document.addEventListener("DOMContentLoaded", function() {
 
         const sortType = sortSelect ? sortSelect.value : "";
 
+        function getLowestPrice(item) {
+            return Math.min(...item.sizes.map(function(size) {
+                return size.price;
+            }));
+        }
+        
+        // 價格排序
         if(sortType === "price_LtoH") {
             filteredProducts.sort(function(a, b) {
-                return a.sizes[0].price - b.sizes[0].price;
+                return getLowestPrice(a) - getLowestPrice(b);
             });
         } else if(sortType === "price_HtoL") {
             filteredProducts.sort(function(a, b) {
-                return b.sizes[0].price - a.sizes[0].price;
+                return getLowestPrice(b) - getLowestPrice(a);
             });
         }
 
@@ -729,11 +764,16 @@ document.addEventListener("DOMContentLoaded", function() {
         search.addEventListener("input", chooseProduct);
     }
 
-    // 商品分類
     categoryLink.forEach(function(link) {
         link.addEventListener("click", function(event) {
             event.preventDefault();
+    
             selectedCategory = link.dataset.category;
+    
+            const newUrl = new URL(window.location.href);
+            newUrl.searchParams.set("category", selectedCategory);
+            window.history.pushState({}, "", newUrl);
+    
             chooseProduct();
         });
     });
@@ -765,6 +805,10 @@ document.addEventListener("DOMContentLoaded", function() {
             });
     
             selectedCategory = "all";
+
+            const newUrl = new URL(window.location.href);
+            newUrl.searchParams.set("category", "all");
+            window.history.pushState({}, "", newUrl);
             
             if(sortSelect) {
                 sortSelect.value = "";
@@ -776,4 +820,18 @@ document.addEventListener("DOMContentLoaded", function() {
             showProducts(currentProducts);
         });
     }
+
+    window.addEventListener("popstate", function() {
+        const params = new URLSearchParams(window.location.search);
+        const category = params.get("category");
+
+        selectedCategory = validCategories.includes(category)
+            ? category
+            : "all";
+
+        currentPage = 1;
+        chooseProduct();
+    });
+    
+    chooseProduct();
 });
