@@ -1,11 +1,338 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="zh-Hant">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
+  <meta charset="UTF-8">
+  <title>日日焙 - 首頁</title>
+  <style>
+    body {
+      background-color: #faf5ee;
+      color: #4a3525;
+      margin: 0;
+      padding: 0;
+    }
+
+    a {
+      color: #4a3525;
+      text-decoration: none;
+    }
+
+    .wrap {
+      width: 960px;
+      margin: 0 auto;
+      padding: 15px;
+    }
+
+    /* 上方標題列（只有最簡單連結，方便跟組員串接） */
+    .top_bar {
+      background-color: #f0e4d6;
+      border-bottom: 1px solid #d4bea7;
+      padding: 12px 0;
+    }
+
+    .top_inner {
+      width: 960px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 0 15px;
+    }
+
+    .logo {
+      font-size: 24px;
+      font-weight: bold;
+    }
+
+    .menu a {
+      margin-left: 16px;
+      font-size: 16px;
+    }
+
+    /* 動態廣告輪播 */
+    .ad_box {
+      position: relative;
+      border: 1px solid #c9ad93;
+      background-color: #f3e4d0;
+      margin-bottom: 30px;
+      overflow: hidden;
+    }
+
+    .ad_item {
+      display: none;
+      padding: 25px 50px;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .ad_item.show {
+      display: flex;
+    }
+
+    .ad_text {
+      width: 55%;
+    }
+
+    .ad_text h2 {
+      font-size: 26px;
+      margin: 0 0 10px 0;
+    }
+
+    .ad_text p {
+      font-size: 16px;
+      margin: 0 0 16px 0;
+    }
+
+    .ad_btn {
+      display: inline-block;
+      background-color: #b88467;
+      color: #ffffff;
+      padding: 8px 16px;
+      font-size: 15px;
+    }
+
+    .ad_img {
+      width: 280px;
+      height: 185px;
+      object-fit: cover;
+      border: 1px solid #c9ad93;
+    }
+
+    .arrow_btn {
+      position: absolute;
+      top: 50%;
+      margin-top: -18px;
+      width: 30px;
+      height: 36px;
+      background-color: #ffffff;
+      border: 1px solid #b88467;
+      cursor: pointer;
+      font-size: 16px;
+    }
+
+    .prev { left: 10px; }
+    .next { right: 10px; }
+
+    .dots {
+      text-align: center;
+      padding-bottom: 10px;
+    }
+
+    .dot {
+      display: inline-block;
+      width: 10px;
+      height: 10px;
+      background-color: #cbb59f;
+      border-radius: 50%;
+      margin: 0 4px;
+      cursor: pointer;
+    }
+
+    .dot.on {
+      background-color: #8f5d42;
+    }
+
+    /* 推薦商品區塊 */
+    .sec_title {
+      text-align: center;
+      font-size: 22px;
+      margin: 20px 0 15px 0;
+      border-bottom: 1px solid #d4bea7;
+      padding-bottom: 8px;
+    }
+
+    .rec_list {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+    }
+
+    .rec_card {
+      width: 48%;
+      background-color: #ffffff;
+      border: 1px solid #d4bea7;
+      margin-bottom: 16px;
+      padding: 12px;
+      box-sizing: border-box;
+      display: flex;
+      align-items: center;
+    }
+
+    .rec_card img {
+      width: 130px;
+      height: 115px;
+      object-fit: cover;
+      margin-right: 14px;
+      border: 1px solid #e0d0bf;
+    }
+
+    .rec_info h3 {
+      margin: 0 0 6px 0;
+      font-size: 18px;
+    }
+
+    .rec_info p {
+      margin: 4px 0;
+      font-size: 15px;
+    }
+
+    .link_btn {
+      display: inline-block;
+      border: 1px solid #b88467;
+      padding: 4px 10px;
+      font-size: 14px;
+      margin-top: 6px;
+    }
+
+    .footer {
+      text-align: center;
+      background-color: #e4d3c0;
+      padding: 12px;
+      font-size: 14px;
+      margin-top: 30px;
+    }
+  </style>
+  <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
 </head>
 <body>
-    
+
+  <div class="top_bar">
+    <div class="top_inner">
+      <div class="logo"><a href="index.html">日日焙</a></div>
+      <div class="menu">
+        <a href="index.html">首頁</a>
+        <a href="pages/AllProducts.html">全部商品</a>
+        <a href="pages/ShoppingCart.html">購物車</a>
+        <a href="pages/Member.html">會員登入</a>
+      </div>
+    </div>
+  </div>
+
+  <div class="wrap">
+    <!-- 1. 動態廣告輪播 -->
+    <div class="ad_box">
+      <button type="button" class="arrow_btn prev" id="prevBtn">&lt;</button>
+
+      <div class="ad_item show">
+        <div class="ad_text">
+          <h2>主打推薦：無麩質減糖生乳捲</h2>
+          <p>純米粉製作，搭配減糖鮮奶油，清爽不膩口。</p>
+          <a class="ad_btn" href="pages/ProductDetail.html?id=1">查看商品介紹</a>
+        </div>
+        <img class="ad_img" src="assets/product1.jpg" alt="無麩質減糖生乳捲">
+      </div>
+
+      <div class="ad_item">
+        <div class="ad_text">
+          <h2>季節限定：日式茶香生乳捲</h2>
+          <p>抹茶、焙茶、伯爵三款口味，茶香濃郁回甘。</p>
+          <a class="ad_btn" href="pages/ProductDetail.html?id=3">查看商品介紹</a>
+        </div>
+        <img class="ad_img" src="assets/product3.jpg" alt="日式茶香生乳捲">
+      </div>
+
+      <div class="ad_item">
+        <div class="ad_text">
+          <h2>送禮首選：綜合手作甜點禮盒</h2>
+          <p>精選人氣甜點組合，大盒 $1500 / 小盒 $1100。</p>
+          <a class="ad_btn" href="pages/ProductDetail.html?id=13">查看商品介紹</a>
+        </div>
+        <img class="ad_img" src="assets/product13.png" alt="綜合手作甜點禮盒">
+      </div>
+
+      <button type="button" class="arrow_btn next" id="nextBtn">&gt;</button>
+
+      <div class="dots">
+        <span class="dot on" data-index="0"></span>
+        <span class="dot" data-index="1"></span>
+        <span class="dot" data-index="2"></span>
+      </div>
+    </div>
+
+    <!-- 2. 推薦商品 -->
+    <h2 class="sec_title">推薦商品</h2>
+    <div class="rec_list">
+      <div class="rec_card">
+        <img src="assets/product1.jpg" alt="無麩質減糖生乳捲">
+        <div class="rec_info">
+          <h3>無麩質減糖生乳捲</h3>
+          <p>口味：原味、抹茶、焙茶</p>
+          <p>價格：單片 $90 / 整條 $500</p>
+          <a class="link_btn" href="pages/ProductDetail.html?id=1">查看詳情</a>
+        </div>
+      </div>
+
+      <div class="rec_card">
+        <img src="assets/product8.png" alt="經典茶香蛋糕">
+        <div class="rec_info">
+          <h3>經典茶香蛋糕</h3>
+          <p>口味：伯爵、焙茶、抹茶</p>
+          <p>價格：6吋 $600 / 8吋 $800</p>
+          <a class="link_btn" href="pages/ProductDetail.html?id=8">查看詳情</a>
+        </div>
+      </div>
+
+      <div class="rec_card">
+        <img src="assets/product11.png" alt="無麩質手工餅乾">
+        <div class="rec_info">
+          <h3>無麩質手工餅乾</h3>
+          <p>口味：原味、巧克力、蔓越莓</p>
+          <p>價格：小包 $180 / 大包 $480</p>
+          <a class="link_btn" href="pages/ProductDetail.html?id=11">查看詳情</a>
+        </div>
+      </div>
+
+      <div class="rec_card">
+        <img src="assets/product12.png" alt="減糖手工曲奇">
+        <div class="rec_info">
+          <h3>減糖手工曲奇</h3>
+          <p>口味：巧克力、抹茶、奶油</p>
+          <p>價格：小包 $150 / 大包 $390</p>
+          <a class="link_btn" href="pages/ProductDetail.html?id=12">查看詳情</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="footer">
+    © 2026 日日焙
+  </div>
+
+  <script>
+    $(function () {
+      var now = 0;
+      var items = $(".ad_item");
+      var dots = $(".dot");
+
+      function showAd(i) {
+        if (i >= items.length) {
+          now = 0;
+        } else if (i < 0) {
+          now = items.length - 1;
+        } else {
+          now = i;
+        }
+        items.removeClass("show").eq(now).addClass("show");
+        dots.removeClass("on").eq(now).addClass("on");
+      }
+
+      $("#nextBtn").click(function () {
+        showAd(now + 1);
+      });
+
+      $("#prevBtn").click(function () {
+        showAd(now - 1);
+      });
+
+      $(".dot").click(function () {
+        var idx = $(this).data("index");
+        showAd(idx);
+      });
+
+      // 自動輪播
+      setInterval(function () {
+        showAd(now + 1);
+      }, 4000);
+    });
+  </script>
 </body>
 </html>

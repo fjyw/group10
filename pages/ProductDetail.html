@@ -1,11 +1,347 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="zh-Hant">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
+  <meta charset="UTF-8">
+  <title>日日焙 - 產品詳細介紹</title>
+  <style>
+    body {
+      background-color: #faf5ee;
+      color: #4a3525;
+      margin: 0;
+      padding: 0;
+    }
+
+    a {
+      color: #4a3525;
+      text-decoration: none;
+    }
+
+    .wrap {
+      width: 960px;
+      margin: 0 auto;
+      padding: 15px;
+    }
+
+    .top_bar {
+      background-color: #f0e4d6;
+      border-bottom: 1px solid #d4bea7;
+      padding: 12px 0;
+    }
+
+    .top_inner {
+      width: 960px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 0 15px;
+    }
+
+    .logo {
+      font-size: 24px;
+      font-weight: bold;
+    }
+
+    .menu a {
+      margin-left: 16px;
+      font-size: 16px;
+    }
+
+    .path {
+      font-size: 14px;
+      margin-bottom: 15px;
+    }
+
+    .detail_box {
+      display: flex;
+      background-color: #ffffff;
+      border: 1px solid #d4bea7;
+      padding: 20px;
+      margin-bottom: 25px;
+    }
+
+    .left_img {
+      width: 45%;
+      padding-right: 20px;
+    }
+
+    .left_img img {
+      width: 100%;
+      height: 300px;
+      object-fit: cover;
+      border: 1px solid #d4bea7;
+    }
+
+    .right_info {
+      width: 55%;
+    }
+
+    .right_info h1 {
+      font-size: 26px;
+      margin: 0 0 10px 0;
+    }
+
+    .price {
+      font-size: 22px;
+      color: #8f5d42;
+      font-weight: bold;
+      margin: 10px 0;
+    }
+
+    .row {
+      margin: 12px 0;
+      font-size: 16px;
+    }
+
+    .opt_btn {
+      background-color: #ffffff;
+      border: 1px solid #c9ad93;
+      padding: 5px 12px;
+      margin-right: 6px;
+      cursor: pointer;
+    }
+
+    .opt_btn.on {
+      background-color: #efe3d4;
+      border-color: #8f5d42;
+      font-weight: bold;
+    }
+
+    .qty_input {
+      width: 45px;
+      text-align: center;
+      font-size: 15px;
+      padding: 3px;
+    }
+
+    .buy_btn {
+      background-color: #b88467;
+      color: #ffffff;
+      border: none;
+      padding: 9px 20px;
+      font-size: 16px;
+      cursor: pointer;
+      margin-top: 10px;
+    }
+
+    /* 頁籤 */
+    .tabs button {
+      background-color: #f0e4d6;
+      border: 1px solid #d4bea7;
+      border-bottom: none;
+      padding: 8px 16px;
+      cursor: pointer;
+      font-size: 15px;
+    }
+
+    .tabs button.on {
+      background-color: #ffffff;
+      font-weight: bold;
+    }
+
+    .tab_content {
+      display: none;
+      background-color: #ffffff;
+      border: 1px solid #d4bea7;
+      padding: 18px;
+      font-size: 15px;
+      line-height: 1.7;
+    }
+
+    .tab_content.show {
+      display: block;
+    }
+
+    .review_box {
+      border-bottom: 1px solid #e6d8c8;
+      padding: 8px 0;
+    }
+
+    .footer {
+      text-align: center;
+      background-color: #e4d3c0;
+      padding: 12px;
+      font-size: 14px;
+      margin-top: 30px;
+    }
+  </style>
+  <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
 </head>
 <body>
-    
+
+  <div class="top_bar">
+    <div class="top_inner">
+      <div class="logo"><a href="../index.html">日日焙</a></div>
+      <div class="menu">
+        <a href="../index.html">首頁</a>
+        <a href="AllProducts.html">全部商品</a>
+        <a href="ShoppingCart.html">購物車</a>
+        <a href="Member.html">會員登入</a>
+      </div>
+    </div>
+  </div>
+
+  <div class="wrap">
+    <div class="path">
+      <a href="../index.html">首頁</a> &gt; 商品詳細介紹 &gt; <span id="pNamePath">無麩質減糖生乳捲</span>
+    </div>
+
+    <div class="detail_box">
+      <div class="left_img">
+        <img id="pImg" src="../assets/product1.jpg" alt="商品圖片">
+      </div>
+
+      <div class="right_info">
+        <h1 id="pName">無麩質減糖生乳捲</h1>
+        <p id="pTag">特色：減糖、無麩質</p>
+        <p>評分：4.9 顆星</p>
+        <div class="price" id="pPrice">$500</div>
+        <p id="pDesc">採用純米粉取代傳統麵粉，搭配減糖北海道鮮奶油，口感綿密濕潤。</p>
+
+        <div class="row">
+          尺寸：
+          <span id="sizeArea"></span>
+        </div>
+
+        <div class="row">
+          口味：
+          <span id="flavorArea"></span>
+        </div>
+
+        <div class="row">
+          數量：
+          <button type="button" class="opt_btn" id="minusBtn">-</button>
+          <input type="text" class="qty_input" id="qty" value="1" readonly>
+          <button type="button" class="opt_btn" id="plusBtn">+</button>
+        </div>
+
+        <button type="button" class="buy_btn" id="addCartBtn">加入購物車</button>
+        <span id="msg" style="margin-left: 10px; color: #8f5d42;"></span>
+      </div>
+    </div>
+
+    <!-- 下方介紹頁籤 -->
+    <div class="tabs">
+      <button type="button" class="tab_btn on" data-target="t1">商品介紹</button>
+      <button type="button" class="tab_btn" data-target="t2">保存方式</button>
+      <button type="button" class="tab_btn" data-target="t3">顧客評論</button>
+    </div>
+
+    <div class="tab_content show" id="t1">
+      <p id="tabDesc">採用純米粉取代傳統麵粉，搭配減糖北海道鮮奶油，口感綿密濕潤。</p>
+    </div>
+
+    <div class="tab_content" id="t2">
+      <p>冷藏可保存 3 天，冷凍可保存 7 天。</p>
+      <p>建議從冷藏取出後放置約 10 分鐘再食用，口感最佳。</p>
+    </div>
+
+    <div class="tab_content" id="t3">
+      <div class="review_box">
+        <b>陳小姐 (5星)</b>：鮮奶油不會太甜，吃起來很清爽。
+      </div>
+      <div class="review_box">
+        <b>王先生 (5星)</b>：包裝很仔細，家人很喜歡。
+      </div>
+    </div>
+  </div>
+
+  <div class="footer">
+    © 2026 日日焙
+  </div>
+
+  <script>
+    // 15 項商品資料（圖片路徑對應 group10 的 assets/ 資料夾）
+    var goods = [
+      { id: 1, name: "無麩質減糖生乳捲", img: "product1.jpg", price1: 90, label1: "單片", price2: 500, label2: "整條", flavors: ["原味", "抹茶", "焙茶"], tag: "減糖、無麩質", desc: "採用純米粉取代傳統麵粉，搭配減糖鮮奶油，口感綿密清爽。" },
+      { id: 2, name: "北海道鮮乳生乳捲", img: "product2.jpg", price1: 85, label1: "單片", price2: 450, label2: "整條", flavors: ["原味", "抹茶", "焙茶"], tag: "店家推薦、季節限定", desc: "使用北海道鮮乳製作濃醇內餡，搭配鬆軟戚風蛋糕體。" },
+      { id: 3, name: "日式茶香生乳捲", img: "product3.jpg", price1: 80, label1: "單片", price2: 480, label2: "整條", flavors: ["抹茶", "焙茶", "伯爵"], tag: "減糖、無麩質", desc: "嚴選日式茶粉融入蛋糕與鮮奶油中，茶香回甘。" },
+      { id: 4, name: "黑糖風味生乳捲", img: "product4.jpg", price1: 90, label1: "單片", price2: 490, label2: "整條", flavors: ["黑糖"], tag: "店家推薦", desc: "黑糖香氣搭配滑順鮮奶油，溫潤不膩。" },
+      { id: 5, name: "手作巴斯克蛋糕", img: "product5.png", price1: 680, label1: "6吋", price2: 880, label2: "8吋", flavors: ["原味", "抹茶", "巧克力"], tag: "減糖、店家推薦", desc: "高溫烘烤焦香外層，內裡半熟綿密滑順。" },
+      { id: 6, name: "經典糖霜蛋糕", img: "product6.png", price1: 610, label1: "6吋", price2: 780, label2: "8吋", flavors: ["檸檬", "伯爵", "巧克力"], tag: "無麩質", desc: "紮實濕潤磅蛋糕體淋上薄脆糖霜。" },
+      { id: 7, name: "法式手作甜塔", img: "product7.png", price1: 750, label1: "6吋", price2: 950, label2: "8吋", flavors: ["巧克力", "檸檬", "乳酪"], tag: "無麩質、季節限定", desc: "香酥塔皮搭配滑順內餡。" },
+      { id: 8, name: "經典茶香蛋糕", img: "product8.png", price1: 600, label1: "6吋", price2: 800, label2: "8吋", flavors: ["伯爵", "焙茶", "抹茶"], tag: "減糖、無麩質", desc: "茶葉研磨入糕體，充滿淡雅茶香。" },
+      { id: 9, name: "手工鑽石餅乾", img: "product9.png", price1: 150, label1: "小包", price2: 390, label2: "大包", flavors: ["伯爵", "奶油", "巧克力"], tag: "店家推薦", desc: "外圈裹上細砂糖，酥脆帶有奶油香氣。" },
+      { id: 10, name: "法式手工沙布列", img: "product10.png", price1: 160, label1: "小包", price2: 410, label2: "大包", flavors: ["海鹽可可", "奶油", "抹茶"], tag: "季節限定", desc: "微鹹海鹽襯托奶油與可可風味。" },
+      { id: 11, name: "無麩質手工餅乾", img: "product11.png", price1: 180, label1: "小包", price2: 480, label2: "大包", flavors: ["原味", "巧克力", "蔓越莓"], tag: "無麩質", desc: "專為無麩質飲食設計，酥香不刮口。" },
+      { id: 12, name: "減糖手工曲奇", img: "product12.png", price1: 150, label1: "小包", price2: 390, label2: "大包", flavors: ["巧克力", "抹茶", "奶油"], tag: "減糖、季節限定", desc: "低糖配方依然保有入口即化的綿酥口感。" },
+      { id: 13, name: "綜合手作甜點禮盒", img: "product13.png", price1: 1100, label1: "小盒", price2: 1500, label2: "大盒", flavors: ["固定內容"], tag: "店家推薦", desc: "精選人氣生乳捲與手工餅乾組合，送禮體面。" },
+      { id: 14, name: "生乳捲雙享禮盒", img: "product14.png", price1: 1100, label1: "小盒", price2: 1500, label2: "大盒", flavors: ["原味", "抹茶", "焙茶"], tag: "季節限定、減糖", desc: "一次擁有兩條人氣生乳捲。" },
+      { id: 15, name: "季節限定茶香禮盒", img: "product15.png", price1: 650, label1: "小盒", price2: 950, label2: "大盒", flavors: ["固定內容"], tag: "季節限定、減糖", desc: "集結抹茶、焙茶與伯爵系列茶香甜點。" }
+    ];
+
+    $(function () {
+      var params = new URLSearchParams(window.location.search);
+      var id = parseInt(params.get("id"), 10);
+      var item = goods[0];
+
+      for (var i = 0; i < goods.length; i++) {
+        if (goods[i].id === id) {
+          item = goods[i];
+        }
+      }
+
+      $("#pName").text(item.name);
+      $("#pNamePath").text(item.name);
+      $("#pTag").text("特色：" + item.tag);
+      $("#pDesc").text(item.desc);
+      $("#tabDesc").text(item.desc);
+      $("#pPrice").text("$" + item.price2);
+      $("#pImg").attr("src", "../assets/" + item.img);
+
+      // 尺寸按鈕
+      var sizeHtml = '<button type="button" class="opt_btn size_b" data-price="' + item.price1 + '">' + item.label1 + '</button>'
+                   + '<button type="button" class="opt_btn size_b on" data-price="' + item.price2 + '">' + item.label2 + '</button>';
+      $("#sizeArea").html(sizeHtml);
+
+      $("#sizeArea").on("click", ".size_b", function () {
+        $(".size_b").removeClass("on");
+        $(this).addClass("on");
+        $("#pPrice").text("$" + $(this).data("price"));
+      });
+
+      // 口味按鈕
+      var fHtml = "";
+      for (var j = 0; j < item.flavors.length; j++) {
+        var cls = (j === 0) ? "opt_btn flav_b on" : "opt_btn flav_b";
+        fHtml += '<button type="button" class="' + cls + '">' + item.flavors[j] + '</button>';
+      }
+      $("#flavorArea").html(fHtml);
+
+      $("#flavorArea").on("click", ".flav_b", function () {
+        $(".flav_b").removeClass("on");
+        $(this).addClass("on");
+      });
+
+      // 數量加減
+      $("#minusBtn").click(function () {
+        var n = parseInt($("#qty").val(), 10);
+        if (n > 1) {
+          $("#qty").val(n - 1);
+        }
+      });
+
+      $("#plusBtn").click(function () {
+        var n = parseInt($("#qty").val(), 10);
+        if (n < 20) {
+          $("#qty").val(n + 1);
+        }
+      });
+
+      // 加入購物車提示
+      $("#addCartBtn").click(function () {
+        $("#msg").text("已加入購物車！");
+      });
+
+      // 頁籤切換
+      $(".tab_btn").click(function () {
+        var target = $(this).data("target");
+        $(".tab_btn").removeClass("on");
+        $(this).addClass("on");
+        $(".tab_content").removeClass("show");
+        $("#" + target).addClass("show");
+      });
+    });
+  </script>
 </body>
 </html>
