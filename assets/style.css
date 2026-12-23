@@ -417,6 +417,14 @@ button.clear_choose:hover {
     background-color: #C77F5A;
 }
 
+.no_products {
+    grid-column: 1 / -1;
+    text-align: center;
+    padding: 40px 10px;
+    color: #98765B;
+    font-size: 16px;
+}
+
 /* 購物車（填寫資訊區塊） */
 .order_info {
     max-width: 850px;
@@ -743,7 +751,7 @@ button.clear_choose:hover {
 
     .cart_item {
         display: grid;
-        grid-template-columns: 120px minmax(0, 1fr);
+        grid-template-columns: 140px minmax(0, 1fr);
         gap: 18px;
         padding: 20px 0;
         align-items: start;
@@ -766,8 +774,8 @@ button.clear_choose:hover {
     }
 
     .cart_product_image {
-        width: 120px;
-        height: 100px;
+        width: 150px;
+        height: 110px;
         object-fit: cover;
         border-radius: 10px;
     }
@@ -847,12 +855,10 @@ button.clear_choose:hover {
         font-size: 17px;
     }
 
-    .product_grid img{
-        width: 95%;
-        height: 50%;
-        display: block;
-        margin-left: auto;
-        margin-right: auto;
+    .product_grid img {
+        width: 100%;
+        height: 225px;
+        object-fit: cover;
     }
 
     .AllProduct {
@@ -889,6 +895,7 @@ button.clear_choose:hover {
 
     .productcard_top h3 {
         font-size: 20px;
+        transform: translateY(5px);
     }
 
     .productcard_top {
@@ -912,7 +919,7 @@ button.clear_choose:hover {
         row-gap: 35px;
     }
     
-    .page_number button {
+    .page_number a {
         font-size: 17px;
     }
 
