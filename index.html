@@ -22,8 +22,7 @@
       padding: 15px;
     }
 
-    /* 上方標題列（只有最簡單連結，方便跟組員串接） */
-    .top_bar {
+      .top_bar {
       background-color: #f0e4d6;
       border-bottom: 1px solid #d4bea7;
       padding: 12px 0;
@@ -48,8 +47,7 @@
       font-size: 16px;
     }
 
-    /* 動態廣告輪播 */
-    .ad_box {
+      .ad_box {
       position: relative;
       border: 1px solid #c9ad93;
       background-color: #f3e4d0;
@@ -131,8 +129,7 @@
       background-color: #8f5d42;
     }
 
-    /* 推薦商品區塊 */
-    .sec_title {
+       .sec_title {
       text-align: center;
       font-size: 22px;
       margin: 20px 0 15px 0;
@@ -208,8 +205,7 @@
   </div>
 
   <div class="wrap">
-    <!-- 1. 動態廣告輪播 -->
-    <div class="ad_box">
+       <div class="ad_box">
       <button type="button" class="arrow_btn prev" id="prevBtn">&lt;</button>
 
       <div class="ad_item show">
@@ -218,7 +214,7 @@
           <p>純米粉製作，搭配減糖鮮奶油，清爽不膩口。</p>
           <a class="ad_btn" href="pages/ProductDetail.html?id=1">查看商品介紹</a>
         </div>
-        <img class="ad_img" src="assets/product1.jpg" alt="無麩質減糖生乳捲">
+        <img class="ad_img" src="assets/images/product1.jpg" alt="無麩質減糖生乳捲">
       </div>
 
       <div class="ad_item">
@@ -227,7 +223,7 @@
           <p>抹茶、焙茶、伯爵三款口味，茶香濃郁回甘。</p>
           <a class="ad_btn" href="pages/ProductDetail.html?id=3">查看商品介紹</a>
         </div>
-        <img class="ad_img" src="assets/product3.jpg" alt="日式茶香生乳捲">
+        <img class="ad_img" src="../group10/assets/images/product3.jpg" alt="日式茶香生乳捲">
       </div>
 
       <div class="ad_item">
@@ -236,7 +232,7 @@
           <p>精選人氣甜點組合，大盒 $1500 / 小盒 $1100。</p>
           <a class="ad_btn" href="pages/ProductDetail.html?id=13">查看商品介紹</a>
         </div>
-        <img class="ad_img" src="assets/product13.png" alt="綜合手作甜點禮盒">
+        <img class="ad_img" src="assets/images/product13.png" alt="綜合手作甜點禮盒">
       </div>
 
       <button type="button" class="arrow_btn next" id="nextBtn">&gt;</button>
@@ -248,8 +244,7 @@
       </div>
     </div>
 
-    <!-- 2. 推薦商品 -->
-    <h2 class="sec_title">推薦商品</h2>
+      <h2 class="sec_title">推薦商品</h2>
     <div class="rec_list">
       <div class="rec_card">
         <img src="assets/product1.jpg" alt="無麩質減糖生乳捲">
@@ -262,7 +257,7 @@
       </div>
 
       <div class="rec_card">
-        <img src="assets/product8.png" alt="經典茶香蛋糕">
+        <img src="assets/images/product8.png" alt="經典茶香蛋糕">
         <div class="rec_info">
           <h3>經典茶香蛋糕</h3>
           <p>口味：伯爵、焙茶、抹茶</p>
@@ -272,7 +267,7 @@
       </div>
 
       <div class="rec_card">
-        <img src="assets/product11.png" alt="無麩質手工餅乾">
+        <img src="assets/images/product11.png" alt="無麩質手工餅乾">
         <div class="rec_info">
           <h3>無麩質手工餅乾</h3>
           <p>口味：原味、巧克力、蔓越莓</p>
@@ -282,7 +277,7 @@
       </div>
 
       <div class="rec_card">
-        <img src="assets/product12.png" alt="減糖手工曲奇">
+        <img src="assets/images/product12.png" alt="減糖手工曲奇">
         <div class="rec_info">
           <h3>減糖手工曲奇</h3>
           <p>口味：巧克力、抹茶、奶油</p>
@@ -328,8 +323,7 @@
         showAd(idx);
       });
 
-      // 自動輪播
-      setInterval(function () {
+          setInterval(function () {
         showAd(now + 1);
       }, 4000);
     });

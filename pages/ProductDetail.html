@@ -188,7 +188,7 @@
 
     <div class="detail_box">
       <div class="left_img">
-        <img id="pImg" src="../assets/product1.jpg" alt="商品圖片">
+        <img id="pImg" src="../assets/images/product1.png" alt="商品圖片">
       </div>
 
       <div class="right_info">
@@ -220,8 +220,7 @@
       </div>
     </div>
 
-    <!-- 下方介紹頁籤 -->
-    <div class="tabs">
+       <div class="tabs">
       <button type="button" class="tab_btn on" data-target="t1">商品介紹</button>
       <button type="button" class="tab_btn" data-target="t2">保存方式</button>
       <button type="button" class="tab_btn" data-target="t3">顧客評論</button>
@@ -251,9 +250,9 @@
   </div>
 
   <script>
-    // 15 項商品資料（圖片路徑對應 group10 的 assets/ 資料夾）
+   
     var goods = [
-      { id: 1, name: "無麩質減糖生乳捲", img: "product1.jpg", price1: 90, label1: "單片", price2: 500, label2: "整條", flavors: ["原味", "抹茶", "焙茶"], tag: "減糖、無麩質", desc: "採用純米粉取代傳統麵粉，搭配減糖鮮奶油，口感綿密清爽。" },
+      { id: 1, name: "無麩質減糖生乳捲", img: "product2.jpg", price1: 90, label1: "單片", price2: 500, label2: "整條", flavors: ["原味", "抹茶", "焙茶"], tag: "減糖、無麩質", desc: "採用純米粉取代傳統麵粉，搭配減糖鮮奶油，口感綿密清爽。" },
       { id: 2, name: "北海道鮮乳生乳捲", img: "product2.jpg", price1: 85, label1: "單片", price2: 450, label2: "整條", flavors: ["原味", "抹茶", "焙茶"], tag: "店家推薦、季節限定", desc: "使用北海道鮮乳製作濃醇內餡，搭配鬆軟戚風蛋糕體。" },
       { id: 3, name: "日式茶香生乳捲", img: "product3.jpg", price1: 80, label1: "單片", price2: 480, label2: "整條", flavors: ["抹茶", "焙茶", "伯爵"], tag: "減糖、無麩質", desc: "嚴選日式茶粉融入蛋糕與鮮奶油中，茶香回甘。" },
       { id: 4, name: "黑糖風味生乳捲", img: "product4.jpg", price1: 90, label1: "單片", price2: 490, label2: "整條", flavors: ["黑糖"], tag: "店家推薦", desc: "黑糖香氣搭配滑順鮮奶油，溫潤不膩。" },
@@ -289,8 +288,7 @@
       $("#pPrice").text("$" + item.price2);
       $("#pImg").attr("src", "../assets/" + item.img);
 
-      // 尺寸按鈕
-      var sizeHtml = '<button type="button" class="opt_btn size_b" data-price="' + item.price1 + '">' + item.label1 + '</button>'
+            var sizeHtml = '<button type="button" class="opt_btn size_b" data-price="' + item.price1 + '">' + item.label1 + '</button>'
                    + '<button type="button" class="opt_btn size_b on" data-price="' + item.price2 + '">' + item.label2 + '</button>';
       $("#sizeArea").html(sizeHtml);
 
