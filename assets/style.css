@@ -178,11 +178,15 @@ main > div:first-child a:hover {
 
 .ourproduct_intro {
     margin: 20px 5% 30px;
-    padding: 35px 20px;
+    padding: 55px 20px;
     text-align: center;
-    background-color: #F8EEDF;
-    border: 2px solid #B89578;
-    border: 18px;
+    background-image: 
+        linear-gradient(rgba(251, 246, 237, 0.65), rgba(251, 246, 237, 0.65)),
+        url("../assets/images/bake.png");
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    border-radius: 18px;
 }
 
 .ourproduct_intro h1 {
@@ -910,6 +914,30 @@ button.clear_choose:hover {
     
     .page_number button {
         font-size: 17px;
+    }
+
+    .cart_product_info h3 {
+        font-size: 22px;
+    }
+
+    .cart_product_info p {
+        font-size: 17px;
+    }
+
+    .cart_quantity span {
+        font-size: 17px;
+    }
+
+    .cart_quantity button {
+        font-size: 17px;
+    }
+
+    .cart_subtotal {
+        font-size: 20px;
+    }
+
+    .deleteCart {
+        font-size: 16px;
     }
 
     footer {
