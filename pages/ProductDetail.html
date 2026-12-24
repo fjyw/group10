@@ -157,6 +157,10 @@
       padding: 8px 0;
     }
 
+    .review_box:last-child {
+      border-bottom: none;
+    }
+
     .footer {
       text-align: center;
       background-color: #e4d3c0;
@@ -175,7 +179,7 @@
       <div class="menu">
         <a href="../index.html">首頁</a>
         <a href="AllProducts.html">全部商品</a>
-        <a href="ShoppingCart.html">購物車</a>
+        <a href="ShoppingCart.html">購物車 (<span id="cartCount">0</span>)</a>
         <a href="Member.html">會員登入</a>
       </div>
     </div>
@@ -188,7 +192,7 @@
 
     <div class="detail_box">
       <div class="left_img">
-        <img id="pImg" src="../assets/images/product1.png" alt="商品圖片">
+        <img id="pImg" src="../assets/images/product1.jpg" alt="商品圖片">
       </div>
 
       <div class="right_info">
@@ -220,7 +224,7 @@
       </div>
     </div>
 
-       <div class="tabs">
+    <div class="tabs">
       <button type="button" class="tab_btn on" data-target="t1">商品介紹</button>
       <button type="button" class="tab_btn" data-target="t2">保存方式</button>
       <button type="button" class="tab_btn" data-target="t3">顧客評論</button>
@@ -235,14 +239,7 @@
       <p>建議從冷藏取出後放置約 10 分鐘再食用，口感最佳。</p>
     </div>
 
-    <div class="tab_content" id="t3">
-      <div class="review_box">
-        <b>陳小姐 (5星)</b>：鮮奶油不會太甜，吃起來很清爽。
-      </div>
-      <div class="review_box">
-        <b>王先生 (5星)</b>：包裝很仔細，家人很喜歡。
-      </div>
-    </div>
+    <div class="tab_content" id="t3"></div>
   </div>
 
   <div class="footer">
@@ -250,24 +247,209 @@
   </div>
 
   <script>
-   
+    var CART_KEY = "dailybake_cart";
+
     var goods = [
-      { id: 1, name: "無麩質減糖生乳捲", img:"../assets/images/product1.jpg", price1: 90, label1: "單片", price2: 500, label2: "整條", flavors: ["原味", "抹茶", "焙茶"], tag: "減糖、無麩質", desc: "採用純米粉取代傳統麵粉，搭配減糖鮮奶油，口感綿密清爽。" },
-      { id: 2, name: "北海道鮮乳生乳捲", img: "../assets/images/product2.jpg", price1: 85, label1: "單片", price2: 450, label2: "整條", flavors: ["原味", "抹茶", "焙茶"], tag: "店家推薦、季節限定", desc: "使用北海道鮮乳製作濃醇內餡，搭配鬆軟戚風蛋糕體。" },
-      { id: 3, name: "日式茶香生乳捲", img: "../assets/images/product3.jpg", price1: 80, label1: "單片", price2: 480, label2: "整條", flavors: ["抹茶", "焙茶", "伯爵"], tag: "減糖、無麩質", desc: "嚴選日式茶粉融入蛋糕與鮮奶油中，茶香回甘。" },
-      { id: 4, name: "黑糖風味生乳捲", img: "../assets/images/product4.jpg", price1: 90, label1: "單片", price2: 490, label2: "整條", flavors: ["黑糖"], tag: "店家推薦", desc: "黑糖香氣搭配滑順鮮奶油，溫潤不膩。" },
-      { id: 5, name: "手作巴斯克蛋糕", img: "../assets/images/product5.png", price1: 680, label1: "6吋", price2: 880, label2: "8吋", flavors: ["原味", "抹茶", "巧克力"], tag: "減糖、店家推薦", desc: "高溫烘烤焦香外層，內裡半熟綿密滑順。" },
-      { id: 6, name: "經典糖霜蛋糕", img: "../assets/images/product6.png", price1: 610, label1: "6吋", price2: 780, label2: "8吋", flavors: ["檸檬", "伯爵", "巧克力"], tag: "無麩質", desc: "紮實濕潤磅蛋糕體淋上薄脆糖霜。" },
-      { id: 7, name: "法式手作甜塔", img: "../assets/images/product7.png", price1: 750, label1: "6吋", price2: 950, label2: "8吋", flavors: ["巧克力", "檸檬", "乳酪"], tag: "無麩質、季節限定", desc: "香酥塔皮搭配滑順內餡。" },
-      { id: 8, name: "經典茶香蛋糕", img: "../assets/images/product8.png", price1: 600, label1: "6吋", price2: 800, label2: "8吋", flavors: ["伯爵", "焙茶", "抹茶"], tag: "減糖、無麩質", desc: "茶葉研磨入糕體，充滿淡雅茶香。" },
-      { id: 9, name: "手工鑽石餅乾", img: "../assets/images/product9.png", price1: 150, label1: "小包", price2: 390, label2: "大包", flavors: ["伯爵", "奶油", "巧克力"], tag: "店家推薦", desc: "外圈裹上細砂糖，酥脆帶有奶油香氣。" },
-      { id: 10, name: "法式手工沙布列", img: "../assets/images/product10.png", price1: 160, label1: "小包", price2: 410, label2: "大包", flavors: ["海鹽可可", "奶油", "抹茶"], tag: "季節限定", desc: "微鹹海鹽襯托奶油與可可風味。" },
-      { id: 11, name: "無麩質手工餅乾", img: "../assets/images/product11.png", price1: 180, label1: "小包", price2: 480, label2: "大包", flavors: ["原味", "巧克力", "蔓越莓"], tag: "無麩質", desc: "專為無麩質飲食設計，酥香不刮口。" },
-      { id: 12, name: "減糖手工曲奇", img: "../assets/images/product12.png", price1: 150, label1: "小包", price2: 390, label2: "大包", flavors: ["巧克力", "抹茶", "奶油"], tag: "減糖、季節限定", desc: "低糖配方依然保有入口即化的綿酥口感。" },
-      { id: 13, name: "綜合手作甜點禮盒", img: "../assets/images/product13.png", price1: 1100, label1: "小盒", price2: 1500, label2: "大盒", flavors: ["固定內容"], tag: "店家推薦", desc: "精選人氣生乳捲與手工餅乾組合，送禮體面。" },
-      { id: 14, name: "生乳捲雙享禮盒", img: "../assets/images/product14.png", price1: 1100, label1: "小盒", price2: 1500, label2: "大盒", flavors: ["原味", "抹茶", "焙茶"], tag: "季節限定、減糖", desc: "一次擁有兩條人氣生乳捲。" },
-      { id: 15, name: "季節限定茶香禮盒", img: "../assets/images/product15.png", price1: 650, label1: "小盒", price2: 950, label2: "大盒", flavors: ["固定內容"], tag: "季節限定、減糖", desc: "集結抹茶、焙茶與伯爵系列茶香甜點。" }
+      {
+        id: 1, name: "無麩質減糖生乳捲", img: "../assets/images/product1.jpg",
+        flavorImgs: {},
+        price1: 90, label1: "單片", price2: 500, label2: "整條", flavors: ["原味", "抹茶", "焙茶"],
+        flavorLinks: { "抹茶": "ProductDetail.html?id=3&flavor=抹茶", "焙茶": "ProductDetail.html?id=3&flavor=焙茶" },
+        tag: "減糖、無麩質", desc: "採用純米粉取代傳統麵粉，搭配減糖鮮奶油，口感綿密清爽。",
+        reviews: [
+          { user: "陳小姐", star: 5, text: "無麩質版本吃起來完全不乾，減糖鮮奶油非常清爽。" },
+          { user: "林先生", star: 5, text: "家裡有麩質過敏的長輩，終於能安心一起吃生乳捲。" },
+          { user: "周同學", star: 4, text: "退冰十分鐘再切口感最好，配黑咖啡剛剛好。" }
+        ]
+      },
+      {
+        id: 2, name: "北海道鮮乳生乳捲", img: "../assets/images/product2.jpg",
+        flavorImgs: {},
+        price1: 85, label1: "單片", price2: 450, label2: "整條", flavors: ["原味", "抹茶", "焙茶"],
+        flavorLinks: { "抹茶": "ProductDetail.html?id=3&flavor=抹茶", "焙茶": "ProductDetail.html?id=3&flavor=焙茶" },
+        tag: "店家推薦、季節限定", desc: "使用北海道鮮乳製作濃醇內餡，搭配鬆軟戚風蛋糕體。",
+        reviews: [
+          { user: "王太太", star: 5, text: "奶香濃郁但不膩口，小朋友一次可以吃兩片。" },
+          { user: "許小姐", star: 5, text: "蛋糕體很蓬鬆，鮮乳內餡像在吃霜淇淋。" },
+          { user: "趙先生", star: 5, text: "冰冷凍半退冰吃起來超驚艷，回購第二次了。" }
+        ]
+      },
+      {
+        id: 3, name: "日式茶香生乳捲", img: "../assets/images/product3.jpg",
+        flavorImgs: {},
+        price1: 80, label1: "單片", price2: 480, label2: "整條", flavors: ["抹茶", "焙茶", "伯爵"],
+        tag: "減糖、無麩質", desc: "嚴選日式茶粉融入蛋糕與鮮奶油中，茶香回甘。",
+        reviews: [
+          { user: "葉小姐", star: 5, text: "抹茶尾韻帶點微苦回甘，不是死甜的那種。" },
+          { user: "吳先生", star: 5, text: "焙茶香氣很突出，配熱煎茶很搭。" },
+          { user: "劉同學", star: 4, text: "伯爵茶味很優雅，推薦給喜歡茶系甜點的人。" }
+        ]
+      },
+      {
+        id: 4, name: "黑糖風味生乳捲", img: "../assets/images/product4.jpg",
+        flavorImgs: {},
+        price1: 90, label1: "單片", price2: 490, label2: "整條", flavors: ["黑糖"],
+        tag: "店家推薦", desc: "黑糖香氣搭配滑順鮮奶油，溫潤不膩。",
+        reviews: [
+          { user: "蔡小姐", star: 5, text: "黑糖味道很溫潤順口，長輩一吃就愛上。" },
+          { user: "張先生", star: 5, text: "不會太甜，黑糖與鮮奶油比例拿捏得很好。" },
+          { user: "郭小姐", star: 5, text: "冷藏隔天吃風味更融合，下午茶首選。" }
+        ]
+      },
+      {
+        id: 5, name: "手作巴斯克蛋糕", img: "../assets/images/product5.png",
+        flavorImgs: {},
+        price1: 680, label1: "6吋", price2: 880, label2: "8吋", flavors: ["原味", "抹茶", "巧克力"],
+        tag: "減糖、店家推薦", desc: "高溫烘烤焦香外層，內裡半熟綿密滑順。",
+        reviews: [
+          { user: "鄭小姐", star: 5, text: "表層焦香微苦，裡面滑順綿密，口感層次很棒。" },
+          { user: "謝先生", star: 5, text: "慶生買了 8 吋，大家一致說比外面咖啡廳好吃。" },
+          { user: "何小姐", star: 4, text: "巧克力口味濃郁不厚重，減糖吃起來沒負擔。" }
+        ]
+      },
+      {
+        id: 6, name: "經典糖霜蛋糕", img: "../assets/images/product6.png",
+        flavorImgs: {},
+        price1: 610, label1: "6吋", price2: 780, label2: "8吋", flavors: ["檸檬", "伯爵", "巧克力"],
+        tag: "無麩質", desc: "紮實濕潤磅蛋糕體淋上薄脆糖霜。",
+        reviews: [
+          { user: "蘇小姐", star: 5, text: "檸檬糖霜酸甜剛好，外層脆脆的口感很加分。" },
+          { user: "彭先生", star: 5, text: "磅蛋糕體不會乾硬，常溫回溫一下超香。" },
+          { user: "賴太太", star: 5, text: "伯爵香氣迷人，帶去野餐大家都問哪家買的。" }
+        ]
+      },
+      {
+        id: 7, name: "法式手作甜塔", img: "../assets/images/product7.png",
+        flavorImgs: {},
+        price1: 750, label1: "6吋", price2: 950, label2: "8吋", flavors: ["巧克力", "檸檬", "乳酪"],
+        tag: "無麩質、季節限定", desc: "香酥塔皮搭配滑順內餡。",
+        reviews: [
+          { user: "江小姐", star: 5, text: "塔皮烤得很酥香，切開不會馬上散掉。" },
+          { user: "洪先生", star: 5, text: "乳酪內餡細緻，搭配塔皮的奶香很順口。" },
+          { user: "潘同學", star: 4, text: "檸檬塔酸度夠味，夏天吃很消暑。" }
+        ]
+      },
+      {
+        id: 8, name: "經典茶香蛋糕", img: "../assets/images/product8.png",
+        flavorImgs: {},
+        price1: 600, label1: "6吋", price2: 800, label2: "8吋", flavors: ["伯爵", "焙茶", "抹茶"],
+        tag: "減糖、無麩質", desc: "茶葉研磨入糕體，充滿淡雅茶香。",
+        reviews: [
+          { user: "廖小姐", star: 5, text: "每一口都吃得到茶葉細末的香氣，非常耐吃。" },
+          { user: "戴先生", star: 5, text: "減糖設計很貼心，單吃不配飲料也不膩。" },
+          { user: "朱小姐", star: 5, text: "焙茶口味溫和順口，很適合拿來送長輩。" }
+        ]
+      },
+      {
+        id: 9, name: "手工鑽石餅乾", img: "../assets/images/product9.png",
+        flavorImgs: {},
+        price1: 150, label1: "小包", price2: 390, label2: "大包", flavors: ["伯爵", "奶油", "巧克力"],
+        tag: "店家推薦", desc: "外圈裹上細砂糖，酥脆帶有奶油香氣。",
+        reviews: [
+          { user: "胡同學", star: 5, text: "外圈砂糖顆粒咬起來喀滋喀滋，超涮嘴。" },
+          { user: "鍾小姐", star: 5, text: "奶油香氣很純粹，放在辦公室一下子就被搶光。" },
+          { user: "莊先生", star: 4, text: "大包份量很夠，夾鏈包裝保存方便。" }
+        ]
+      },
+      {
+        id: 10, name: "法式手工沙布列", img: "../assets/images/product10.png",
+        flavorImgs: {},
+        price1: 160, label1: "小包", price2: 410, label2: "大包", flavors: ["海鹽可可", "奶油", "抹茶"],
+        tag: "季節限定", desc: "微鹹海鹽襯托奶油與可可風味。",
+        reviews: [
+          { user: "蕭小姐", star: 5, text: "海鹽可可鹹甜平衡得超好，可可味很濃厚。" },
+          { user: "呂先生", star: 5, text: "質地酥鬆化口，配美式咖啡很享受。" },
+          { user: "田小姐", star: 5, text: "抹茶沙布列不會太甜，茶香停留在嘴裡很久。" }
+        ]
+      },
+      {
+        id: 11, name: "無麩質手工餅乾", img: "../assets/images/product11.png",
+        flavorImgs: {},
+        price1: 180, label1: "小包", price2: 480, label2: "大包", flavors: ["原味", "巧克力", "蔓越莓"],
+        tag: "無麩質", desc: "專為無麩質飲食設計，酥香不刮口。",
+        reviews: [
+          { user: "曾太太", star: 5, text: "無麩質餅乾通常容易粉粉的，這款意外酥脆。" },
+          { user: "孫小姐", star: 5, text: "蔓越莓果乾給得很大方，酸甜很好吃。" },
+          { user: "羅先生", star: 4, text: "買給小孩當點心很放心，成分單純。" }
+        ]
+      },
+      {
+        id: 12, name: "減糖手工曲奇", img: "../assets/images/product12.png",
+        flavorImgs: {},
+        price1: 150, label1: "小包", price2: 390, label2: "大包", flavors: ["巧克力", "抹茶", "奶油"],
+        tag: "減糖、季節限定", desc: "低糖配方依然保有入口即化的綿酥口感。",
+        reviews: [
+          { user: "丁小姐", star: 5, text: "真的入口即化，減糖版吃多也不會覺得負擔。" },
+          { user: "涂先生", star: 5, text: "巧克力曲奇香濃不膩，一下就嗑掉半包。" },
+          { user: "沈同學", star: 5, text: "奶油口味很經典，追劇必備點心。" }
+        ]
+      },
+      {
+        id: 13, name: "綜合手作甜點禮盒", img: "../assets/images/product13.png",
+        flavorImgs: {},
+        price1: 1100, label1: "小盒", price2: 1500, label2: "大盒", flavors: ["固定內容"],
+        tag: "店家推薦", desc: "精選人氣生乳捲與手工餅乾組合，送禮體面。",
+        reviews: [
+          { user: "魏小姐", star: 5, text: "禮盒設計很有質感，送客戶非常體面。" },
+          { user: "袁先生", star: 5, text: "一次可以吃到生乳捲跟多種餅乾，很划算。" },
+          { user: "方太太", star: 5, text: "包裝防護做得很到位，宅配來完全沒碎。" }
+        ]
+      },
+      {
+        id: 14, name: "生乳捲雙享禮盒", img: "../assets/images/product14.png",
+        flavorImgs: {},
+        price1: 1100, label1: "小盒", price2: 1500, label2: "大盒", flavors: ["原味", "抹茶", "焙茶"],
+        tag: "季節限定、減糖", desc: "一次擁有兩條人氣生乳捲。",
+        reviews: [
+          { user: "馮小姐", star: 5, text: "家庭聚會買雙享禮盒剛剛好，兩種口味都滿足。" },
+          { user: "宋先生", star: 5, text: "冷凍宅配很新鮮，提袋也很漂亮。" },
+          { user: "曹小姐", star: 5, text: "原味搭抹茶最受歡迎，下次節日再回購。" }
+        ]
+      },
+      {
+        id: 15, name: "季節限定茶香禮盒", img: "../assets/images/product15.png",
+        flavorImgs: {},
+        price1: 650, label1: "小盒", price2: 950, label2: "大盒", flavors: ["固定內容"],
+        tag: "季節限定、減糖", desc: "集結抹茶、焙茶與伯爵系列茶香甜點。",
+        reviews: [
+          { user: "施小姐", star: 5, text: "茶控一定會愛這盒，三種茶香各有特色。" },
+          { user: "柯先生", star: 4, text: "送給喜歡喝茶的朋友，對方說非常合口味。" },
+          { user: "余太太", star: 5, text: "甜度控制得很剛好，配烏龍茶超絕配。" }
+        ]
+      }
     ];
+
+    function getCart() {
+      try {
+        return JSON.parse(localStorage.getItem(CART_KEY)) || [];
+      } catch (e) {
+        return [];
+      }
+    }
+
+    function saveCart(cart) {
+      localStorage.setItem(CART_KEY, JSON.stringify(cart));
+      var totalQty = 0;
+      for (var i = 0; i < cart.length; i++) {
+        totalQty += cart[i].qty;
+      }
+      $("#cartCount").text(totalQty);
+    }
+
+    function renderReviews(list) {
+      var html = "";
+      for (var i = 0; i < list.length; i++) {
+        html += '<div class="review_box"><b>' + list[i].user + ' (' + list[i].star + '星)</b>：' + list[i].text + '</div>';
+      }
+      $("#t3").html(html);
+    }
+
+    function resolveProductImg(item, flavor) {
+      if (item.flavorImgs && item.flavorImgs[flavor]) {
+        return item.flavorImgs[flavor];
+      }
+      return item.img;
+    }
 
     $(function () {
       var params = new URLSearchParams(window.location.search);
@@ -277,7 +459,13 @@
       for (var i = 0; i < goods.length; i++) {
         if (goods[i].id === id) {
           item = goods[i];
+          break;
         }
+      }
+
+      var currentFlavor = params.get("flavor") || item.flavors[0];
+      if (item.flavors.indexOf(currentFlavor) === -1) {
+        currentFlavor = item.flavors[0];
       }
 
       $("#pName").text(item.name);
@@ -286,10 +474,22 @@
       $("#pDesc").text(item.desc);
       $("#tabDesc").text(item.desc);
       $("#pPrice").text("$" + item.price2);
-      $("#pImg").attr("src", "../assets/" + item.img);
 
-            var sizeHtml = '<button type="button" class="opt_btn size_b" data-price="' + item.price1 + '">' + item.label1 + '</button>'
-                   + '<button type="button" class="opt_btn size_b on" data-price="' + item.price2 + '">' + item.label2 + '</button>';
+      $("#pImg")
+        .off("error")
+        .on("error", function () {
+          if ($(this).attr("src") !== item.img) {
+            $(this).attr("src", item.img);
+          }
+        })
+        .attr("src", resolveProductImg(item, currentFlavor));
+
+      renderReviews(item.reviews);
+      saveCart(getCart());
+
+      // 尺寸按鈕
+      var sizeHtml = '<button type="button" class="opt_btn size_b" data-label="' + item.label1 + '" data-price="' + item.price1 + '">' + item.label1 + '</button>'
+                   + '<button type="button" class="opt_btn size_b on" data-label="' + item.label2 + '" data-price="' + item.price2 + '">' + item.label2 + '</button>';
       $("#sizeArea").html(sizeHtml);
 
       $("#sizeArea").on("click", ".size_b", function () {
@@ -298,37 +498,66 @@
         $("#pPrice").text("$" + $(this).data("price"));
       });
 
-      // 口味按鈕
+      // 口味按鈕（讀取網址 flavor 參數並跳轉到對應頁面）
       var fHtml = "";
       for (var j = 0; j < item.flavors.length; j++) {
-        var cls = (j === 0) ? "opt_btn flav_b on" : "opt_btn flav_b";
-        fHtml += '<button type="button" class="' + cls + '">' + item.flavors[j] + '</button>';
+        var flav = item.flavors[j];
+        var cls = (flav === currentFlavor) ? "opt_btn flav_b on" : "opt_btn flav_b";
+        fHtml += '<button type="button" class="' + cls + '" data-flavor="' + flav + '">' + flav + '</button>';
       }
       $("#flavorArea").html(fHtml);
 
       $("#flavorArea").on("click", ".flav_b", function () {
-        $(".flav_b").removeClass("on");
-        $(this).addClass("on");
+        var flav = $(this).data("flavor");
+        if (item.flavorLinks && item.flavorLinks[flav]) {
+          window.location.href = item.flavorLinks[flav];
+          return;
+        }
+        window.location.href = "ProductDetail.html?id=" + item.id + "&flavor=" + encodeURIComponent(flav);
       });
 
       // 數量加減
       $("#minusBtn").click(function () {
         var n = parseInt($("#qty").val(), 10);
-        if (n > 1) {
-          $("#qty").val(n - 1);
-        }
+        if (n > 1) $("#qty").val(n - 1);
       });
 
       $("#plusBtn").click(function () {
         var n = parseInt($("#qty").val(), 10);
-        if (n < 20) {
-          $("#qty").val(n + 1);
-        }
+        if (n < 20) $("#qty").val(n + 1);
       });
 
-      // 加入購物車提示
+      // 加入購物車（寫入 localStorage）
       $("#addCartBtn").click(function () {
-        $("#msg").text("已加入購物車！");
+        var sizeLabel = $(".size_b.on").data("label") || item.label2;
+        var price = parseInt($(".size_b.on").data("price"), 10) || item.price2;
+        var flavor = $(".flav_b.on").data("flavor") || currentFlavor;
+        var qty = parseInt($("#qty").val(), 10) || 1;
+        var imgSrc = $("#pImg").attr("src");
+
+        var cart = getCart();
+        var found = false;
+        for (var i = 0; i < cart.length; i++) {
+          if (cart[i].id === item.id && cart[i].size === sizeLabel && cart[i].flavor === flavor) {
+            cart[i].qty += qty;
+            found = true;
+            break;
+          }
+        }
+        if (!found) {
+          cart.push({
+            id: item.id,
+            name: item.name,
+            size: sizeLabel,
+            flavor: flavor,
+            price: price,
+            qty: qty,
+            img: imgSrc
+          });
+        }
+
+        saveCart(cart);
+        $("#msg").text("已加入購物車（" + flavor + "・" + sizeLabel + " ×" + qty + "）！");
       });
 
       // 頁籤切換
