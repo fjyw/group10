@@ -195,10 +195,12 @@ const product = [
     }
 ];
 
+// 記錄目前的頁數、每頁顯示的數量、目前篩選後的商品
 let currentPage = 1;
 const productsPerPage = 6;
 let currentProducts = product;
 
+// 用DOM動態產生商品卡片和商品資訊
 function showProducts(productData) {
     const productList = document.getElementById("productList");
     const productCount = document.getElementById("productCount");
@@ -278,6 +280,8 @@ function showProducts(productData) {
     showPageNumbers(productData.length);
 }
 
+
+// 依照商品總數產生頁碼、上一頁、下一頁、指定頁數
 function showPageNumbers(totalProducts) {
     const pageNumber = document.querySelector(".page_number");
 
@@ -286,7 +290,7 @@ function showPageNumbers(totalProducts) {
     const totalPages = Math.ceil(totalProducts / productsPerPage);
     pageNumber.innerHTML = "";
 
-    // 沒有商品時，不顯示頁碼
+    // 沒有商品的話就不顯示頁碼
     if(totalPages === 0) {
         return;
     }
@@ -341,6 +345,7 @@ function showPageNumbers(totalProducts) {
 
 document.addEventListener("DOMContentLoaded", function() {
 
+    // 讀取LocalStorage，計算購物車內的商品總數量
     function updateCartCount() {
         const cartCount = document.getElementById("cartCount");
     
@@ -355,6 +360,7 @@ document.addEventListener("DOMContentLoaded", function() {
         cartCount.textContent = totalQuantity;
     }
 
+    // 讀取購物車的資料，動態顯示商品和總金額
     function showCart() {
         const cartList = document.getElementById("cartList");
         const cartTotal = document.getElementById("cartTotal");
@@ -417,6 +423,7 @@ document.addEventListener("DOMContentLoaded", function() {
 
     const cartList = document.getElementById("cartList");
     
+    // 商品數量增減和刪除
     if(cartList) {
         cartList.addEventListener("click", function(e) {
 
@@ -468,6 +475,7 @@ document.addEventListener("DOMContentLoaded", function() {
     showCart();
     showProducts(product);
 
+    // 取得加入購物車視窗、商品尺寸、口味、數量
     const cartModal = document.getElementById("cartModal");
     const modalProductName = document.getElementById("modalProductName");
     const sizeOptions = document.getElementById("sizeOptions");
@@ -477,7 +485,7 @@ document.addEventListener("DOMContentLoaded", function() {
 
     let selectedProduct = null;
 
-    // 點擊加入購物車，開啟商品選擇視窗
+    // 點加入購物車，開啟商品選擇視窗
     const productList = document.getElementById("productList");
 
     if(productList) {
@@ -496,7 +504,7 @@ document.addEventListener("DOMContentLoaded", function() {
             // 顯示商品名稱
             modalProductName.textContent = selectedProduct.name;
 
-            // 產生尺寸選項
+            // 尺寸選項
             sizeOptions.innerHTML = selectedProduct.sizes.map(function(size, index) {
                 return `
                     <label>
@@ -507,7 +515,7 @@ document.addEventListener("DOMContentLoaded", function() {
                 `;
             }).join("");
 
-            // 產生口味選項
+            // 口味選項
             if(selectedProduct.flavor.length > 1 ||
                selectedProduct.flavor[0] !== "固定內容") {
 
@@ -525,7 +533,7 @@ document.addEventListener("DOMContentLoaded", function() {
                 flavorOptions.innerHTML = "<p>固定內容，無須選擇口味</p>";
             }
 
-            // 數量恢復為 1
+            // 數量恢復成1
             cartQuantity.value = 1;
 
             // 開啟視窗
@@ -540,6 +548,7 @@ document.addEventListener("DOMContentLoaded", function() {
         });
     }
 
+    // 取得使用者選擇的商品規格和數量，儲存到LocalStorage
     const productChooseForm = document.getElementById("productChooseForm");
 
     if(productChooseForm) {
@@ -606,6 +615,7 @@ document.addEventListener("DOMContentLoaded", function() {
     }
 
     // 訂購資訊選宅配到家顯示填地址的欄位，選門市自取的話填地址的欄位會隱藏
+    // 配送方式、地址、日期、表單送出
     const orderForm = document.getElementById("orderForm");
 
     if(orderForm) {
@@ -643,7 +653,7 @@ document.addEventListener("DOMContentLoaded", function() {
             // 讀取購物車資料
             const cart = JSON.parse(localStorage.getItem("cart")) || [];
         
-            // 確認購物車是否有商品
+            // 確認購物車有沒有商品
             if(cart.length === 0) {
                 alert("購物車目前沒有商品，請先選購商品！");
                 return;
@@ -653,17 +663,26 @@ document.addEventListener("DOMContentLoaded", function() {
         });
     }
 
+    // 取得搜尋欄、商品分類、清除條件、排序選單
     const search = document.getElementById("search");
     const categoryLink = document.querySelectorAll(".category_link");
     const clear = document.getElementById("clear");
     const sortSelect = document.getElementById("sortSelect");
 
+    // 讀取網址中的商品分類和搜尋關鍵字
     const urlParams = new URLSearchParams(window.location.search);
     const urlCategory = urlParams.get("category");
+    const urlKeyword = urlParams.get("keyword");
+
+    if(search && urlKeyword) {
+        search.value = urlKeyword;
+    }
+
     const validCategories = ["all", "roll", "cake", "cookie", "gift"];
 
     let selectedCategory = validCategories.includes(urlCategory)? urlCategory: "all";
 
+    // 依照關鍵字、分類、特色、口味、價格去篩選商品
     function chooseProduct() {
 
         const keyword = search ? search.value.trim().toLowerCase() : "";
@@ -736,6 +755,7 @@ document.addEventListener("DOMContentLoaded", function() {
 
         const sortType = sortSelect ? sortSelect.value : "";
 
+        // 取得商品最低價格去排序
         function getLowestPrice(item) {
             return Math.min(...item.sizes.map(function(size) {
                 return size.price;
@@ -761,9 +781,29 @@ document.addEventListener("DOMContentLoaded", function() {
 
     // 搜尋
     if(search) {
-        search.addEventListener("input", chooseProduct);
+
+        // 在商品全覽頁搜尋，並且直接篩選
+        if(document.getElementById("productList")) {
+            search.addEventListener("input", chooseProduct);
+        }
+    
+        // 在購物車頁面搜尋商品，按Enter之後會跳轉到商品全覽頁符合的商品
+        else {
+            search.addEventListener("keydown", function(event) {
+    
+                if(event.key === "Enter") {
+                    event.preventDefault();
+    
+                    const keyword = search.value.trim();
+    
+                    window.location.href =
+                        `AllProducts.html?keyword=${encodeURIComponent(keyword)}`;
+                }
+            });
+        }
     }
 
+    // 點商品分類後會更新網址和顯示的商品
     categoryLink.forEach(function(link) {
         link.addEventListener("click", function(event) {
             event.preventDefault();
@@ -791,6 +831,7 @@ document.addEventListener("DOMContentLoaded", function() {
         sortSelect.addEventListener("change", chooseProduct);
     }
 
+    // 把搜尋、分類、特色、口味、價格條件恢復預設
     if(clear) {
         clear.addEventListener("click", function() {
     
@@ -821,6 +862,7 @@ document.addEventListener("DOMContentLoaded", function() {
         });
     }
 
+    // 使用者按了瀏覽器上一頁或下一頁時，重新讀取分類、更新商品
     window.addEventListener("popstate", function() {
         const params = new URLSearchParams(window.location.search);
         const category = params.get("category");
