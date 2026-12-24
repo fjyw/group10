@@ -965,8 +965,7 @@ button.clear_choose:hover {
         font-size: 17px;
     }
     
-    .sidebar .category label,
-    .sidebar .category a {
+    .sidebar .category label, .sidebar .category a {
         font-size: 17px;
     }
     
@@ -992,12 +991,7 @@ button.clear_choose:hover {
         font-size: 22px;
     }
     
-    .AllProduct p,
-    .AllProduct label,
-    .AllProduct select,
-    .AllProduct input,
-    .AllProduct button,
-    .AllProduct a {
+    .AllProduct p, .AllProduct label, .AllProduct select, .AllProduct input, .AllProduct button, .AllProduct a {
         font-size: 18px;
     }
     
