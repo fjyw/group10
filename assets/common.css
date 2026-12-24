@@ -1,0 +1,155 @@
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: "Microsoft JhengHei", sans-serif;
+  background-color: #FAF6F0;
+  color: #3E2723;
+  line-height: 1.6;
+}
+
+a {
+  text-decoration: none;
+  color: inherit;
+}
+
+/* 導覽列 */
+.header {
+  background-color: #FFFDF9;
+  border-bottom: 1px solid #D7C4B2;
+}
+
+.header-in {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 14px 20px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 15px;
+  flex-wrap: wrap;
+}
+
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 22px;
+  font-weight: bold;
+  color: #3E2723;
+}
+
+.logo-icon {
+  width: 32px;
+  height: 32px;
+  background-color: #C87D4B;
+  color: #FFFFFF;
+  border-radius: 6px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 16px;
+}
+
+.nav {
+  display: flex;
+  gap: 18px;
+  list-style: none;
+}
+
+.nav a {
+  font-size: 15px;
+  color: #6D4C41;
+}
+
+.nav a:hover {
+  color: #C87D4B;
+}
+
+.header-right {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.search {
+  display: flex;
+  border: 1px solid #D7C4B2;
+  border-radius: 20px;
+  background-color: #FFFFFF;
+  padding: 4px 10px;
+}
+
+.search input {
+  border: none;
+  outline: none;
+  width: 120px;
+  font-size: 14px;
+}
+
+.search button {
+  border: none;
+  background: none;
+  cursor: pointer;
+}
+
+.top-link {
+  font-size: 14px;
+  padding: 5px 8px;
+  border-radius: 6px;
+}
+
+.top-link:hover {
+  background-color: #F2EAE0;
+}
+
+.cart-num {
+  background-color: #C87D4B;
+  color: #FFFFFF;
+  font-size: 12px;
+  padding: 0 6px;
+  border-radius: 10px;
+  margin-left: 3px;
+}
+
+/* 中間內容區 */
+.main {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 36px 20px 60px;
+}
+
+/* 頁尾 */
+.footer {
+  background-color: #F2E9DE;
+  border-top: 1px solid #D7C4B2;
+  padding: 25px 20px 15px;
+  font-size: 14px;
+  color: #6D4C41;
+}
+
+.footer-in {
+  max-width: 1200px;
+  margin: 0 auto;
+  display: flex;
+  justify-content: space-between;
+  gap: 20px;
+  flex-wrap: wrap;
+}
+
+.footer h4 {
+  color: #3E2723;
+  font-size: 18px;
+  margin-bottom: 6px;
+}
+
+.copy {
+  text-align: center;
+  margin-top: 15px;
+  padding-top: 10px;
+  border-top: 1px solid #D7C4B2;
+  font-size: 13px;
+}
