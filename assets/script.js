@@ -1014,3 +1014,40 @@ document.addEventListener("DOMContentLoaded", function() {
     
     chooseProduct();
 });
+
+// Footer 購物須知與配送須知彈出視窗
+document.addEventListener("DOMContentLoaded", function() {
+
+    const modal = document.getElementById("infoModal");
+    const modalTitle = document.getElementById("modalTitle");
+    const modalBody = document.getElementById("modalBody");
+    const closeModal = document.getElementById("closeModal");
+
+    // 點擊須知連結，開啟視窗
+    document.querySelectorAll(".open_modal").forEach(function(link) {
+        link.addEventListener("click", function(event) {
+            event.preventDefault();
+
+            if (!modal || !modalTitle || !modalBody) return;
+
+            modalTitle.textContent = link.dataset.title;
+            modalBody.innerHTML = link.dataset.body;
+
+            modal.classList.add("open");
+        });
+    });
+
+    // 點擊關閉按鈕
+    if (closeModal && modal) {
+        closeModal.addEventListener("click", function() {
+            modal.classList.remove("open");
+        });
+
+        // 點擊視窗外部也可以關閉
+        modal.addEventListener("click", function(event) {
+            if (event.target === modal) {
+                modal.classList.remove("open");
+            }
+        });
+    }
+});
