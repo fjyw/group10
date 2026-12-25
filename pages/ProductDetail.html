@@ -180,7 +180,7 @@
         <a href="../index.html">首頁</a>
         <a href="AllProducts.html">全部商品</a>
         <a href="ShoppingCart.html">購物車 (<span id="cartCount">0</span>)</a>
-        <a href="Member.html">會員登入</a>
+        <a href="member.html">會員登入</a>
       </div>
     </div>
   </div>
@@ -247,7 +247,7 @@
   </div>
 
   <script>
-    var CART_KEY = "dailybake_cart";
+    var CART_KEY = "cart";
 
     var goods = [
       {
@@ -431,7 +431,7 @@
       localStorage.setItem(CART_KEY, JSON.stringify(cart));
       var totalQty = 0;
       for (var i = 0; i < cart.length; i++) {
-        totalQty += cart[i].qty;
+        totalQty += (cart[i].quantity || cart[i].qty || 0);
       }
       $("#cartCount").text(totalQty);
     }
@@ -527,7 +527,7 @@
         if (n < 20) $("#qty").val(n + 1);
       });
 
-      // 加入購物車（寫入 localStorage）
+      // 加入購物車（寫入 localStorage，與組員 script.js 共用 "cart" 與 quantity / image 欄位）
       $("#addCartBtn").click(function () {
         var sizeLabel = $(".size_b.on").data("label") || item.label2;
         var price = parseInt($(".size_b.on").data("price"), 10) || item.price2;
@@ -538,8 +538,10 @@
         var cart = getCart();
         var found = false;
         for (var i = 0; i < cart.length; i++) {
+          var itemQty = cart[i].quantity || cart[i].qty || 0;
           if (cart[i].id === item.id && cart[i].size === sizeLabel && cart[i].flavor === flavor) {
-            cart[i].qty += qty;
+            cart[i].quantity = itemQty + qty;
+            delete cart[i].qty;
             found = true;
             break;
           }
@@ -551,8 +553,8 @@
             size: sizeLabel,
             flavor: flavor,
             price: price,
-            qty: qty,
-            img: imgSrc
+            quantity: qty,
+            image: imgSrc
           });
         }
 
