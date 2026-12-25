@@ -67,22 +67,15 @@
     .logo {
       display: flex;
       align-items: center;
-      gap: 8px;
-      font-size: 24px;
+      gap: 10px;
+      font-size: 26px;
       font-weight: bold;
-      color: #8c583a;
+      color: #5c3f2e;
     }
 
-    .logo_badge {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      width: 34px;
-      height: 34px;
-      border: 1.5px solid #8c583a;
-      border-radius: 8px;
-      background-color: #f5e6d6;
-      font-size: 18px;
+    .logo_icon {
+      font-size: 32px;
+      line-height: 1;
     }
 
     .menu {
@@ -436,72 +429,99 @@
       font-size: 13px;
     }
 
-    /* 頁尾 */
+    /* 頁尾（對齊第二張圖版面 + PNG 社群圖示） */
     .footer {
-      background-color: #f3e6d8;
-      border-top: 1.5px solid #d4b8a0;
-      padding: 20px 32px;
-      font-size: 13px;
+      background-color: #f5efe6;
+      border-top: 1.5px solid #b89b7d;
+      padding: 28px 40px 22px;
+      font-size: 14px;
+      color: #5c4b3c;
     }
 
     .footer_top {
       display: flex;
       justify-content: space-between;
-      align-items: flex-start;
-      gap: 20px;
+      align-items: flex-end;
+      gap: 24px;
       flex-wrap: wrap;
-      margin-bottom: 14px;
+      margin-bottom: 24px;
+    }
+
+    .footer_brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 28px;
+      font-weight: bold;
+      color: #5c4b3c;
+      margin-bottom: 12px;
+    }
+
+    .footer_brand_icon {
+      font-size: 34px;
+      line-height: 1;
     }
 
     .footer_info p {
-      margin: 4px 0;
-      color: #6b4d3b;
+      margin: 5px 0;
+      color: #5c4b3c;
+      font-size: 14px;
     }
 
-    .footer_links {
+    .footer_right {
       text-align: right;
     }
 
-    .footer_links div {
-      margin-bottom: 10px;
-    }
-
-    .footer_links a:hover {
-      color: #a66e4e;
-      text-decoration: underline;
+    .welcome_contact {
+      margin: 0 0 10px;
+      font-size: 14px;
+      color: #5c4b3c;
     }
 
     .social_row {
       display: flex;
       justify-content: flex-end;
-      gap: 8px;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 10px;
     }
 
-    .social_btn {
+    .social_icon {
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      width: 30px;
-      height: 30px;
-      border-radius: 50%;
-      background-color: #8c583a;
-      color: #ffffff;
-      font-size: 11px;
-      font-weight: bold;
-      cursor: pointer;
-      border: none;
+      width: 34px;
+      height: 34px;
+      border-radius: 7px;
+      overflow: hidden;
     }
 
-    .social_btn:hover {
-      background-color: #a66e4e;
+    .social_icon img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      display: block;
+    }
+
+    .footer_policy {
+      font-size: 12px;
+      color: #7d6754;
+    }
+
+    .footer_policy a {
+      color: #7d6754;
+    }
+
+    .footer_policy a:hover {
+      text-decoration: underline;
     }
 
     .copyright {
       text-align: center;
-      padding-top: 10px;
-      border-top: 1px solid #d4b8a0;
-      color: #7a5a46;
-      font-size: 12px;
+      padding-top: 16px;
+      border-top: 1px solid #b89b7d;
+      color: #5c4b3c;
+      font-size: 13px;
     }
 
     /* 頁尾說明彈窗 */
@@ -557,7 +577,9 @@
       .wrap { padding: 16px; }
       .cat_grid { grid-template-columns: repeat(2, 1fr); }
       .rec_list, .feature_grid, .review_grid { grid-template-columns: 1fr; }
-      .footer_links { text-align: left; }
+      .footer { padding: 22px 20px; }
+      .footer_top { align-items: flex-start; }
+      .footer_right { text-align: left; }
       .social_row { justify-content: flex-start; }
     }
   </style>
@@ -574,7 +596,7 @@
     <div class="top_bar">
       <div class="top_inner">
         <a class="logo" href="index.html">
-          <span class="logo_badge">🧁</span>
+          <span class="logo_icon">🏪</span>
           <span>日日焙</span>
         </a>
 
@@ -765,26 +787,34 @@
     <footer class="footer" id="contact">
       <div class="footer_top">
         <div class="footer_info">
-          <div class="logo" style="margin-bottom: 8px;">
-            <span class="logo_badge">🧁</span>
+          <div class="footer_brand">
+            <span class="footer_brand_icon">🏪</span>
             <span>日日焙</span>
           </div>
-          <p>客服專線：02-XXXX-XXXX</p>
-          <p>營業時間：週一至週日 14:00至21:00</p>
-          <p>門市地址：桃園市中壢區XX路XX號</p>
+          <p>客服專線：03-1234567</p>
+          <p>營業時間：週一至週日14:00至21:00</p>
+          <p>門市地址：桃園市中壢區xx路xx號</p>
         </div>
 
-        <div class="footer_links">
-          <div>
-            <a href="#" class="open_modal" data-title="配送與保存須知" data-body="全館生乳捲與蛋糕類商品採低溫冷藏宅配，出貨後約 1-2 個工作天送達。<br><br>保存方式：冷藏可保存 3 天、冷凍可保存 7 天。建議從冷藏取出後放置約 10 分鐘再食用，口感最佳。">配送與保存須知</a> ｜
-            <a href="#" class="open_modal" data-title="購物須知與流程" data-body="1. 瀏覽「全部商品」選擇尺寸、口味與數量並加入購物車。<br>2. 前往購物車確認明細後填寫收件資料。<br>3. 完成結帳後，我們將於訂單確認後安排每日現作與出貨。">購物須知與流程</a> ｜
-            <a href="#" class="open_modal" data-title="歡迎聯絡我們！" data-body="客服專線：02-XXXX-XXXX<br>營業時間：週一至週日 14:00 至 21:00<br>門市地址：桃園市中壢區XX路XX號<br>客服信箱：service@dailybake.example">歡迎聯絡我們！</a>
-          </div>
+        <div class="footer_right">
+          <p class="welcome_contact">歡迎聯絡我們！</p>
           <div class="social_row">
-            <a class="social_btn" href="https://www.instagram.com/" target="_blank" rel="noopener" title="Instagram">IG</a>
-            <a class="social_btn" href="https://www.facebook.com/" target="_blank" rel="noopener" title="Facebook">FB</a>
-            <a class="social_btn" href="https://line.me/ti/p/" target="_blank" rel="noopener" title="LINE">LINE</a>
-            <a class="social_btn" href="mailto:service@dailybake.example" title="寄信給我們">✉</a>
+            <a class="social_icon" href="https://www.instagram.com/" target="_blank" rel="noopener" title="Instagram">
+              <img src="assets/images/ig.png" alt="IG">
+            </a>
+            <a class="social_icon" href="https://www.facebook.com/" target="_blank" rel="noopener" title="Facebook">
+              <img src="assets/images/fb.png" alt="FB">
+            </a>
+            <a class="social_icon" href="https://line.me/ti/p/" target="_blank" rel="noopener" title="LINE">
+              <img src="assets/images/line.png" alt="LINE">
+            </a>
+            <a class="social_icon" href="mailto:service@dailybake.example" title="寄信給我們">
+              <img src="assets/images/email.png" alt="Email">
+            </a>
+          </div>
+          <div class="footer_policy">
+            <a href="#" class="open_modal" data-title="配送與保存須知" data-body="全館生乳捲與蛋糕類商品採低溫冷藏宅配，出貨後約 1-2 個工作天送達。<br><br>保存方式：冷藏可保存 3 天、冷凍可保存 7 天。建議從冷藏取出後放置約 10 分鐘再食用，口感最佳。">配送與保存須知</a> ｜
+            <a href="#" class="open_modal" data-title="購物須知與流程" data-body="1. 瀏覽「全部商品」選擇尺寸、口味與數量並加入購物車。<br>2. 前往購物車確認明細後填寫收件資料。<br>3. 完成結帳後，我們將於訂單確認後安排每日現作與出貨。">購物須知與流程</a>
           </div>
         </div>
       </div>
