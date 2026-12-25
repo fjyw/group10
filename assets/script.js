@@ -345,13 +345,38 @@ function showPageNumbers(totalProducts) {
 
 document.addEventListener("DOMContentLoaded", function() {
 
+    // 讀取購物車，統一商品名稱和圖片
+    function getCartData() {
+        const cart = JSON.parse(localStorage.getItem("cart")) || [];
+
+        const updatedCart = cart.map(function(item) {
+            const matchedProduct = product.find(function(p) {
+                return p.id === Number(item.id);
+            });
+
+            if (matchedProduct) {
+                return {
+                    ...item,
+                    name: matchedProduct.name,
+                    image: matchedProduct.image
+                };
+            }
+
+            return item;
+        });
+
+        localStorage.setItem("cart", JSON.stringify(updatedCart));
+
+        return updatedCart;
+    }
+
     // 讀取LocalStorage，計算購物車內的商品總數量
     function updateCartCount() {
         const cartCount = document.getElementById("cartCount");
     
         if(!cartCount) return;
     
-        const cart = JSON.parse(localStorage.getItem("cart")) || [];
+        const cart = getCartData();
     
         const totalQuantity = cart.reduce(function(total, item) {
             return total + item.quantity;
@@ -369,7 +394,7 @@ document.addEventListener("DOMContentLoaded", function() {
         if(!cartList || !cartTotal) return;
     
         // 讀取購物車資料
-        const cart = JSON.parse(localStorage.getItem("cart")) || [];
+        const cart = getCartData();
     
         // 購物車沒有商品
         if(cart.length === 0) {
@@ -439,7 +464,7 @@ document.addEventListener("DOMContentLoaded", function() {
         const flavor = button.dataset.flavor;
     
         // 讀取購物車
-        let cart = JSON.parse(localStorage.getItem("cart")) || [];
+        let cart = getCartData();
     
         // 找到對應商品
         const item = cart.find(function(item) {
@@ -582,7 +607,7 @@ document.addEventListener("DOMContentLoaded", function() {
             }
 
             // 讀取原本的購物車資料
-            let cart = JSON.parse(localStorage.getItem("cart")) || [];
+            let cart = getCartData();
 
             // 檢查是否已有相同商品、尺寸和口味
             const existingProduct = cart.find(function(item) {
@@ -651,7 +676,7 @@ document.addEventListener("DOMContentLoaded", function() {
             event.preventDefault();
         
             // 讀取購物車資料
-            const cart = JSON.parse(localStorage.getItem("cart")) || [];
+            const cart = getCartData();
         
             // 確認購物車有沒有商品
             if(cart.length === 0) {
