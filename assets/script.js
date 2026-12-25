@@ -1,6 +1,8 @@
 const product = [
     {
         id: 1,
+        rating: 4.7,
+        reviewCount: 3,
         name: "無麩質減糖生乳捲",
         image: "../assets/images/product1.jpg",
         category: "roll",
@@ -14,6 +16,8 @@ const product = [
 
     {
         id: 2,
+        rating: 5.0,
+        reviewCount: 3,
         name: "北海道鮮乳生乳捲",
         image: "../assets/images/product2.jpg",
         category: "roll",
@@ -27,6 +31,8 @@ const product = [
 
     {
         id: 3,
+        rating: 4.7,
+        reviewCount: 3,
         name: "日式茶香生乳捲",
         image: "../assets/images/product3.jpg",
         category: "roll",
@@ -40,6 +46,8 @@ const product = [
 
     {
         id: 4,
+        rating: 5.0,
+        reviewCount: 3,
         name: "黑糖風味生乳捲",
         image: "../assets/images/product4.jpg",
         category: "roll",
@@ -53,6 +61,8 @@ const product = [
 
     {
         id: 5,
+        rating: 4.7,
+        reviewCount: 3,
         name: "手作巴斯克蛋糕",
         image: "../assets/images/product5.png",
         category: "cake",
@@ -66,6 +76,8 @@ const product = [
 
     {
         id: 6,
+        rating: 5.0,
+        reviewCount: 3,
         name: "經典糖霜蛋糕",
         image: "../assets/images/product6.png",
         category: "cake",
@@ -79,6 +91,8 @@ const product = [
 
     {
         id: 7,
+        rating: 4.7,
+        reviewCount: 3,
         name: "法式手作甜塔",
         image: "../assets/images/product7.png",
         category: "cake",
@@ -92,6 +106,8 @@ const product = [
 
     {
         id: 8,
+        rating: 5.0,
+        reviewCount: 3,
         name: "經典茶香蛋糕",
         image: "../assets/images/product8.png",
         category: "cake",
@@ -105,6 +121,8 @@ const product = [
 
     {
         id: 9,
+        rating: 4.7,
+        reviewCount: 3,
         name: "手工鑽石餅乾",
         image: "../assets/images/product9.png",
         category: "cookie",
@@ -118,6 +136,8 @@ const product = [
 
     {
         id: 10,
+        rating: 5.0,
+        reviewCount: 3,
         name: "法式手工沙布列",
         image: "../assets/images/product10.png",
         category: "cookie",
@@ -131,6 +151,8 @@ const product = [
 
     {
         id: 11,
+        rating: 4.7,
+        reviewCount: 3,
         name: "無麩質手工餅乾",
         image: "../assets/images/product11.png",
         category: "cookie",
@@ -144,6 +166,8 @@ const product = [
 
     {
         id: 12,
+        rating: 5.0,
+        reviewCount: 3,
         name: "減糖手工曲奇",
         image: "../assets/images/product12.png",
         category: "cookie",
@@ -157,6 +181,8 @@ const product = [
 
     {
         id: 13,
+        rating: 5.0,
+        reviewCount: 3,
         name: "綜合手作甜點禮盒",
         image: "../assets/images/product13.png",
         category: "gift",
@@ -170,6 +196,8 @@ const product = [
 
     {
         id: 14,
+        rating: 5.0,
+        reviewCount: 3,
         name: "生乳捲雙享禮盒",
         image: "../assets/images/product14.png",
         category: "gift",
@@ -183,6 +211,8 @@ const product = [
 
     {
         id: 15,
+        rating: 4.7,
+        reviewCount: 3,
         name: "季節限定茶香禮盒",
         image: "../assets/images/product15.png",
         category: "gift",
