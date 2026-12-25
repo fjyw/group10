@@ -10,133 +10,118 @@
     }
 
     body {
-      background-color: #f6ede2;
-      color: #5c3f2e;
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans TC", sans-serif;
       margin: 0;
-      padding: 20px 12px;
+      padding: 0;
+      background-color: #FBF6ED;
+      color: #514238;
+      font-family: "Microsoft JhengHei", "Noto Sans TC", sans-serif;
+      line-height: 1.6;
     }
 
     a {
-      color: #5c3f2e;
+      color: inherit;
       text-decoration: none;
     }
 
-    /* 瀏覽器外框 */
-    .browser_frame {
-      max-width: 1040px;
-      margin: 0 auto;
-      background-color: #fbf6f0;
-      border: 2px solid #c9a78c;
-      border-radius: 12px;
-      overflow: hidden;
+    button, input {
+      font: inherit;
     }
 
-    .browser_bar {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      padding: 10px 16px;
-      background-color: #f3e6d8;
-      border-bottom: 1.5px solid #c9a78c;
-    }
-
-    .win_dot {
-      width: 12px;
-      height: 12px;
-      border-radius: 50%;
-      border: 1.5px solid #b58c6d;
-      background-color: #fbf6f0;
-    }
-
-    /* 頂部導覽列 */
-    .top_bar {
-      background-color: #fbf6f0;
-      border-bottom: 1.5px solid #d4b8a0;
-      padding: 14px 24px;
-    }
-
-    .top_inner {
+    /* 統一的 Header（對齊 style.css） */
+    header {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 14px;
-      flex-wrap: wrap;
+      gap: 25px;
+      padding: 20px 5%;
+      background-color: #FBF6ED;
+      border-bottom: 2px solid #D2B69D;
     }
 
-    .logo {
+    .brand a {
       display: flex;
       align-items: center;
       gap: 10px;
-      font-size: 26px;
+      color: #684F3D;
+      font-size: 28px;
       font-weight: bold;
-      color: #5c3f2e;
-    }
-
-    .logo_icon {
-      font-size: 32px;
-      line-height: 1;
-    }
-
-    .menu {
-      display: flex;
-      align-items: center;
-      gap: 20px;
-      font-size: 15px;
-      font-weight: 500;
-    }
-
-    .menu a:hover {
-      color: #a66e4e;
-    }
-
-    .search_box {
-      display: flex;
-      align-items: center;
-      border: 1.5px solid #c9a78c;
-      border-radius: 999px;
-      background-color: #ffffff;
-      padding: 3px 10px;
-    }
-
-    .search_box input {
-      border: none;
-      outline: none;
-      background: transparent;
-      width: 110px;
-      font-size: 13px;
-      color: #5c3f2e;
-    }
-
-    .search_box button {
-      border: none;
-      background: transparent;
-      cursor: pointer;
-      color: #8c583a;
-      font-size: 14px;
-      padding: 0 2px;
-    }
-
-    .util_links {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-      font-size: 13px;
       white-space: nowrap;
     }
 
+    .brand img {
+      width: 42px;
+      height: 42px;
+      object-fit: contain;
+    }
+
+    nav {
+      display: flex;
+      align-items: center;
+      gap: 22px;
+    }
+
+    nav a {
+      font-size: 16px;
+      white-space: nowrap;
+      transition: color 0.3s;
+    }
+
+    nav a:hover {
+      color: #C77F5A;
+    }
+
+    .utilities {
+      display: flex;
+      align-items: center;
+      gap: 15px;
+    }
+
+    .utilities input {
+      width: 150px;
+      padding: 8px 12px;
+      border: 1px solid #B89578;
+      border-radius: 20px;
+      background-color: #FFF9F2;
+      outline: none;
+    }
+
+    .utilities input:focus {
+      border-color: #C77F5A;
+    }
+
+    .utilities a {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      white-space: nowrap;
+      font-size: 15px;
+    }
+
+    .utilities a:hover {
+      color: #C77F5A;
+    }
+
+    .utilities img {
+      width: 22px;
+      height: 22px;
+      object-fit: contain;
+    }
+
+    /* 中間內容區 */
     .wrap {
-      padding: 24px 32px;
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 28px 5%;
     }
 
     /* 主打輪播區 */
     .ad_box {
       position: relative;
       border: 1.5px solid #c9a78c;
-      border-radius: 10px;
+      border-radius: 12px;
       background-color: #f8efe4;
       padding: 26px 56px 18px;
-      margin-bottom: 28px;
+      margin-bottom: 32px;
     }
 
     .ad_item {
@@ -152,8 +137,8 @@
 
     .ad_img {
       width: 100%;
-      max-width: 560px;
-      height: 220px;
+      max-width: 600px;
+      height: 260px;
       object-fit: cover;
       border: 1.5px solid #c9a78c;
       border-radius: 8px;
@@ -229,7 +214,7 @@
       text-align: center;
       font-size: 20px;
       font-weight: bold;
-      margin: 28px 0 16px;
+      margin: 32px 0 18px;
       color: #5c3f2e;
     }
 
@@ -242,12 +227,12 @@
       background-color: #d4b8a0;
     }
 
-    /* 圓角分類入口 */
+    /* 商品分類 */
     .cat_grid {
       display: grid;
       grid-template-columns: repeat(4, 1fr);
-      gap: 14px;
-      margin-bottom: 28px;
+      gap: 16px;
+      margin-bottom: 32px;
     }
 
     .cat_card {
@@ -266,7 +251,7 @@
 
     .cat_card img {
       width: 100%;
-      height: 110px;
+      height: 130px;
       object-fit: cover;
       border-radius: 6px;
       border: 1px solid #e6d5c3;
@@ -283,7 +268,7 @@
       display: grid;
       grid-template-columns: repeat(2, 1fr);
       gap: 16px;
-      margin-bottom: 28px;
+      margin-bottom: 32px;
     }
 
     .rec_card {
@@ -368,7 +353,7 @@
       display: grid;
       grid-template-columns: repeat(3, 1fr);
       gap: 14px;
-      margin-bottom: 28px;
+      margin-bottom: 32px;
     }
 
     .feature_card {
@@ -429,13 +414,14 @@
       font-size: 13px;
     }
 
-    /* 頁尾（對齊第二張圖版面 + PNG 社群圖示） */
-    .footer {
-      background-color: #f5efe6;
-      border-top: 1.5px solid #b89b7d;
-      padding: 28px 40px 22px;
+    /* 統一的 Footer */
+    footer {
+      background-color: #F5EBDD;
+      border-top: 2px solid #B89578;
+      padding: 30px 5% 15px;
+      margin-top: 40px;
       font-size: 14px;
-      color: #5c4b3c;
+      color: #514238;
     }
 
     .footer_top {
@@ -444,27 +430,27 @@
       align-items: flex-end;
       gap: 24px;
       flex-wrap: wrap;
-      margin-bottom: 24px;
+      margin-bottom: 18px;
     }
 
     .footer_brand {
       display: flex;
       align-items: center;
       gap: 10px;
-      font-size: 28px;
+      font-size: 25px;
       font-weight: bold;
-      color: #5c4b3c;
-      margin-bottom: 12px;
+      color: #684F3D;
+      margin-bottom: 8px;
     }
 
-    .footer_brand_icon {
-      font-size: 34px;
-      line-height: 1;
+    .footer_brand img {
+      width: 40px;
+      height: 40px;
+      object-fit: contain;
     }
 
     .footer_info p {
-      margin: 5px 0;
-      color: #5c4b3c;
+      margin: 4px 0;
       font-size: 14px;
     }
 
@@ -475,40 +461,35 @@
     .welcome_contact {
       margin: 0 0 10px;
       font-size: 14px;
-      color: #5c4b3c;
     }
 
     .social_row {
       display: flex;
       justify-content: flex-end;
       align-items: center;
-      gap: 10px;
+      gap: 12px;
       margin-bottom: 10px;
     }
 
     .social_icon {
       display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      width: 34px;
-      height: 34px;
-      border-radius: 7px;
-      overflow: hidden;
+      width: 28px;
+      height: 28px;
     }
 
     .social_icon img {
       width: 100%;
       height: 100%;
       object-fit: contain;
-      display: block;
+      transition: transform 0.3s;
+    }
+
+    .social_icon img:hover {
+      transform: translateY(-4px);
     }
 
     .footer_policy {
       font-size: 12px;
-      color: #7d6754;
-    }
-
-    .footer_policy a {
       color: #7d6754;
     }
 
@@ -518,10 +499,9 @@
 
     .copyright {
       text-align: center;
-      padding-top: 16px;
-      border-top: 1px solid #b89b7d;
-      color: #5c4b3c;
-      font-size: 13px;
+      padding-top: 14px;
+      border-top: 1px solid #B89578;
+      font-size: 14px;
     }
 
     /* 頁尾說明彈窗 */
@@ -574,253 +554,273 @@
     }
 
     @media (max-width: 820px) {
-      .wrap { padding: 16px; }
-      .cat_grid { grid-template-columns: repeat(2, 1fr); }
-      .rec_list, .feature_grid, .review_grid { grid-template-columns: 1fr; }
-      .footer { padding: 22px 20px; }
-      .footer_top { align-items: flex-start; }
-      .footer_right { text-align: left; }
-      .social_row { justify-content: flex-start; }
+      header {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 15px;
+      }
+      nav {
+        justify-content: center;
+        gap: 30px;
+      }
+      .utilities {
+        flex-wrap: wrap;
+        justify-content: center;
+      }
+      .utilities input {
+        width: 100%;
+      }
+      .cat_grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+      .rec_list, .feature_grid, .review_grid {
+        grid-template-columns: 1fr;
+      }
+      .footer_top {
+        align-items: flex-start;
+      }
+      .footer_right {
+        text-align: left;
+      }
+      .social_row {
+        justify-content: flex-start;
+      }
     }
   </style>
   <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
 </head>
 <body>
-  <div class="browser_frame">
-    <div class="browser_bar">
-      <span class="win_dot"></span>
-      <span class="win_dot"></span>
-      <span class="win_dot"></span>
+  <header>
+    <div class="brand">
+      <a href="index.html">
+        <img src="assets/images/logo.jpg" alt="logo">
+        <span>日日焙</span>
+      </a>
     </div>
 
-    <div class="top_bar">
-      <div class="top_inner">
-        <a class="logo" href="index.html">
-          <span class="logo_icon">🏪</span>
+    <nav>
+      <a href="pages/AboutUs.html">關於我們</a>
+      <a href="pages/AllProducts.html">全部商品</a>
+      <a href="#contact">聯絡我們</a>
+    </nav>
+
+    <div class="utilities">
+      <input type="text" id="searchInput" name="keyword" placeholder="搜尋商品...">
+
+      <a href="pages/ShoppingCart.html">
+        <img src="assets/images/ShoppingCart.png" alt="shopping_cart">
+        購物車（<span id="cartCount">0</span>）
+      </a>
+
+      <a href="pages/member.html">
+        <img src="assets/images/member.png" alt="member">
+        會員登入
+      </a>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <!-- 主打輪播區 -->
+    <div class="ad_box">
+      <button type="button" class="arrow_btn prev" id="prevBtn">&lt;</button>
+
+      <div class="ad_item show">
+        <img class="ad_img" src="assets/images/product1.jpg" alt="無麩質減糖生乳捲">
+        <div class="ad_text">
+          <h2>主打推薦：每日現作，減糖無麩質甜點</h2>
+          <p>嚴選日本鮮奶油與在地食材，烘焙出純粹溫暖的日常美味</p>
+          <a class="ad_btn" href="pages/AllProducts.html">點擊查看推薦商品</a>
+        </div>
+      </div>
+
+      <div class="ad_item">
+        <img class="ad_img" src="assets/images/product3.jpg" alt="日式茶香生乳捲">
+        <div class="ad_text">
+          <h2>季節限定：日式茶香生乳捲</h2>
+          <p>抹茶、焙茶、伯爵三款口味，茶香濃郁回甘。</p>
+          <a class="ad_btn" href="pages/ProductDetail.html?id=3">查看商品介紹</a>
+        </div>
+      </div>
+
+      <div class="ad_item">
+        <img class="ad_img" src="assets/images/product13.png" alt="綜合手作甜點禮盒">
+        <div class="ad_text">
+          <h2>送禮首選：綜合手作甜點禮盒</h2>
+          <p>精選人氣甜點組合，大盒 $1500 / 小盒 $1100。</p>
+          <a class="ad_btn" href="pages/ProductDetail.html?id=13">查看商品介紹</a>
+        </div>
+      </div>
+
+      <button type="button" class="arrow_btn next" id="nextBtn">&gt;</button>
+
+      <div class="dots">
+        <span class="dot on" data-index="0"></span>
+        <span class="dot" data-index="1"></span>
+        <span class="dot" data-index="2"></span>
+      </div>
+    </div>
+
+    <!-- 商品分類 -->
+    <h2 class="sec_title">商品分類</h2>
+    <div class="cat_grid">
+      <a class="cat_card" href="pages/AllProducts.html?category=cake">
+        <img src="assets/images/product5.png" alt="蛋糕">
+        <div class="cat_name">蛋糕</div>
+      </a>
+      <a class="cat_card" href="pages/AllProducts.html?category=cookie">
+        <img src="assets/images/product11.png" alt="手工餅乾">
+        <div class="cat_name">手工餅乾</div>
+      </a>
+      <a class="cat_card" href="pages/AllProducts.html?category=roll">
+        <img src="assets/images/product1.jpg" alt="生乳捲">
+        <div class="cat_name">生乳捲</div>
+      </a>
+      <a class="cat_card" href="pages/AllProducts.html?category=gift">
+        <img src="assets/images/product14.png" alt="精緻禮盒">
+        <div class="cat_name">精緻禮盒</div>
+      </a>
+    </div>
+
+    <!-- 人氣熱銷商品 -->
+    <h2 class="sec_title">人氣熱銷商品・本月主推</h2>
+    <div class="rec_list">
+      <div class="rec_card">
+        <img src="assets/images/product1.jpg" alt="招牌無麩質減糖生乳捲">
+        <div class="rec_info">
+          <h3>招牌無麩質減糖生乳捲</h3>
+          <div class="tags"><span class="tag">無麩質</span><span class="tag">減糖</span></div>
+          <div class="rating">★★★★★ 4.9 (120則評論)</div>
+          <div class="price">$500</div>
+          <div class="card_actions">
+            <a class="btn_outline" href="pages/ProductDetail.html?id=1">查看資訊</a>
+            <button type="button" class="btn_solid add_cart" data-name="招牌無麩質減糖生乳捲">加入購物車</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="rec_card">
+        <img src="assets/images/product8.png" alt="伯爵紅茶磅蛋糕">
+        <div class="rec_info">
+          <h3>伯爵紅茶磅蛋糕</h3>
+          <div class="tags"><span class="tag">無麩質</span><span class="tag">減糖</span></div>
+          <div class="rating">★★★★★ 4.9 (120則評論)</div>
+          <div class="price">$600</div>
+          <div class="card_actions">
+            <a class="btn_outline" href="pages/ProductDetail.html?id=8">查看資訊</a>
+            <button type="button" class="btn_solid add_cart" data-name="伯爵紅茶磅蛋糕">加入購物車</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="rec_card">
+        <img src="assets/images/product12.png" alt="經典巧克力曲奇">
+        <div class="rec_info">
+          <h3>經典巧克力曲奇</h3>
+          <div class="tags"><span class="tag">無麩質</span><span class="tag">減糖</span></div>
+          <div class="rating">★★★★★ 4.9 (120則評論)</div>
+          <div class="price">$390</div>
+          <div class="card_actions">
+            <a class="btn_outline" href="pages/ProductDetail.html?id=12">查看資訊</a>
+            <button type="button" class="btn_solid add_cart" data-name="經典巧克力曲奇">加入購物車</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="rec_card">
+        <img src="assets/images/product11.png" alt="手作燕麥餅乾">
+        <div class="rec_info">
+          <h3>手作燕麥餅乾</h3>
+          <div class="tags"><span class="tag">無麩質</span><span class="tag">減糖</span></div>
+          <div class="rating">★★★★★ 4.9 (120則評論)</div>
+          <div class="price">$480</div>
+          <div class="card_actions">
+            <a class="btn_outline" href="pages/ProductDetail.html?id=11">查看資訊</a>
+            <button type="button" class="btn_solid add_cart" data-name="手作燕麥餅乾">加入購物車</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 品牌故事與烘焙堅持 -->
+    <h2 class="sec_title" id="about">品牌故事與烘焙堅持</h2>
+    <div class="feature_grid">
+      <div class="feature_card">
+        <div class="feature_icon">🥣</div>
+        <div>
+          <h3>每日新鮮手作</h3>
+          <p>職人每日清晨現烤，鎖住最天然的麥香與美味溫度</p>
+        </div>
+      </div>
+      <div class="feature_card">
+        <div class="feature_icon">🍰</div>
+        <div>
+          <h3>嚴選天然食材</h3>
+          <p>使用日本鮮奶油與減糖無麩質配方，吃得安心又無負擔</p>
+        </div>
+      </div>
+      <div class="feature_card">
+        <div class="feature_icon">🚚</div>
+        <div>
+          <h3>低溫冷藏宅配</h3>
+          <p>全程冷鏈配送，新鮮直送到家，安心品嚐美好滋味</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- 顧客真實回饋 -->
+    <h2 class="sec_title">顧客真實回饋與推薦</h2>
+    <div class="review_grid">
+      <div class="review_card">
+        <div class="review_stars">★★★★★</div>
+        <div>口感超綿密！減糖吃起來完全不膩</div>
+      </div>
+      <div class="review_card">
+        <div class="review_stars">★★★★★</div>
+        <div>送禮包裝好有質感，朋友超喜歡</div>
+      </div>
+      <div class="review_card">
+        <div class="review_stars">★★★★★</div>
+        <div>無麩質配方讓過敏的孩子也能安心吃！</div>
+      </div>
+    </div>
+  </main>
+
+  <footer id="contact">
+    <div class="footer_top">
+      <div class="footer_info">
+        <div class="footer_brand">
+          <img src="assets/images/logo.jpg" alt="logo">
           <span>日日焙</span>
-        </a>
-
-        <nav class="menu">
-          <a href="pages/AboutUs.html">關於我們</a>
-          <a href="pages/AllProducts.html">全部商品</a>
-          <a href="#contact">聯絡我們</a>
-        </nav>
-
-        <div class="search_box">
-          <input type="text" id="searchInput" placeholder="搜尋商品...">
-          <button type="button" id="searchBtn" aria-label="搜尋">🔍</button>
         </div>
+        <p>客服專線：03-1234567</p>
+        <p>營業時間：週一至週日14:00至21:00</p>
+        <p>門市地址：桃園市中壢區xx路xx號</p>
+      </div>
 
-        <div class="util_links">
-          <a href="pages/ShoppingCart.html">🛒 購物車 (<span id="cartCount">0</span>)</a>
-          <a href="pages/member.html">👤 會員登入</a>
+      <div class="footer_right">
+        <p class="welcome_contact">歡迎聯絡我們！</p>
+        <div class="social_row">
+          <a class="social_icon" href="https://www.instagram.com/" target="_blank" rel="noopener" title="Instagram">
+            <img src="assets/images/ig.png" alt="IG">
+          </a>
+          <a class="social_icon" href="https://www.facebook.com/" target="_blank" rel="noopener" title="Facebook">
+            <img src="assets/images/fb.png" alt="FB">
+          </a>
+          <a class="social_icon" href="https://line.me/ti/p/" target="_blank" rel="noopener" title="LINE">
+            <img src="assets/images/line.png" alt="LINE">
+          </a>
+          <a class="social_icon" href="mailto:service@dailybake.example" title="寄信給我們">
+            <img src="assets/images/email.png" alt="Email">
+          </a>
+        </div>
+        <div class="footer_policy">
+          <a href="#" class="open_modal" data-title="配送與保存須知" data-body="全館生乳捲與蛋糕類商品採低溫冷藏宅配，出貨後約 1-2 個工作天送達。<br><br>保存方式：冷藏可保存 3 天、冷凍可保存 7 天。建議從冷藏取出後放置約 10 分鐘再食用，口感最佳。">配送與保存須知</a> ｜
+          <a href="#" class="open_modal" data-title="購物須知與流程" data-body="1. 瀏覽「全部商品」選擇尺寸、口味與數量並加入購物車。<br>2. 前往購物車確認明細後填寫收件資料。<br>3. 完成結帳後，我們將於訂單確認後安排每日現作與出貨。">購物須知與流程</a>
         </div>
       </div>
     </div>
-
-    <div class="wrap">
-      <!-- 主打輪播區 -->
-      <div class="ad_box">
-        <button type="button" class="arrow_btn prev" id="prevBtn">&lt;</button>
-
-        <div class="ad_item show">
-          <img class="ad_img" src="assets/images/product1.jpg" alt="無麩質減糖生乳捲">
-          <div class="ad_text">
-            <h2>主打推薦：每日現作，減糖無麩質甜點</h2>
-            <p>嚴選日本鮮奶油與在地食材，烘焙出純粹溫暖的日常美味</p>
-            <a class="ad_btn" href="pages/AllProducts.html">點擊查看推薦商品</a>
-          </div>
-        </div>
-
-        <div class="ad_item">
-          <img class="ad_img" src="assets/images/product3.jpg" alt="日式茶香生乳捲">
-          <div class="ad_text">
-            <h2>季節限定：日式茶香生乳捲</h2>
-            <p>抹茶、焙茶、伯爵三款口味，茶香濃郁回甘。</p>
-            <a class="ad_btn" href="pages/ProductDetail.html?id=3">查看商品介紹</a>
-          </div>
-        </div>
-
-        <div class="ad_item">
-          <img class="ad_img" src="assets/images/product13.png" alt="綜合手作甜點禮盒">
-          <div class="ad_text">
-            <h2>送禮首選：綜合手作甜點禮盒</h2>
-            <p>精選人氣甜點組合，大盒 $1500 / 小盒 $1100。</p>
-            <a class="ad_btn" href="pages/ProductDetail.html?id=13">查看商品介紹</a>
-          </div>
-        </div>
-
-        <button type="button" class="arrow_btn next" id="nextBtn">&gt;</button>
-
-        <div class="dots">
-          <span class="dot on" data-index="0"></span>
-          <span class="dot" data-index="1"></span>
-          <span class="dot" data-index="2"></span>
-        </div>
-      </div>
-
-      <!-- 圓角分類入口 -->
-      <h2 class="sec_title">圓角分類入口</h2>
-      <div class="cat_grid">
-        <a class="cat_card" href="pages/AllProducts.html?category=cake">
-          <img src="assets/images/product5.png" alt="蛋糕">
-          <div class="cat_name">蛋糕</div>
-        </a>
-        <a class="cat_card" href="pages/AllProducts.html?category=cookie">
-          <img src="assets/images/product11.png" alt="手工餅乾">
-          <div class="cat_name">手工餅乾</div>
-        </a>
-        <a class="cat_card" href="pages/AllProducts.html?category=roll">
-          <img src="assets/images/product1.jpg" alt="生乳捲">
-          <div class="cat_name">生乳捲</div>
-        </a>
-        <a class="cat_card" href="pages/AllProducts.html?category=gift">
-          <img src="assets/images/product14.png" alt="精緻禮盒">
-          <div class="cat_name">精緻禮盒</div>
-        </a>
-      </div>
-
-      <!-- 人氣熱銷商品 -->
-      <h2 class="sec_title">人氣熱銷商品・本月主推</h2>
-      <div class="rec_list">
-        <div class="rec_card">
-          <img src="assets/images/product1.jpg" alt="招牌無麩質減糖生乳捲">
-          <div class="rec_info">
-            <h3>招牌無麩質減糖生乳捲</h3>
-            <div class="tags"><span class="tag">無麩質</span><span class="tag">減糖</span></div>
-            <div class="rating">★★★★★ 4.9 (120則評論)</div>
-            <div class="price">$500</div>
-            <div class="card_actions">
-              <a class="btn_outline" href="pages/ProductDetail.html?id=1">查看資訊</a>
-              <button type="button" class="btn_solid add_cart" data-name="招牌無麩質減糖生乳捲">加入購物車</button>
-            </div>
-          </div>
-        </div>
-
-        <div class="rec_card">
-          <img src="assets/images/product8.png" alt="伯爵紅茶磅蛋糕">
-          <div class="rec_info">
-            <h3>伯爵紅茶磅蛋糕</h3>
-            <div class="tags"><span class="tag">無麩質</span><span class="tag">減糖</span></div>
-            <div class="rating">★★★★★ 4.9 (120則評論)</div>
-            <div class="price">$600</div>
-            <div class="card_actions">
-              <a class="btn_outline" href="pages/ProductDetail.html?id=8">查看資訊</a>
-              <button type="button" class="btn_solid add_cart" data-name="伯爵紅茶磅蛋糕">加入購物車</button>
-            </div>
-          </div>
-        </div>
-
-        <div class="rec_card">
-          <img src="assets/images/product12.png" alt="經典巧克力曲奇">
-          <div class="rec_info">
-            <h3>經典巧克力曲奇</h3>
-            <div class="tags"><span class="tag">無麩質</span><span class="tag">減糖</span></div>
-            <div class="rating">★★★★★ 4.9 (120則評論)</div>
-            <div class="price">$390</div>
-            <div class="card_actions">
-              <a class="btn_outline" href="pages/ProductDetail.html?id=12">查看資訊</a>
-              <button type="button" class="btn_solid add_cart" data-name="經典巧克力曲奇">加入購物車</button>
-            </div>
-          </div>
-        </div>
-
-        <div class="rec_card">
-          <img src="assets/images/product11.png" alt="手作燕麥餅乾">
-          <div class="rec_info">
-            <h3>手作燕麥餅乾</h3>
-            <div class="tags"><span class="tag">無麩質</span><span class="tag">減糖</span></div>
-            <div class="rating">★★★★★ 4.9 (120則評論)</div>
-            <div class="price">$480</div>
-            <div class="card_actions">
-              <a class="btn_outline" href="pages/ProductDetail.html?id=11">查看資訊</a>
-              <button type="button" class="btn_solid add_cart" data-name="手作燕麥餅乾">加入購物車</button>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      <!-- 品牌故事與烘焙堅持 -->
-      <h2 class="sec_title" id="about">品牌故事與烘焙堅持</h2>
-      <div class="feature_grid">
-        <div class="feature_card">
-          <div class="feature_icon">🥣</div>
-          <div>
-            <h3>每日新鮮手作</h3>
-            <p>職人每日清晨現烤，鎖住最天然的麥香與美味溫度</p>
-          </div>
-        </div>
-        <div class="feature_card">
-          <div class="feature_icon">🍰</div>
-          <div>
-            <h3>嚴選天然食材</h3>
-            <p>使用日本鮮奶油與減糖無麩質配方，吃得安心又無負擔</p>
-          </div>
-        </div>
-        <div class="feature_card">
-          <div class="feature_icon">🚚</div>
-          <div>
-            <h3>低溫冷藏宅配</h3>
-            <p>全程冷鏈配送，新鮮直送到家，安心品嚐美好滋味</p>
-          </div>
-        </div>
-      </div>
-
-      <!-- 顧客真實回饋 -->
-      <h2 class="sec_title">顧客真實回饋與推薦</h2>
-      <div class="review_grid">
-        <div class="review_card">
-          <div class="review_stars">★★★★★</div>
-          <div>口感超綿密！減糖吃起來完全不膩</div>
-        </div>
-        <div class="review_card">
-          <div class="review_stars">★★★★★</div>
-          <div>送禮包裝好有質感，朋友超喜歡</div>
-        </div>
-        <div class="review_card">
-          <div class="review_stars">★★★★★</div>
-          <div>無麩質配方讓過敏的孩子也能安心吃！</div>
-        </div>
-      </div>
-    </div>
-
-    <footer class="footer" id="contact">
-      <div class="footer_top">
-        <div class="footer_info">
-          <div class="footer_brand">
-            <span class="footer_brand_icon">🏪</span>
-            <span>日日焙</span>
-          </div>
-          <p>客服專線：03-1234567</p>
-          <p>營業時間：週一至週日14:00至21:00</p>
-          <p>門市地址：桃園市中壢區xx路xx號</p>
-        </div>
-
-        <div class="footer_right">
-          <p class="welcome_contact">歡迎聯絡我們！</p>
-          <div class="social_row">
-            <a class="social_icon" href="https://www.instagram.com/" target="_blank" rel="noopener" title="Instagram">
-              <img src="assets/images/ig.png" alt="IG">
-            </a>
-            <a class="social_icon" href="https://www.facebook.com/" target="_blank" rel="noopener" title="Facebook">
-              <img src="assets/images/fb.png" alt="FB">
-            </a>
-            <a class="social_icon" href="https://line.me/ti/p/" target="_blank" rel="noopener" title="LINE">
-              <img src="assets/images/line.png" alt="LINE">
-            </a>
-            <a class="social_icon" href="mailto:service@dailybake.example" title="寄信給我們">
-              <img src="assets/images/email.png" alt="Email">
-            </a>
-          </div>
-          <div class="footer_policy">
-            <a href="#" class="open_modal" data-title="配送與保存須知" data-body="全館生乳捲與蛋糕類商品採低溫冷藏宅配，出貨後約 1-2 個工作天送達。<br><br>保存方式：冷藏可保存 3 天、冷凍可保存 7 天。建議從冷藏取出後放置約 10 分鐘再食用，口感最佳。">配送與保存須知</a> ｜
-            <a href="#" class="open_modal" data-title="購物須知與流程" data-body="1. 瀏覽「全部商品」選擇尺寸、口味與數量並加入購物車。<br>2. 前往購物車確認明細後填寫收件資料。<br>3. 完成結帳後，我們將於訂單確認後安排每日現作與出貨。">購物須知與流程</a>
-          </div>
-        </div>
-      </div>
-      <div class="copyright">© 2026 日日焙 All Rights Reserved.</div>
-    </footer>
-  </div>
+    <div class="copyright">© 2026 日日焙 All Rights Reserved.</div>
+  </footer>
 
   <!-- 說明彈窗 -->
   <div class="modal_bg" id="infoModal">
@@ -935,20 +935,15 @@
         $(this).text("已加入 ✓");
       });
 
-      $("#searchBtn").click(function () {
-        var q = $.trim($("#searchInput").val());
-        if (q) {
-          window.location.href = "pages/AllProducts.html?keyword=" + encodeURIComponent(q);
-        }
-      });
-
       $("#searchInput").keypress(function (e) {
         if (e.which === 13) {
-          $("#searchBtn").click();
+          var q = $.trim($("#searchInput").val());
+          if (q) {
+            window.location.href = "pages/AllProducts.html?keyword=" + encodeURIComponent(q);
+          }
         }
       });
 
-      // 頁尾說明彈窗
       $(".open_modal").click(function (e) {
         e.preventDefault();
         $("#modalTitle").text($(this).data("title"));
