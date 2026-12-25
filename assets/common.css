@@ -1,12 +1,12 @@
 /* 共同設定 */
 * {
   box-sizing: border-box;
+  font-family: "Chiron GoRound TC", sans-serif;
 }
 
 body {
   margin: 0;
   padding: 0;
-  font-family: "Microsoft JhengHei", sans-serif;
   background-color: #FBF6ED;
   color: #514238;
   line-height: 1.6;
