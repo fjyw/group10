@@ -292,7 +292,11 @@ function showProducts(productData) {
             <div class="product_info">
                 <h3>${product.name}</h3>
                 ${tags}
-                <p class="rating">尚無評價</p>
+                <p class="rating">
+                    <span class="stars" style="--rating: ${product.rating}">★★★★★</span>
+                    <span class="rating_number">${product.rating.toFixed(1)}</span>
+                    <span class="review_count">（${product.reviewCount} 則評論）</span>
+                </p>
                 <p class="price">${priceText}</p>
 
                 <div class="product_button">
