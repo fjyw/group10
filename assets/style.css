@@ -894,7 +894,7 @@ button.clear_choose:hover {
     }
 
     .price {
-        font-size: 14px;
+        font-size: 13px;
     }
 
     .product_button a, .product_button button {
@@ -1006,7 +1006,7 @@ button.clear_choose:hover {
     
     .stars {
         display: inline-block;
-        font-size: 13px;
+        font-size: 11px;
         letter-spacing: 0;
         white-space: nowrap;
     }
