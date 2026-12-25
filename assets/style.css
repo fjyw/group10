@@ -733,6 +733,35 @@ button.clear_choose:hover {
     margin: 0;
 }
 
+.rating {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+}
+
+.stars {
+    font-size: 16px;
+    letter-spacing: 1px;
+    background: linear-gradient(
+        90deg,
+        #e5a33b calc(var(--rating) / 5 * 100%),
+        #ddd calc(var(--rating) / 5 * 100%)
+    );
+    background-clip: text;
+    -webkit-background-clip: text;
+    color: transparent;
+}
+
+.rating_number {
+    color: #684f3d;
+    font-weight: bold;
+}
+
+.review_count {
+    color: #999;
+    font-size: 13px;
+}
+
 /* 手機RWD */
 @media (max-width:600px) {
     header {
