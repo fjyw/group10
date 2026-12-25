@@ -201,6 +201,64 @@ footer .copyright {
   text-align: center;
   font-size: 14px;
 }
+/* 頁尾連結與彈窗 */
+.footer_policy {
+  font-size: 13px;
+  color: #7D6754;
+}
+
+.footer_policy a:hover {
+  text-decoration: underline;
+  color: #C77F5A;
+}
+
+.modal_bg {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background-color: rgba(74, 53, 37, 0.45);
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+  z-index: 1000;
+}
+
+.modal_bg.open {
+  display: flex;
+}
+
+.modal_box {
+  width: 100%;
+  max-width: 440px;
+  background-color: #FBF6ED;
+  border: 2px solid #C9A78C;
+  border-radius: 10px;
+  padding: 20px 22px;
+}
+
+.modal_box h3 {
+  margin: 0 0 10px;
+  font-size: 18px;
+  color: #5C3F2E;
+}
+
+.modal_box p {
+  margin: 6px 0;
+  font-size: 14px;
+  line-height: 1.6;
+  color: #6B4D3B;
+}
+
+.modal_close {
+  margin-top: 14px;
+  background-color: #C77F5A;
+  color: #FFFFFF;
+  border: none;
+  border-radius: 6px;
+  padding: 6px 14px;
+  font-size: 13px;
+  cursor: pointer;
+}
 
 /* 手機版 RWD */
 @media (max-width: 600px) {

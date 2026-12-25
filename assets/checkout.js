@@ -149,4 +149,31 @@ if (orderIdEl) {
     }
   }
 }
+/* 頁尾彈窗 */
+var modalLinks = document.querySelectorAll(".open_modal");
+var infoModal = document.getElementById("infoModal");
+var modalTitle = document.getElementById("modalTitle");
+var modalBody = document.getElementById("modalBody");
+var closeModal = document.getElementById("closeModal");
+
+modalLinks.forEach(function (link) {
+  link.addEventListener("click", function (e) {
+    e.preventDefault();
+    modalTitle.textContent = link.dataset.title;
+    modalBody.innerHTML = link.dataset.body;
+    infoModal.classList.add("open");
+  });
+});
+
+if (closeModal && infoModal) {
+  closeModal.addEventListener("click", function () {
+    infoModal.classList.remove("open");
+  });
+
+  infoModal.addEventListener("click", function (e) {
+    if (e.target === infoModal) {
+      infoModal.classList.remove("open");
+    }
+  });
+}
 
