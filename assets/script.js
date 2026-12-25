@@ -676,7 +676,7 @@ document.addEventListener("DOMContentLoaded", function() {
             event.preventDefault();
         
             // 讀取購物車資料
-            const cart = getCartData();
+            const cart = JSON.parse(localStorage.getItem("cart")) || [];
         
             // 確認購物車有沒有商品
             if(cart.length === 0) {
@@ -684,7 +684,22 @@ document.addEventListener("DOMContentLoaded", function() {
                 return;
             }
         
-            alert("訂購資訊填寫完成！請繼續進行付款流程。");
+            // 前往付款頁面
+            // 儲存收件資訊
+            const orderInfo = {
+                recipient: document.getElementById("recipient").value,
+                phone: document.getElementById("phone").value,
+                email: document.getElementById("email").value,
+                delivery: document.getElementById("delivery").value,
+                address: document.getElementById("address").value,
+                date: document.getElementById("date").value,
+                other: document.getElementById("other").value
+            };
+
+            localStorage.setItem("orderInfo", JSON.stringify(orderInfo));
+
+            // 前往付款頁面
+            window.location.href = "Checkout.html";
         });
     }
 
