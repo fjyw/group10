@@ -343,6 +343,69 @@ function showPageNumbers(totalProducts) {
     pageNumber.appendChild(next);
 }
 
+// 依照商品編號和口味，取得對應圖片
+function getFlavorImage(productId, flavor) {
+
+    const flavorImages = {
+        1: {
+            "抹茶": "../assets/images/product1_matcha.png",
+            "焙茶": "../assets/images/product1_roastedTea.jpg"
+        },
+        2: {
+            "抹茶": "../assets/images/product2_matcha.jpg",
+            "焙茶": "../assets/images/product2_roastedTea.jpg"
+        },
+        3: {
+            "伯爵": "../assets/images/product3_earl.jpg",
+            "焙茶": "../assets/images/product3_roastedTea.jpg"
+        },
+        5: {
+            "巧克力": "../assets/images/product5_chocolate.jpg",
+            "抹茶": "../assets/images/product5_matcha.jpg"
+        },
+        6: {
+            "巧克力": "../assets/images/product6_chocolate.jpg",
+            "伯爵": "../assets/images/product6_earl.jpg"
+        },
+        7: {
+            "乳酪": "../assets/images/product7_cheese.jpg",
+            "巧克力": "../assets/images/product7_chocolate.jpg"
+        },
+        8: {
+            "抹茶": "../assets/images/product8_matcha.jpg",
+            "焙茶": "../assets/images/product8_roastedTea.jpg"
+        },
+        9: {
+            "巧克力": "../assets/images/product9_chocolate.jpg",
+            "伯爵": "../assets/images/product9_earl.jpg"
+        },
+        10: {
+            "抹茶": "../assets/images/product10_matcha.jpg",
+            "海鹽可可": "../assets/images/product10_seaSaltCocoa.jpg"
+        },
+        11: {
+            "蔓越莓": "../assets/images/product11_cranberry.jpg",
+            "原味": "../assets/images/product11_origin.jpg"
+        },
+        12: {
+            "巧克力": "../assets/images/product12_chocolate.jpg",
+            "抹茶": "../assets/images/product12_matcha.jpg"
+        },
+        14: {
+            "抹茶": "../assets/images/product14_matcha.jpg",
+            "焙茶": "../assets/images/product14_roastedTea.jpg"
+        }
+    };
+
+    const matchedProduct = product.find(function(item) {
+        return item.id === Number(productId);
+    });
+
+    if (!matchedProduct) return "";
+
+    return flavorImages[productId]?.[flavor] || matchedProduct.image;
+}
+
 document.addEventListener("DOMContentLoaded", function() {
 
     // 讀取購物車，統一商品名稱和圖片
@@ -358,7 +421,7 @@ document.addEventListener("DOMContentLoaded", function() {
                 return {
                     ...item,
                     name: matchedProduct.name,
-                    image: matchedProduct.image
+                    image: getFlavorImage(matchedProduct.id, item.flavor)
                 };
             }
 
@@ -379,7 +442,7 @@ document.addEventListener("DOMContentLoaded", function() {
         const cart = getCartData();
     
         const totalQuantity = cart.reduce(function(total, item) {
-            return total + item.quantity;
+            return total + Number(item.quantity);
         }, 0);
     
         cartCount.textContent = totalQuantity;
@@ -622,7 +685,7 @@ document.addEventListener("DOMContentLoaded", function() {
                 cart.push({
                     id: selectedProduct.id,
                     name: selectedProduct.name,
-                    image: selectedProduct.image,
+                    image: getFlavorImage(selectedProduct.id, flavor),
                     size: size.name,
                     flavor: flavor,
                     price: size.price,
