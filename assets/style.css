@@ -982,6 +982,60 @@ button.clear_choose:hover {
         min-width: 0;
         width: 100%;
     }
+
+    .about_page {
+        padding: 25px 4%;
+    }
+
+    .team_section {
+        margin-bottom: 30px;
+    }
+
+    .team_section h2 {
+        font-size: 25px;
+    }
+
+    .team_section > p {
+        font-size: 14px;
+        margin-bottom: 22px;
+    }
+
+    .team_list {
+        grid-template-columns: 1fr;
+        gap: 18px;
+    }
+
+    .team_card {
+        padding: 22px 18px;
+    }
+
+    .team_number {
+        font-size: 26px;
+    }
+
+    .team_card h3 {
+        font-size: 19px;
+    }
+
+    .team_role {
+        font-size: 13px;
+        overflow-wrap: anywhere;
+    }
+
+    .team_reflection {
+        padding: 13px;
+        margin-top: 15px;
+    }
+
+    .team_reflection h4 {
+        font-size: 15px;
+    }
+
+    .team_reflection p {
+        font-size: 13px;
+        line-height: 1.8;
+        overflow-wrap: anywhere;
+    }
 }
 
 
