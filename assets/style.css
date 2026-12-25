@@ -761,6 +761,48 @@ button.clear_choose:hover {
     color: #999;
     font-size: 13px;
 }
+/* AboutUs  */
+.team_card {
+    transition: transform 0.3s, box-shadow 0.3s;
+}
+
+.team_card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 8px 18px rgba(104, 79, 61, 0.12);
+}
+
+.team_card:hover .team_number {
+    color: #C77F5A;
+}
+
+.team_number {
+    transition: color 0.3s;
+}
+
+/* 分工標籤 */
+.role_tags {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 6px;
+    min-height: 60px; 
+    align-content: flex-start;
+    margin: 10px 0 14px;
+}
+
+.role_tag {
+    background-color: #F1E0CE;
+    color: #684F3D;
+    font-size: 13px;
+    padding: 4px 10px;
+    border-radius: 20px;
+}
+
+/* 個人心得 */
+.team_reflection {
+    border: 1px dashed #D2B69D;
+}
+
 
 /* 手機RWD */
 @media (max-width:600px) {
