@@ -1,6 +1,7 @@
 /* 共同設定 */
 * {
     box-sizing: border-box;
+    font-family: "Chiron GoRound TC", sans-serif;
 }
 
 body {
