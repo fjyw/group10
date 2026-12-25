@@ -383,15 +383,15 @@ function getFlavorImage(productId, flavor) {
     const flavorImages = {
         1: {
             "抹茶": "../assets/images/product1_matcha.png",
-            "焙茶": "../assets/images/product1_roastedTea.jpg"
+            "焙茶": "../assets/images/product1_roastedtea.jpg"
         },
         2: {
             "抹茶": "../assets/images/product2_matcha.jpg",
-            "焙茶": "../assets/images/product2_roastedTea.jpg"
+            "焙茶": "../assets/images/product2_roastedtea.jpg"
         },
         3: {
             "伯爵": "../assets/images/product3_earl.jpg",
-            "焙茶": "../assets/images/product3_roastedTea.jpg"
+            "焙茶": "../assets/images/product3_roastedtea.jpg"
         },
         5: {
             "巧克力": "../assets/images/product5_chocolate.jpg",
@@ -407,7 +407,7 @@ function getFlavorImage(productId, flavor) {
         },
         8: {
             "抹茶": "../assets/images/product8_matcha.jpg",
-            "焙茶": "../assets/images/product8_roastedTea.jpg"
+            "焙茶": "../assets/images/product8_roastedtea.jpg"
         },
         9: {
             "巧克力": "../assets/images/product9_chocolate.jpg",
@@ -415,7 +415,7 @@ function getFlavorImage(productId, flavor) {
         },
         10: {
             "抹茶": "../assets/images/product10_matcha.jpg",
-            "海鹽可可": "../assets/images/product10_seaSaltCocoa.jpg"
+            "海鹽可可": "../assets/images/product10_seasaltcocoa.jpg"
         },
         11: {
             "蔓越莓": "../assets/images/product11_cranberry.jpg",
