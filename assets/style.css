@@ -851,7 +851,7 @@ button.clear_choose:hover {
     }
 
     .price {
-        font-size: 15px;
+        font-size: 14px;
     }
 
     .product_button a, .product_button button {
@@ -950,6 +950,37 @@ button.clear_choose:hover {
     .deleteCart {
         font-size: 13px;
         white-space: nowrap;
+    }
+
+    .rating {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 2px 4px;
+        min-width: 0;
+        line-height: 1.5;
+    }
+    
+    .stars {
+        display: inline-block;
+        font-size: 13px;
+        letter-spacing: 0;
+        white-space: nowrap;
+    }
+    
+    .rating_number {
+        font-size: 12px;
+        white-space: nowrap;
+    }
+    
+    .review_count {
+        font-size: 11px;
+        white-space: nowrap;
+    }
+    
+    .product_info {
+        min-width: 0;
+        width: 100%;
     }
 }
 
@@ -1104,5 +1135,21 @@ button.clear_choose:hover {
     
     footer .copyright {
         font-size: 16px;
+    }
+
+    .stars {
+        font-size: 19px;
+    }
+
+    .rating_number {
+        font-size: 15px;
+    }
+
+    .review_count {
+        font-size: 15px;
+    }
+
+    .product_card .price {
+        font-size: 20px !important;
     }
 }
