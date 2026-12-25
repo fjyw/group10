@@ -578,8 +578,8 @@
           <span>日日焙</span>
         </a>
 
-          <nav class="menu">
-          <a href="#about">關於我們</a>
+        <nav class="menu">
+          <a href="pages/AboutUs.html">關於我們</a>
           <a href="pages/AllProducts.html">全部商品</a>
           <a href="#contact">聯絡我們</a>
         </nav>
@@ -591,7 +591,7 @@
 
         <div class="util_links">
           <a href="pages/ShoppingCart.html">🛒 購物車 (<span id="cartCount">0</span>)</a>
-          <a href="pages/Member.html">👤 會員登入</a>
+          <a href="pages/member.html">👤 會員登入</a>
         </div>
       </div>
     </div>
@@ -640,19 +640,19 @@
       <!-- 圓角分類入口 -->
       <h2 class="sec_title">圓角分類入口</h2>
       <div class="cat_grid">
-        <a class="cat_card" href="pages/AllProducts.html?cat=蛋糕">
+        <a class="cat_card" href="pages/AllProducts.html?category=cake">
           <img src="assets/images/product5.png" alt="蛋糕">
           <div class="cat_name">蛋糕</div>
         </a>
-        <a class="cat_card" href="pages/AllProducts.html?cat=餅乾">
+        <a class="cat_card" href="pages/AllProducts.html?category=cookie">
           <img src="assets/images/product11.png" alt="手工餅乾">
           <div class="cat_name">手工餅乾</div>
         </a>
-        <a class="cat_card" href="pages/AllProducts.html?cat=生乳捲">
+        <a class="cat_card" href="pages/AllProducts.html?category=roll">
           <img src="assets/images/product1.jpg" alt="生乳捲">
           <div class="cat_name">生乳捲</div>
         </a>
-        <a class="cat_card" href="pages/AllProducts.html?cat=禮盒">
+        <a class="cat_card" href="pages/AllProducts.html?category=gift">
           <img src="assets/images/product14.png" alt="精緻禮盒">
           <div class="cat_name">精緻禮盒</div>
         </a>
@@ -806,7 +806,53 @@
       var now = 0;
       var items = $(".ad_item");
       var dots = $(".dot");
-      var cartCount = 0;
+
+      var hotProducts = {
+        "招牌無麩質減糖生乳捲": {
+          id: 1,
+          name: "無麩質減糖生乳捲",
+          image: "../assets/images/product1.jpg",
+          size: "整條",
+          flavor: "原味",
+          price: 500
+        },
+        "伯爵紅茶磅蛋糕": {
+          id: 8,
+          name: "經典茶香蛋糕",
+          image: "../assets/images/product8.png",
+          size: "6吋",
+          flavor: "伯爵",
+          price: 600
+        },
+        "經典巧克力曲奇": {
+          id: 12,
+          name: "減糖手工曲奇",
+          image: "../assets/images/product12.png",
+          size: "大包",
+          flavor: "巧克力",
+          price: 390
+        },
+        "手作燕麥餅乾": {
+          id: 11,
+          name: "無麩質手工餅乾",
+          image: "../assets/images/product11.png",
+          size: "大包",
+          flavor: "原味",
+          price: 480
+        }
+      };
+
+      function getCart() {
+        return JSON.parse(localStorage.getItem("cart")) || [];
+      }
+
+      function syncCartCount() {
+        var cart = getCart();
+        var total = cart.reduce(function (sum, item) {
+          return sum + item.quantity;
+        }, 0);
+        $("#cartCount").text(total);
+      }
 
       function showAd(i) {
         if (i >= items.length) {
@@ -829,15 +875,40 @@
       }, 4000);
 
       $(".add_cart").click(function () {
-        cartCount += 1;
-        $("#cartCount").text(cartCount);
+        var keyName = $(this).data("name");
+        var target = hotProducts[keyName];
+        if (!target) return;
+
+        var cart = getCart();
+        var existing = cart.find(function (item) {
+          return item.id === target.id &&
+                 item.size === target.size &&
+                 item.flavor === target.flavor;
+        });
+
+        if (existing) {
+          existing.quantity += 1;
+        } else {
+          cart.push({
+            id: target.id,
+            name: target.name,
+            image: target.image,
+            size: target.size,
+            flavor: target.flavor,
+            price: target.price,
+            quantity: 1
+          });
+        }
+
+        localStorage.setItem("cart", JSON.stringify(cart));
+        syncCartCount();
         $(this).text("已加入 ✓");
       });
 
       $("#searchBtn").click(function () {
         var q = $.trim($("#searchInput").val());
         if (q) {
-          window.location.href = "pages/AllProducts.html?q=" + encodeURIComponent(q);
+          window.location.href = "pages/AllProducts.html?keyword=" + encodeURIComponent(q);
         }
       });
 
@@ -860,6 +931,8 @@
           $("#infoModal").removeClass("open");
         }
       });
+
+      syncCartCount();
     });
   </script>
 </body>
