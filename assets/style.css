@@ -829,7 +829,6 @@ button.clear_choose:hover {
     transform: translateY(-4px);
 }
 
-/* 頁尾須知連結 */
 .footer_policy {
     font-size: 12px;
     color: #7d6754;
@@ -839,7 +838,6 @@ button.clear_choose:hover {
     text-decoration: underline;
 }
 
-/* 頁尾說明彈窗 */
 .modal_bg {
     display: none;
     position: fixed;
