@@ -45,7 +45,9 @@
         <div id="cartList"></div>
     
         <div class="cart_total">
-            <p>商品總金額：$<span id="cartTotal">0</span></p>
+            <p>商品金額：$<span id="cartSubtotal">0</span></p>
+            <p>運費：$<span id="cartShipping">0</span></p>
+            <p>應付總金額：$<span id="cartTotal">0</span></p>
         </div>
     </section>
 
@@ -69,12 +71,9 @@
             </div>
 
             <div class="order_info_category">
-                <label for="delivery">配送方式</label>
-                <select name="delivery" id="delivery" required>
-                    <option value="">請選擇配送方式</option>
-                    <option value="home">宅配到家</option>
-                    <option value="store">門市自取</option>
-                </select>
+                <label for="deliveryText">配送方式</label>
+                <input type="text" id="deliveryText" value="低溫冷藏宅配" readonly>
+                <input type="hidden" id="delivery" name="delivery" value="home">
             </div>
 
             <div class="order_info_category" id="addressCategory">
