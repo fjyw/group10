@@ -1317,8 +1317,7 @@ button.clear_choose:hover {
         font-size: 26px;
     }
     
-
-    /* 【AI輔助】找出為何原本設定 footer p 時無法正常把footer的字放大，並修改成以下這行 */
+    /* 【AI輔助】找出為何原本設定 footer p 時無法把footer的字放大，並修改成以下這行 */
     footer .footer_info p, footer .footer_links p, footer .footer_links span {
         font-size: 18px;
     }
