@@ -1,6 +1,8 @@
 const product = [
     {
         id: 1,
+        rating: 4.7,
+        reviewCount: 3,
         name: "無麩質減糖生乳捲",
         image: "../assets/images/product1.jpg",
         category: "roll",
@@ -14,6 +16,8 @@ const product = [
 
     {
         id: 2,
+        rating: 5.0,
+        reviewCount: 3,
         name: "北海道鮮乳生乳捲",
         image: "../assets/images/product2.jpg",
         category: "roll",
@@ -27,6 +31,8 @@ const product = [
 
     {
         id: 3,
+        rating: 4.7,
+        reviewCount: 3,
         name: "日式茶香生乳捲",
         image: "../assets/images/product3.jpg",
         category: "roll",
@@ -40,6 +46,8 @@ const product = [
 
     {
         id: 4,
+        rating: 5.0,
+        reviewCount: 3,
         name: "黑糖風味生乳捲",
         image: "../assets/images/product4.jpg",
         category: "roll",
@@ -53,6 +61,8 @@ const product = [
 
     {
         id: 5,
+        rating: 4.7,
+        reviewCount: 3,
         name: "手作巴斯克蛋糕",
         image: "../assets/images/product5.png",
         category: "cake",
@@ -66,6 +76,8 @@ const product = [
 
     {
         id: 6,
+        rating: 5.0,
+        reviewCount: 3,
         name: "經典糖霜蛋糕",
         image: "../assets/images/product6.png",
         category: "cake",
@@ -79,6 +91,8 @@ const product = [
 
     {
         id: 7,
+        rating: 4.7,
+        reviewCount: 3,
         name: "法式手作甜塔",
         image: "../assets/images/product7.png",
         category: "cake",
@@ -92,6 +106,8 @@ const product = [
 
     {
         id: 8,
+        rating: 5.0,
+        reviewCount: 3,
         name: "經典茶香蛋糕",
         image: "../assets/images/product8.png",
         category: "cake",
@@ -105,6 +121,8 @@ const product = [
 
     {
         id: 9,
+        rating: 4.7,
+        reviewCount: 3,
         name: "手工鑽石餅乾",
         image: "../assets/images/product9.png",
         category: "cookie",
@@ -118,6 +136,8 @@ const product = [
 
     {
         id: 10,
+        rating: 5.0,
+        reviewCount: 3,
         name: "法式手工沙布列",
         image: "../assets/images/product10.png",
         category: "cookie",
@@ -131,6 +151,8 @@ const product = [
 
     {
         id: 11,
+        rating: 4.7,
+        reviewCount: 3,
         name: "無麩質手工餅乾",
         image: "../assets/images/product11.png",
         category: "cookie",
@@ -144,6 +166,8 @@ const product = [
 
     {
         id: 12,
+        rating: 5.0,
+        reviewCount: 3,
         name: "減糖手工曲奇",
         image: "../assets/images/product12.png",
         category: "cookie",
@@ -157,6 +181,8 @@ const product = [
 
     {
         id: 13,
+        rating: 5.0,
+        reviewCount: 3,
         name: "綜合手作甜點禮盒",
         image: "../assets/images/product13.png",
         category: "gift",
@@ -170,6 +196,8 @@ const product = [
 
     {
         id: 14,
+        rating: 5.0,
+        reviewCount: 3,
         name: "生乳捲雙享禮盒",
         image: "../assets/images/product14.png",
         category: "gift",
@@ -183,6 +211,8 @@ const product = [
 
     {
         id: 15,
+        rating: 4.7,
+        reviewCount: 3,
         name: "季節限定茶香禮盒",
         image: "../assets/images/product15.png",
         category: "gift",
@@ -200,7 +230,7 @@ let currentPage = 1;
 const productsPerPage = 6;
 let currentProducts = product;
 
-// 用DOM動態產生商品卡片和商品資訊
+// 把商品資料放進商品卡片中顯示
 function showProducts(productData) {
     const productList = document.getElementById("productList");
     const productCount = document.getElementById("productCount");
@@ -209,7 +239,7 @@ function showProducts(productData) {
 
     productList.innerHTML = "";
 
-    // 計算目前頁面要顯示的商品
+    // 這一頁要顯示什麼商品
     const start = (currentPage - 1) * productsPerPage;
     const end = start + productsPerPage;
     const pageProducts = productData.slice(start, end);
@@ -262,7 +292,11 @@ function showProducts(productData) {
             <div class="product_info">
                 <h3>${product.name}</h3>
                 ${tags}
-                <p class="rating">尚無評價</p>
+                <p class="rating">
+                    <span class="stars" style="--rating: ${product.rating}">★★★★★</span>
+                    <span class="rating_number">${product.rating.toFixed(1)}</span>
+                    <span class="review_count">（${product.reviewCount} 則評論）</span>
+                </p>
                 <p class="price">${priceText}</p>
 
                 <div class="product_button">
@@ -281,7 +315,7 @@ function showProducts(productData) {
 }
 
 
-// 依照商品總數產生頁碼、上一頁、下一頁、指定頁數
+// 根據商品數量產生頁碼
 function showPageNumbers(totalProducts) {
     const pageNumber = document.querySelector(".page_number");
 
@@ -343,81 +377,195 @@ function showPageNumbers(totalProducts) {
     pageNumber.appendChild(next);
 }
 
+// 根據商品編號和口味更換圖片
+function getFlavorImage(productId, flavor) {
+
+    const flavorImages = {
+        1: {
+            "抹茶": "../assets/images/product1_matcha.png",
+            "焙茶": "../assets/images/product1_roastedtea.jpg"
+        },
+        2: {
+            "抹茶": "../assets/images/product2_matcha.jpg",
+            "焙茶": "../assets/images/product2_roastedtea.jpg"
+        },
+        3: {
+            "伯爵": "../assets/images/product3_earl.jpg",
+            "焙茶": "../assets/images/product3_roastedtea.jpg"
+        },
+        5: {
+            "巧克力": "../assets/images/product5_chocolate.jpg",
+            "抹茶": "../assets/images/product5_matcha.jpg"
+        },
+        6: {
+            "巧克力": "../assets/images/product6_chocolate.jpg",
+            "伯爵": "../assets/images/product6_earl.jpg"
+        },
+        7: {
+            "乳酪": "../assets/images/product7_cheese.jpg",
+            "巧克力": "../assets/images/product7_chocolate.jpg"
+        },
+        8: {
+            "抹茶": "../assets/images/product8_matcha.jpg",
+            "焙茶": "../assets/images/product8_roastedtea.jpg"
+        },
+        9: {
+            "巧克力": "../assets/images/product9_chocolate.jpg",
+            "伯爵": "../assets/images/product9_earl.jpg"
+        },
+        10: {
+            "抹茶": "../assets/images/product10_matcha.jpg",
+            "海鹽可可": "../assets/images/product10_seasaltcocoa.jpg"
+        },
+        11: {
+            "蔓越莓": "../assets/images/product11_cranberry.jpg",
+            "原味": "../assets/images/product11_origin.jpg"
+        },
+        12: {
+            "巧克力": "../assets/images/product12_chocolate.jpg",
+            "抹茶": "../assets/images/product12_matcha.jpg"
+        },
+        14: {
+            "抹茶": "../assets/images/product14_matcha.jpg",
+            "焙茶": "../assets/images/product14_roastedTea.jpg"
+        }
+    };
+
+    const matchedProduct = product.find(function(item) {
+        return item.id === Number(productId);
+    });
+
+    if (!matchedProduct) return "";
+
+    return flavorImages[productId]?.[flavor] || matchedProduct.image;
+}
+
 document.addEventListener("DOMContentLoaded", function() {
 
-    // 讀取LocalStorage，計算購物車內的商品總數量
+    // 更新購物車內的商品名稱和圖片
+    function getCartData() {
+        const cart = JSON.parse(localStorage.getItem("cart")) || [];
+
+        const updatedCart = cart.map(function(item) {
+            const matchedProduct = product.find(function(p) {
+                return p.id === Number(item.id);
+            });
+
+            if (matchedProduct) {
+                return {
+                    ...item,
+                    name: matchedProduct.name,
+                    image: getFlavorImage(matchedProduct.id, item.flavor)
+                };
+            }
+
+            return item;
+        });
+
+        localStorage.setItem("cart", JSON.stringify(updatedCart));
+
+        return updatedCart;
+    }
+
+    // 更新頁面右上角購物車的商品總數量
     function updateCartCount() {
         const cartCount = document.getElementById("cartCount");
     
         if(!cartCount) return;
     
-        const cart = JSON.parse(localStorage.getItem("cart")) || [];
+        const cart = getCartData();
     
         const totalQuantity = cart.reduce(function(total, item) {
-            return total + item.quantity;
+            return total + Number(item.quantity);
         }, 0);
     
         cartCount.textContent = totalQuantity;
     }
 
-    // 讀取購物車的資料，動態顯示商品和總金額
+    // 把購物車商品和金額顯示出來
     function showCart() {
         const cartList = document.getElementById("cartList");
         const cartTotal = document.getElementById("cartTotal");
-    
-        // 如果目前頁面沒有購物車清單，就不執行
-        if(!cartList || !cartTotal) return;
-    
+        const cartSubtotal = document.getElementById("cartSubtotal");
+        const cartShipping = document.getElementById("cartShipping");
+
+        // 如果目前頁面沒有購物車清單就不執行
+        if (!cartList || !cartTotal) return;
+
         // 讀取購物車資料
-        const cart = JSON.parse(localStorage.getItem("cart")) || [];
-    
+        const cart = getCartData();
+
         // 購物車沒有商品
-        if(cart.length === 0) {
+        if (cart.length === 0) {
             cartList.innerHTML = "<p>目前購物車沒有商品。</p>";
+
+            if (cartSubtotal) cartSubtotal.textContent = 0;
+            if (cartShipping) cartShipping.textContent = 0;
             cartTotal.textContent = 0;
+
             return;
         }
-    
+
         // 顯示商品資料
         cartList.innerHTML = cart.map(function(item) {
-            const subtotal = item.price * item.quantity;
-    
-        return `
-            <div class="cart_item">
+            const itemSubtotal = item.price * item.quantity;
 
-                <img class="cart_product_image"
-                    src="${item.image}"
-                    alt="${item.name}">
-        
-                <div class="cart_product_info">
-                    <h3>${item.name}</h3>
-                    <p>規格：${item.size}</p>
-                    <p>口味：${item.flavor}</p>
-                    <p>單價：$${item.price}</p>
-        
-                    <div class="cart_quantity">
-                        <span>數量</span>
-                        <button type="button" class="minusCart" data-id="${item.id}" data-size="${item.size}" data-flavor="${item.flavor}">－</button>
-                        <span>${item.quantity}</span>
-                        <button type="button" class="plusCart" data-id="${item.id}" data-size="${item.size}" data-flavor="${item.flavor}">＋</button>
+            return `
+                <div class="cart_item">
+
+                    <img class="cart_product_image"
+                        src="${item.image}"
+                        alt="${item.name}">
+
+                    <div class="cart_product_info">
+                        <h3>${item.name}</h3>
+                        <p>規格：${item.size}</p>
+                        <p>口味：${item.flavor}</p>
+                        <p>單價：$${item.price}</p>
+
+                        <div class="cart_quantity">
+                            <span>數量</span>
+                            <button type="button" class="minusCart"
+                                data-id="${item.id}"
+                                data-size="${item.size}"
+                                data-flavor="${item.flavor}">－</button>
+
+                            <span>${item.quantity}</span>
+
+                            <button type="button" class="plusCart"
+                                data-id="${item.id}"
+                                data-size="${item.size}"
+                                data-flavor="${item.flavor}">＋</button>
+                        </div>
+                    </div>
+
+                    <div class="cart_item_action">
+                        <p class="cart_subtotal">$${itemSubtotal}</p>
+                        <button type="button" class="deleteCart"
+                            data-id="${item.id}"
+                            data-size="${item.size}"
+                            data-flavor="${item.flavor}">
+                            刪除商品
+                        </button>
                     </div>
                 </div>
-        
-                <div class="cart_item_action">
-                    <p class="cart_subtotal">$${subtotal}</p>
-                    <button type="button" class="deleteCart" data-id="${item.id}" data-size="${item.size}" data-flavor="${item.flavor}">
-                        刪除商品
-                    </button>
-                </div>
-            </div>
-        `;
-    }).join("");
-    
-        // 計算所有商品總金額
-        const total = cart.reduce(function(sum, item) {
+            `;
+        }).join("");
+
+        // 計算商品小計
+        const subtotal = cart.reduce(function(sum, item) {
             return sum + item.price * item.quantity;
         }, 0);
-    
+
+        // 商品金額滿1000可免運費，未滿1000就收120元運費
+        const shipping = subtotal >= 1000 ? 0 : 120;
+
+        // 計算應付金額
+        const total = subtotal + shipping;
+
+        // 顯示金額
+        if (cartSubtotal) cartSubtotal.textContent = subtotal;
+        if (cartShipping) cartShipping.textContent = shipping;
         cartTotal.textContent = total;
     }
 
@@ -439,13 +587,11 @@ document.addEventListener("DOMContentLoaded", function() {
         const flavor = button.dataset.flavor;
     
         // 讀取購物車
-        let cart = JSON.parse(localStorage.getItem("cart")) || [];
+        let cart = getCartData();
     
         // 找到對應商品
         const item = cart.find(function(item) {
-            return item.id === id &&
-                   item.size === size &&
-                   item.flavor === flavor;
+            return item.id === id && item.size === size && item.flavor === flavor;
         });
     
         if(!item) return;
@@ -485,7 +631,7 @@ document.addEventListener("DOMContentLoaded", function() {
 
     let selectedProduct = null;
 
-    // 點加入購物車，開啟商品選擇視窗
+    // 點加入購物車後讓使用者選擇尺寸和口味
     const productList = document.getElementById("productList");
 
     if(productList) {
@@ -508,8 +654,7 @@ document.addEventListener("DOMContentLoaded", function() {
             sizeOptions.innerHTML = selectedProduct.sizes.map(function(size, index) {
                 return `
                     <label>
-                        <input type="radio" name="size" value="${index}"
-                            ${index === 0 ? "checked" : ""} required>
+                        <input type="radio" name="size" value="${index}" ${index === 0 ? "checked" : ""} required>
                         ${size.name} $${size.price}
                     </label>
                 `;
@@ -522,8 +667,7 @@ document.addEventListener("DOMContentLoaded", function() {
                 flavorOptions.innerHTML = selectedProduct.flavor.map(function(flavor, index) {
                     return `
                         <label>
-                            <input type="radio" name="flavor" value="${flavor}"
-                                ${index === 0 ? "checked" : ""} required>
+                            <input type="radio" name="flavor" value="${flavor}" ${index === 0 ? "checked" : ""} required>
                             ${flavor}
                         </label>
                     `;
@@ -541,14 +685,14 @@ document.addEventListener("DOMContentLoaded", function() {
         });
     }
 
-    // 關閉視窗
+    // 關閉商品選擇視窗
     if(closeCartModal) {
         closeCartModal.addEventListener("click", function() {
             cartModal.close();
         });
     }
 
-    // 取得使用者選擇的商品規格和數量，儲存到LocalStorage
+    // 把使用者選好的尺寸、口味、數量存進購物車
     const productChooseForm = document.getElementById("productChooseForm");
 
     if(productChooseForm) {
@@ -569,9 +713,7 @@ document.addEventListener("DOMContentLoaded", function() {
                 'input[name="flavor"]:checked'
             );
 
-            const flavor = selectedFlavor
-                ? selectedFlavor.value
-                : "固定內容";
+            const flavor = selectedFlavor ? selectedFlavor.value : "固定內容";
 
             // 取得數量
             const quantity = Number(cartQuantity.value);
@@ -582,13 +724,11 @@ document.addEventListener("DOMContentLoaded", function() {
             }
 
             // 讀取原本的購物車資料
-            let cart = JSON.parse(localStorage.getItem("cart")) || [];
+            let cart = getCartData();
 
             // 檢查是否已有相同商品、尺寸和口味
             const existingProduct = cart.find(function(item) {
-                return item.id === selectedProduct.id &&
-                       item.size === size.name &&
-                       item.flavor === flavor;
+                return item.id === selectedProduct.id && item.size === size.name && item.flavor === flavor;
             });
 
             if(existingProduct) {
@@ -597,7 +737,7 @@ document.addEventListener("DOMContentLoaded", function() {
                 cart.push({
                     id: selectedProduct.id,
                     name: selectedProduct.name,
-                    image: selectedProduct.image,
+                    image: getFlavorImage(selectedProduct.id, flavor),
                     size: size.name,
                     flavor: flavor,
                     price: size.price,
@@ -614,54 +754,59 @@ document.addEventListener("DOMContentLoaded", function() {
         });
     }
 
-    // 訂購資訊選宅配到家顯示填地址的欄位，選門市自取的話填地址的欄位會隱藏
-    // 配送方式、地址、日期、表單送出
-    const orderForm = document.getElementById("orderForm");
+    // 配送方式固定宅配、地址、日期、表單送出
+const orderForm = document.getElementById("orderForm");
 
-    if(orderForm) {
-        const delivery = document.getElementById("delivery");
-        const address = document.getElementById("address");
-        const addressCategory = document.getElementById("addressCategory");
+if(orderForm) {
 
-        delivery.addEventListener("change", function() {
-            if(delivery.value === "home") {
-                addressCategory.style.display = "flex";
-                address.required = true;
-            } else if(delivery.value === "store") {
-                addressCategory.style.display = "none";
-                address.required = false;
-                address.value = "";
-            } else {
-                addressCategory.style.display = "flex";
-                address.required = false;
-            }
-        });
+    // 收件地址設為必填
+    const address = document.getElementById("address");
 
-        const orderDate = document.getElementById("date");
-        
-        if(orderDate) {
-            const today = new Date();
-            const year = today.getFullYear();
-            const month = String(today.getMonth() + 1).padStart(2, "0");
-            const day = String(today.getDate()).padStart(2, "0");
-            orderDate.min = `${year}-${month}-${day}`;
+    if(address) {
+        address.required = true;
+    }
+
+    // 設定最早可選的送達日期
+    const orderDate = document.getElementById("date");
+
+    if(orderDate) {
+        const today = new Date();
+        const year = today.getFullYear();
+        const month = String(today.getMonth() + 1).padStart(2, "0");
+        const day = String(today.getDate()).padStart(2, "0");
+        orderDate.min = `${year}-${month}-${day}`;
+    }
+
+    // 表單送出
+    orderForm.addEventListener("submit", function(event) {
+        event.preventDefault();
+
+        // 讀取購物車資料
+        const cart = JSON.parse(localStorage.getItem("cart")) || [];
+
+        // 確認購物車有沒有商品
+        if(cart.length === 0) {
+            alert("購物車目前沒有商品，請先選購商品！");
+            return;
         }
 
-        orderForm.addEventListener("submit", function(event) {
-            event.preventDefault();
-        
-            // 讀取購物車資料
-            const cart = JSON.parse(localStorage.getItem("cart")) || [];
-        
-            // 確認購物車有沒有商品
-            if(cart.length === 0) {
-                alert("購物車目前沒有商品，請先選購商品！");
-                return;
-            }
-        
-            alert("訂購資訊填寫完成！請繼續進行付款流程。");
-        });
-    }
+        // 儲存收件資訊
+        const orderInfo = {
+            recipient: document.getElementById("recipient").value,
+            phone: document.getElementById("phone").value,
+            email: document.getElementById("email").value,
+            delivery: "home",
+            address: document.getElementById("address").value,
+            date: document.getElementById("date").value,
+            other: document.getElementById("other").value
+        };
+
+        localStorage.setItem("orderInfo", JSON.stringify(orderInfo));
+
+        // 前往付款頁面
+        window.location.href = "Checkout.html";
+    });
+}
 
     // 取得搜尋欄、商品分類、清除條件、排序選單
     const search = document.getElementById("search");
@@ -682,7 +827,7 @@ document.addEventListener("DOMContentLoaded", function() {
 
     let selectedCategory = validCategories.includes(urlCategory)? urlCategory: "all";
 
-    // 依照關鍵字、分類、特色、口味、價格去篩選商品
+    // 根據使用者選擇的條件去找出符合的商品
     function chooseProduct() {
 
         const keyword = search ? search.value.trim().toLowerCase() : "";
@@ -706,13 +851,11 @@ document.addEventListener("DOMContentLoaded", function() {
 
             const matchName = item.name.toLowerCase().includes(keyword);
 
-            const matchCategory = selectedCategory === "all" ||
-                item.category === selectedCategory;
+            const matchCategory = selectedCategory === "all" || item.category === selectedCategory;
 
-            const matchFeature = selectedFeature.length === 0 ||
-                selectedFeature.some(function(feature) {
-                    return item.features.includes(feature);
-                });
+            const matchFeature = selectedFeature.length === 0 || selectedFeature.some(function(feature) {
+                return item.features.includes(feature);
+            });
 
             const flavorMap = {
                 lemon: ["檸檬"],
@@ -749,8 +892,7 @@ document.addEventListener("DOMContentLoaded", function() {
                 });
             }
 
-            return matchName && matchCategory && matchFeature &&
-                   matchFlavor && matchPrice;
+            return matchName && matchCategory && matchFeature && matchFlavor && matchPrice;
         });
 
         const sortType = sortSelect ? sortSelect.value : "";
@@ -796,8 +938,7 @@ document.addEventListener("DOMContentLoaded", function() {
     
                     const keyword = search.value.trim();
     
-                    window.location.href =
-                        `AllProducts.html?keyword=${encodeURIComponent(keyword)}`;
+                    window.location.href = `AllProducts.html?keyword=${encodeURIComponent(keyword)}`;
                 }
             });
         }
@@ -867,13 +1008,48 @@ document.addEventListener("DOMContentLoaded", function() {
         const params = new URLSearchParams(window.location.search);
         const category = params.get("category");
 
-        selectedCategory = validCategories.includes(category)
-            ? category
-            : "all";
+        selectedCategory = validCategories.includes(category) ? category : "all";
 
         currentPage = 1;
         chooseProduct();
     });
     
     chooseProduct();
+});
+
+// Footer 購物須知和配送須知的視窗
+document.addEventListener("DOMContentLoaded", function() {
+
+    const modal = document.getElementById("infoModal");
+    const modalTitle = document.getElementById("modalTitle");
+    const modalBody = document.getElementById("modalBody");
+    const closeModal = document.getElementById("closeModal");
+
+    // 點擊須知連結，開啟視窗
+    document.querySelectorAll(".open_modal").forEach(function(link) {
+        link.addEventListener("click", function(event) {
+            event.preventDefault();
+
+            if (!modal || !modalTitle || !modalBody) return;
+
+            modalTitle.textContent = link.dataset.title;
+            modalBody.innerHTML = link.dataset.body;
+
+            modal.classList.add("open");
+        });
+    });
+
+    // 點擊關閉按鈕
+    if (closeModal && modal) {
+        closeModal.addEventListener("click", function() {
+            modal.classList.remove("open");
+        });
+
+        // 點擊視窗外部也可以關閉
+        modal.addEventListener("click", function(event) {
+            if (event.target === modal) {
+                modal.classList.remove("open");
+            }
+        });
+    }
 });

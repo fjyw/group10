@@ -5,12 +5,15 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>日日焙【購物車】</title>
     <link rel="stylesheet" href="../assets/style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Chiron+GoRound+TC:wght@200..900&display=swap" rel="stylesheet">
 </head>
 <body>
     <header>
         <div class="brand">
             <a href="../index.html">
-                <img src="../assets/images/logo.png" alt="logo">
+                <img src="../assets/images/logo.jpg" alt="logo">
                 <span>日日焙</span>
             </a>
         </div>
@@ -25,11 +28,11 @@
             <input type="text" id="search" name="keyword" placeholder="搜尋商品...">
 
             <a href="ShoppingCart.html">
-                <img src="../assets/images/ShoppingCart.png" alt="shopping_cart">
+                <img src="../assets/images/shoppingcart.png" alt="shopping_cart">
                 購物車（<span id="cartCount">0</span>）
             </a>
 
-            <a href="member.html">
+            <a href="Member.html">
                 <img src="../assets/images/member.png" alt="member">
                 會員登入
             </a>
@@ -42,7 +45,9 @@
         <div id="cartList"></div>
     
         <div class="cart_total">
-            <p>商品總金額：$<span id="cartTotal">0</span></p>
+            <p>商品金額：$<span id="cartSubtotal">0</span></p>
+            <p>運費：$<span id="cartShipping">0</span></p>
+            <p>應付總金額：$<span id="cartTotal">0</span></p>
         </div>
     </section>
 
@@ -66,12 +71,9 @@
             </div>
 
             <div class="order_info_category">
-                <label for="delivery">配送方式</label>
-                <select name="delivery" id="delivery" required>
-                    <option value="">請選擇配送方式</option>
-                    <option value="home">宅配到家</option>
-                    <option value="store">門市自取</option>
-                </select>
+                <label for="deliveryText">配送方式</label>
+                <input type="text" id="deliveryText" value="低溫冷藏宅配" readonly>
+                <input type="hidden" id="delivery" name="delivery" value="home">
             </div>
 
             <div class="order_info_category" id="addressCategory">
@@ -95,7 +97,7 @@
 
     <footer>
         <div>
-            <img src="../assets/images/logo.png" alt="logo">
+            <img src="../assets/images/logo.jpg" alt="logo">
             <h2>日日焙</h2>
         </div>
 
@@ -127,11 +129,35 @@
                     <img src="../assets/images/email.png" alt="Email">
                 </a>
             </div>
+
+            <div class="footer_policy">
+                <a href="#" class="open_modal"
+                   data-title="配送與保存須知"
+                   data-body="全館生乳捲與蛋糕類商品採低溫冷藏宅配，出貨後約 1-2 個工作天送達。<br><br>保存方式：冷藏可保存 3 天、冷凍可保存 7 天。建議從冷藏取出後放置約 10 分鐘再食用，口感最佳。">
+                    配送與保存須知
+                </a>
+            
+                ｜
+            
+                <a href="#" class="open_modal"
+                   data-title="購物須知與流程"
+                   data-body="1. 瀏覽「全部商品」選擇尺寸、口味與數量並加入購物車。<br>2. 前往購物車確認明細後填寫收件資料。<br>3. 完成結帳後，我們將於訂單確認後安排每日現作與出貨。">
+                    購物須知與流程
+                </a>
+            </div>
         </div>
 
         <p class="copyright">&copy; 2026 日日焙 All Rights Reserved.</p>
     </footer>
 
+    <div class="modal_bg" id="infoModal">
+        <div class="modal_box">
+            <h3 id="modalTitle">標題</h3>
+            <p id="modalBody">內容</p>
+            <button type="button" class="modal_close" id="closeModal">關閉</button>
+        </div>
+    </div>
+    
     <script src="../assets/script.js"></script>
 </body>
 </html>
