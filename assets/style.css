@@ -1083,7 +1083,7 @@ button.clear_choose:hover {
 
     .rating {
         display: flex;
-        flex-wrap: wrap;
+        flex-wrap: nowrap;
         align-items: center;
         gap: 2px 4px;
         min-width: 0;
@@ -1104,6 +1104,10 @@ button.clear_choose:hover {
     
     .review_count {
         font-size: 11px;
+        white-space: nowrap;
+    }
+
+    .product_card .price {
         white-space: nowrap;
     }
     
@@ -1325,11 +1329,11 @@ button.clear_choose:hover {
     }
 
     .rating_number {
-        font-size: 15px;
+        font-size: 19px;
     }
 
     .review_count {
-        font-size: 15px;
+        font-size: 19px;
     }
 
     .product_card .price {
