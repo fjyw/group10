@@ -35,6 +35,7 @@
     .ad_img { width: 100%; max-width: 600px; height: 260px; object-fit: cover; border: 1.5px solid #B89578; border-radius: 8px; margin-bottom: 16px; background: #F6EBDD; }
     .ad_text h2 { font-size: 24px; margin: 0 0 8px; color: #684F3D; }
     .ad_text p { font-size: 14px; margin: 0 0 14px; }
+    .ad_flavors { display: flex; justify-content: center; gap: 8px; margin-bottom: 12px; flex-wrap: wrap; }
     .ad_btn { display: inline-block; background: #C77F5A; color: #FFF; border-radius: 6px; padding: 8px 18px; font-size: 14px; font-weight: 700; }
     .ad_btn:hover, .btn_solid:hover, .modal_close:hover { background: #A96545; border-color: #A96545; color: #FFF; }
     .arrow_btn { position: absolute; top: 50%; transform: translateY(-50%); width: 34px; height: 34px; border-radius: 50%; background: #FFF9F2; border: 1.5px solid #B89578; color: #684F3D; cursor: pointer; font-size: 18px; }
@@ -56,6 +57,9 @@
     .rec_info h3 { margin: 0 0 6px; font-size: 16px; }
     .tags { display: flex; gap: 6px; margin-bottom: 6px; }
     .tag { font-size: 12px; padding: 2px 7px; border-radius: 4px; background: #F1E0CE; color: #684F3D; border: 1px solid #B89578; }
+    .flavor_row { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 8px; }
+    .flavor_btn { border: 1px solid #B89578; background: #FBF6ED; color: #684F3D; border-radius: 4px; padding: 2px 8px; font-size: 12px; cursor: pointer; }
+    .flavor_btn.on { background: #F1E0CE; border-color: #C77F5A; font-weight: 700; }
     .rating, .review_stars { font-size: 12px; color: #C58A50; margin-bottom: 4px; }
     .price { font-size: 16px; font-weight: 700; color: #684F3D; margin-bottom: 8px; }
     .card_actions { display: flex; gap: 8px; flex-wrap: wrap; }
@@ -128,9 +132,18 @@
         <img class="ad_img" src="assets/images/product1.jpg" alt="無麩質減糖生乳捲">
         <div class="ad_text"><h2>主打推薦：每日現作，減糖無麩質甜點</h2><p>嚴選日本鮮奶油與在地食材，烘焙出純粹溫暖的日常美味</p><a class="ad_btn" href="pages/AllProducts.html">點擊查看推薦商品</a></div>
       </div>
-      <div class="ad_item">
-        <img class="ad_img" src="assets/images/product3.jpg" alt="日式茶香生乳捲">
-        <div class="ad_text"><h2>季節限定：日式茶香生乳捲</h2><p>抹茶、焙茶、伯爵三款口味，茶香濃郁回甘。</p><a class="ad_btn" href="pages/ProductDetail.html?id=3">查看商品介紹</a></div>
+      <div class="ad_item" data-product-id="3">
+        <img class="ad_img" id="adTeaImg" src="assets/images/product3.jpg" alt="日式茶香生乳捲">
+        <div class="ad_text">
+          <h2>季節限定：日式茶香生乳捲</h2>
+          <p>抹茶、焙茶、伯爵三款口味，茶香濃郁回甘。</p>
+          <div class="ad_flavors">
+            <button type="button" class="flavor_btn on" data-flavor="抹茶">抹茶</button>
+            <button type="button" class="flavor_btn" data-flavor="焙茶">焙茶</button>
+            <button type="button" class="flavor_btn" data-flavor="伯爵">伯爵</button>
+          </div>
+          <a class="ad_btn" id="adTeaLink" href="pages/ProductDetail.html?id=3&flavor=抹茶">查看商品介紹</a>
+        </div>
       </div>
       <div class="ad_item">
         <img class="ad_img" src="assets/images/product13.png" alt="綜合手作甜點禮盒">
@@ -150,44 +163,79 @@
 
     <h2 class="sec_title">人氣熱銷商品・本月主推</h2>
     <div class="rec_list">
-      <div class="rec_card">
+      <div class="rec_card" data-id="1">
         <img src="assets/images/product1.jpg" alt="無麩質減糖生乳捲">
         <div class="rec_info">
           <h3>無麩質減糖生乳捲</h3>
           <div class="tags"><span class="tag">無麩質</span><span class="tag">減糖</span></div>
+          <div class="flavor_row">
+            <button type="button" class="flavor_btn on" data-flavor="原味">原味</button>
+            <button type="button" class="flavor_btn" data-flavor="抹茶">抹茶</button>
+            <button type="button" class="flavor_btn" data-flavor="焙茶">焙茶</button>
+          </div>
           <div class="rating">★★★★★ 4.9 (120則評論)</div>
           <div class="price">$500</div>
-          <div class="card_actions"><a class="btn_outline" href="pages/ProductDetail.html?id=1">查看資訊</a><button type="button" class="btn_solid add_cart" data-id="1">加入購物車</button></div>
+          <div class="card_actions">
+            <a class="btn_outline detail_link" href="pages/ProductDetail.html?id=1&flavor=原味">查看資訊</a>
+            <button type="button" class="btn_solid add_cart" data-id="1">加入購物車</button>
+          </div>
         </div>
       </div>
-      <div class="rec_card">
+
+      <div class="rec_card" data-id="8">
         <img src="assets/images/product8.png" alt="經典茶香蛋糕">
         <div class="rec_info">
           <h3>經典茶香蛋糕</h3>
           <div class="tags"><span class="tag">無麩質</span><span class="tag">減糖</span></div>
+          <div class="flavor_row">
+            <button type="button" class="flavor_btn on" data-flavor="伯爵">伯爵</button>
+            <button type="button" class="flavor_btn" data-flavor="焙茶">焙茶</button>
+            <button type="button" class="flavor_btn" data-flavor="抹茶">抹茶</button>
+          </div>
           <div class="rating">★★★★★ 4.9 (120則評論)</div>
           <div class="price">$600</div>
-          <div class="card_actions"><a class="btn_outline" href="pages/ProductDetail.html?id=8">查看資訊</a><button type="button" class="btn_solid add_cart" data-id="8">加入購物車</button></div>
+          <div class="card_actions">
+            <a class="btn_outline detail_link" href="pages/ProductDetail.html?id=8&flavor=伯爵">查看資訊</a>
+            <button type="button" class="btn_solid add_cart" data-id="8">加入購物車</button>
+          </div>
         </div>
       </div>
-      <div class="rec_card">
+
+      <div class="rec_card" data-id="12">
         <img src="assets/images/product12.png" alt="減糖手工曲奇">
         <div class="rec_info">
           <h3>減糖手工曲奇</h3>
           <div class="tags"><span class="tag">無麩質</span><span class="tag">減糖</span></div>
+          <div class="flavor_row">
+            <button type="button" class="flavor_btn on" data-flavor="巧克力">巧克力</button>
+            <button type="button" class="flavor_btn" data-flavor="抹茶">抹茶</button>
+            <button type="button" class="flavor_btn" data-flavor="奶油">奶油</button>
+          </div>
           <div class="rating">★★★★★ 4.9 (120則評論)</div>
           <div class="price">$390</div>
-          <div class="card_actions"><a class="btn_outline" href="pages/ProductDetail.html?id=12">查看資訊</a><button type="button" class="btn_solid add_cart" data-id="12">加入購物車</button></div>
+          <div class="card_actions">
+            <a class="btn_outline detail_link" href="pages/ProductDetail.html?id=12&flavor=巧克力">查看資訊</a>
+            <button type="button" class="btn_solid add_cart" data-id="12">加入購物車</button>
+          </div>
         </div>
       </div>
-      <div class="rec_card">
+
+      <div class="rec_card" data-id="11">
         <img src="assets/images/product11.png" alt="無麩質手工餅乾">
         <div class="rec_info">
           <h3>無麩質手工餅乾</h3>
           <div class="tags"><span class="tag">無麩質</span><span class="tag">減糖</span></div>
+          <div class="flavor_row">
+            <button type="button" class="flavor_btn on" data-flavor="原味">原味</button>
+            <button type="button" class="flavor_btn" data-flavor="巧克力">巧克力</button>
+            <button type="button" class="flavor_btn" data-flavor="蔓越莓">蔓越莓</button>
+          </div>
           <div class="rating">★★★★★ 4.9 (120則評論)</div>
           <div class="price">$480</div>
-          <div class="card_actions"><a class="btn_outline" href="pages/ProductDetail.html?id=11">查看資訊</a><button type="button" class="btn_solid add_cart" data-id="11">加入購物車</button></div>
+          <div class="card_actions">
+            <a class="btn_outline detail_link" href="pages/ProductDetail.html?id=11&flavor=原味">查看資訊</a>
+            <button type="button" class="btn_solid add_cart" data-id="11">加入購物車</button>
+          </div>
         </div>
       </div>
     </div>
@@ -238,12 +286,38 @@
 
   <script>
     $(function () {
+      const IMG_DIR = "assets/images/";
       const hotProducts = {
-        1:  { id: 1,  name: "無麩質減糖生乳捲", image: "../assets/images/product1.jpg",  size: "整條", flavor: "原味",   price: 500 },
-        8:  { id: 8,  name: "經典茶香蛋糕",     image: "../assets/images/product8.png",  size: "6吋",  flavor: "伯爵",   price: 600 },
-        11: { id: 11, name: "無麩質手工餅乾",   image: "../assets/images/product11.png", size: "大包", flavor: "原味",   price: 480 },
-        12: { id: 12, name: "減糖手工曲奇",     image: "../assets/images/product12.png", size: "大包", flavor: "巧克力", price: 390 }
+        1: {
+          id: 1, name: "無麩質減糖生乳捲", img: "product1.jpg", size: "整條", flavor: "原味", price: 500,
+          flavorImgs: { "原味": "product1.jpg", "抹茶": "product1_matcha.png", "焙茶": "product1_roastedtea.jpg" }
+        },
+        3: {
+          id: 3, name: "日式茶香生乳捲", img: "product3.jpg", size: "整條", flavor: "抹茶", price: 480,
+          flavorImgs: { "抹茶": "product3.jpg", "焙茶": "product3_earlgrey.jpg", "伯爵": "product3_roastedtea.jpg" }
+        },
+        8: {
+          id: 8, name: "經典茶香蛋糕", img: "product8.png", size: "6吋", flavor: "伯爵", price: 600,
+          flavorImgs: { "伯爵": "product8.png", "焙茶": "product8_roastedtea.jpg", "抹茶": "product8_matcha.jpg" }
+        },
+        11: {
+          id: 11, name: "無麩質手工餅乾", img: "product11.png", size: "大包", flavor: "原味", price: 480,
+          flavorImgs: { "原味": "product11_origin.jpg", "巧克力": "product11.png", "蔓越莓": "product11_cranberry.jpg" }
+        },
+        12: {
+          id: 12, name: "減糖手工曲奇", img: "product12.png", size: "大包", flavor: "巧克力", price: 390,
+          flavorImgs: { "巧克力": "product12_chocolate.jpg", "抹茶": "product12_matcha.jpg", "奶油": "product12.png" }
+        }
       };
+
+      const getFlavorImg = (item, flavor) => IMG_DIR + ((item.flavorImgs && item.flavorImgs[flavor]) || item.img);
+
+      const bindFallback = ($img, fallbackSrc) => {
+        $img.off("error").on("error", function () {
+          if ($(this).attr("src") !== fallbackSrc) $(this).attr("src", fallbackSrc);
+        });
+      };
+
       const getCart = () => JSON.parse(localStorage.getItem("cart")) || [];
       const syncCount = () => $("#cartCount").text(getCart().reduce((s, i) => s + (i.quantity || i.qty || 0), 0));
 
@@ -259,13 +333,45 @@
       $(".dot").click(function () { showAd($(this).data("index")); });
       setInterval(() => showAd(now + 1), 4000);
 
+      $(".ad_flavors .flavor_btn").click(function () {
+        const flavor = $(this).data("flavor");
+        const item = hotProducts[3];
+        $(".ad_flavors .flavor_btn").removeClass("on");
+        $(this).addClass("on");
+        const fallback = IMG_DIR + item.img;
+        bindFallback($("#adTeaImg"), fallback);
+        $("#adTeaImg").attr("src", getFlavorImg(item, flavor));
+        $("#adTeaLink").attr("href", `pages/ProductDetail.html?id=3&flavor=${encodeURIComponent(flavor)}`);
+      });
+
+      $(".rec_card .flavor_btn").click(function () {
+        const flavor = $(this).data("flavor");
+        const $card = $(this).closest(".rec_card");
+        const id = $card.data("id");
+        const item = hotProducts[id];
+        if (!item) return;
+        $card.find(".flavor_btn").removeClass("on");
+        $(this).addClass("on");
+        const $img = $card.find("img").first();
+        const fallback = IMG_DIR + item.img;
+        bindFallback($img, fallback);
+        const nextSrc = getFlavorImg(item, flavor);
+        $img.attr("src", nextSrc);
+        $card.data("selectedFlavor", flavor).data("selectedImg", nextSrc);
+        $card.find(".detail_link").attr("href", `pages/ProductDetail.html?id=${id}&flavor=${encodeURIComponent(flavor)}`);
+      });
+
       $(".add_cart").click(function () {
-        const t = hotProducts[$(this).data("id")];
+        const id = $(this).data("id");
+        const t = hotProducts[id];
         if (!t) return;
+        const $card = $(this).closest(".rec_card");
+        const flavor = $card.data("selectedFlavor") || t.flavor;
+        const image = $card.data("selectedImg") || (IMG_DIR + t.img);
         const cart = getCart();
-        const hit = cart.find(i => i.id === t.id && i.size === t.size && i.flavor === t.flavor);
+        const hit = cart.find(i => i.id === t.id && i.size === t.size && i.flavor === flavor);
         if (hit) { hit.quantity = (hit.quantity || hit.qty || 0) + 1; delete hit.qty; }
-        else cart.push({ ...t, quantity: 1 });
+        else cart.push({ id: t.id, name: t.name, size: t.size, flavor, price: t.price, quantity: 1, image });
         localStorage.setItem("cart", JSON.stringify(cart));
         syncCount();
         $(this).text("已加入 ✓");
