@@ -15,9 +15,13 @@
     .wrap, .top_inner { max-width: 960px; margin: 0 auto; padding: 15px; }
     .top_bar { background: #FBF6ED; border-bottom: 1.5px solid #D2B69D; }
     .top_inner { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; padding: 12px 15px; }
-    .logo { font-size: 24px; font-weight: 700; color: #684F3D; }
+    .logo a { display: flex; align-items: center; gap: 10px; font-size: 24px; font-weight: 700; color: #684F3D; }
+    .logo img { width: 38px; height: 38px; object-fit: contain; }
     .menu a { margin-left: 16px; font-size: 16px; }
-    .path { font-size: 14px; margin-bottom: 15px; }
+    .path_bar { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; margin-bottom: 15px; }
+    .path { font-size: 14px; margin-bottom: 0; }
+    .back_btn { background: #FFF9F2; border: 1.5px solid #B89578; border-radius: 5px; padding: 4px 12px; font-size: 14px; color: #684F3D; cursor: pointer; font-family: inherit; }
+    .back_btn:hover { background: #F1E0CE; border-color: #C77F5A; color: #C77F5A; }
     .detail_box { display: flex; gap: 20px; background: #FFF9F2; border: 1.5px solid #B89578; border-radius: 10px; padding: 20px; margin-bottom: 25px; }
     .left_img { width: 45%; }
     .left_img img { width: 100%; height: 300px; object-fit: cover; border: 1px solid #B89578; border-radius: 8px; background: #F6EBDD; }
@@ -44,7 +48,7 @@
 <body>
   <div class="top_bar">
     <div class="top_inner">
-      <div class="logo"><a href="../index.html">日日焙</a></div>
+      <div class="logo"><a href="../index.html"><img src="../assets/images/logo.jpg" alt="logo"><span>日日焙</span></a></div>
       <div class="menu">
         <a href="../index.html">首頁</a>
         <a href="AllProducts.html">全部商品</a>
@@ -55,7 +59,11 @@
   </div>
 
   <div class="wrap">
-    <div class="path"><a href="../index.html">首頁</a> &gt; 商品詳細介紹 &gt; <span id="pNamePath">無麩質減糖生乳捲</span></div>
+    <div class="path_bar">
+      <div class="path"><a href="../index.html">首頁</a> &gt; 商品詳細介紹 &gt; <span id="pNamePath">無麩質減糖生乳捲</span></div>
+      <button type="button" class="back_btn" id="backBtn">&lt; 返回上一頁</button>
+    </div>
+
     <div class="detail_box">
       <div class="left_img"><img id="pImg" src="../assets/images/product1.jpg" alt="商品圖片"></div>
       <div class="right_info">
@@ -110,7 +118,7 @@
       },
       {
         id: 3, name: "日式茶香生乳捲", img: "product3.jpg",
-        flavorImgs: { "抹茶": "product3.jpg", "焙茶": "product3_earlgrey.jpg", "伯爵": "product3_roastedtea.jpg" },
+        flavorImgs: { "抹茶": "product3.jpg", "焙茶": "product3_earl.jpg", "伯爵": "product3_roastedtea.jpg" },
         price1: 80, label1: "單片", price2: 480, label2: "整條", flavors: ["抹茶", "焙茶", "伯爵"],
         tag: "減糖、無麩質", desc: "嚴選日式茶粉融入蛋糕與鮮奶油中，茶香回甘。",
         reviews: [["葉小姐", 5, "抹茶尾韻帶點微苦回甘，不是死甜的那種。"], ["吳先生", 5, "焙茶香氣很突出，配熱煎茶很搭。"], ["劉同學", 4, "伯爵茶味很優雅，推薦給喜歡茶系甜點的人。"]]
@@ -131,7 +139,7 @@
       },
       {
         id: 6, name: "經典糖霜蛋糕", img: "product6.png",
-        flavorImgs: { "檸檬": "product6.png", "伯爵": "product6_earlgrey.jpg", "巧克力": "product6_chocolate.jpg" },
+        flavorImgs: { "檸檬": "product6.png", "伯爵": "product6_earl.jpg", "巧克力": "product6_chocolate.jpg" },
         price1: 610, label1: "6吋", price2: 780, label2: "8吋", flavors: ["檸檬", "伯爵", "巧克力"],
         tag: "無麩質", desc: "紮實濕潤磅蛋糕體淋上薄脆糖霜。",
         reviews: [["蘇小姐", 5, "檸檬糖霜酸甜剛好，外層脆脆的口感很加分。"], ["彭先生", 5, "磅蛋糕體不會乾硬，常溫回溫一下超香。"], ["賴太太", 5, "伯爵香氣迷人，帶去野餐大家都問哪家買的。"]]
@@ -152,7 +160,7 @@
       },
       {
         id: 9, name: "手工鑽石餅乾", img: "product9.png",
-        flavorImgs: { "奶油": "product9.png", "伯爵": "product9_earlgrey.jpg", "巧克力": "product9_chocolate.jpg" },
+        flavorImgs: { "奶油": "product9.png", "伯爵": "product9_earl.jpg", "巧克力": "product9_chocolate.jpg" },
         price1: 150, label1: "小包", price2: 390, label2: "大包", flavors: ["伯爵", "奶油", "巧克力"],
         tag: "店家推薦", desc: "外圈裹上細砂糖，酥脆帶有奶油香氣。",
         reviews: [["胡同學", 5, "外圈砂糖顆粒咬起來喀滋喀滋，超涮嘴。"], ["鍾小姐", 5, "奶油香氣很純粹，放在辦公室一下子就被搶光。"], ["莊先生", 4, "大包份量很夠，夾鏈包裝保存方便。"]]
@@ -187,7 +195,7 @@
       },
       {
         id: 14, name: "生乳捲雙享禮盒", img: "product14.png",
-        flavorImgs: { "原味": "product14.png", "抹茶": "product14_matcha.png", "焙茶": "product14_roastedtea.png" },
+        flavorImgs: { "原味": "product14.png", "抹茶": "product14_matcha.jpg", "焙茶": "product14_roastedtea.jpg" },
         price1: 1100, label1: "小盒", price2: 1500, label2: "大盒", flavors: ["原味", "抹茶", "焙茶"],
         tag: "季節限定、減糖", desc: "一次擁有兩條人氣生乳捲。",
         reviews: [["馮小姐", 5, "家庭聚會買雙享禮盒剛剛好，兩種口味都滿足。"], ["宋先生", 5, "冷凍宅配很新鮮，提袋也很漂亮。"], ["曹小姐", 5, "原味搭抹茶最受歡迎，下次節日再回購。"]]
@@ -208,6 +216,21 @@
     };
 
     $(function () {
+      $("#backBtn").click(function () {
+        let sameOriginRef = false;
+        try {
+          sameOriginRef = Boolean(document.referrer) && new URL(document.referrer).origin === window.location.origin;
+        } catch {
+          sameOriginRef = false;
+        }
+
+        if (window.history.length > 1 && (sameOriginRef || document.referrer === "")) {
+          window.history.back();
+        } else {
+          window.location.href = "AllProducts.html";
+        }
+      });
+
       const params = new URLSearchParams(window.location.search);
       const item = goods.find(g => g.id === parseInt(params.get("id"), 10)) || goods[0];
       let currentFlavor = item.flavors.includes(params.get("flavor")) ? params.get("flavor") : item.flavors[0];
