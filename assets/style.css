@@ -1081,6 +1081,7 @@ button.clear_choose:hover {
         white-space: nowrap;
     }
 
+    /* 【AI輔助】找出商品卡片的評價在螢幕較窄的手機會換行的原因，之後加了nowrap解決 */
     .rating {
         display: flex;
         flex-wrap: nowrap;
@@ -1316,6 +1317,8 @@ button.clear_choose:hover {
         font-size: 26px;
     }
     
+
+    /* 【AI輔助】找出為何原本設定 footer p 時無法正常把footer的字放大，並修改成以下這行 */
     footer .footer_info p, footer .footer_links p, footer .footer_links span {
         font-size: 18px;
     }
@@ -1336,6 +1339,7 @@ button.clear_choose:hover {
         font-size: 19px;
     }
 
+    /* 【AI輔助】找出為何原本設定.price 時價格的字無法放大，並修改成以下這行 */
     .product_card .price {
         font-size: 20px !important;
     }
