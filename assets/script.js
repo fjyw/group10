@@ -230,7 +230,7 @@ let currentPage = 1;
 const productsPerPage = 6;
 let currentProducts = product;
 
-// 用DOM動態產生商品卡片和商品資訊
+// 把商品資料放進商品卡片中顯示
 function showProducts(productData) {
     const productList = document.getElementById("productList");
     const productCount = document.getElementById("productCount");
@@ -239,7 +239,7 @@ function showProducts(productData) {
 
     productList.innerHTML = "";
 
-    // 計算目前頁面要顯示的商品
+    // 這一頁要顯示什麼商品
     const start = (currentPage - 1) * productsPerPage;
     const end = start + productsPerPage;
     const pageProducts = productData.slice(start, end);
@@ -315,7 +315,7 @@ function showProducts(productData) {
 }
 
 
-// 依照商品總數產生頁碼、上一頁、下一頁、指定頁數
+// 根據商品數量產生頁碼
 function showPageNumbers(totalProducts) {
     const pageNumber = document.querySelector(".page_number");
 
@@ -377,7 +377,7 @@ function showPageNumbers(totalProducts) {
     pageNumber.appendChild(next);
 }
 
-// 依照商品編號和口味，取得對應圖片
+// 根據商品編號和口味更換圖片
 function getFlavorImage(productId, flavor) {
 
     const flavorImages = {
@@ -442,7 +442,7 @@ function getFlavorImage(productId, flavor) {
 
 document.addEventListener("DOMContentLoaded", function() {
 
-    // 讀取購物車，統一商品名稱和圖片
+    // 更新購物車內的商品名稱和圖片
     function getCartData() {
         const cart = JSON.parse(localStorage.getItem("cart")) || [];
 
@@ -467,7 +467,7 @@ document.addEventListener("DOMContentLoaded", function() {
         return updatedCart;
     }
 
-    // 讀取LocalStorage，計算購物車內的商品總數量
+    // 更新頁面右上角購物車的商品總數量
     function updateCartCount() {
         const cartCount = document.getElementById("cartCount");
     
@@ -482,14 +482,14 @@ document.addEventListener("DOMContentLoaded", function() {
         cartCount.textContent = totalQuantity;
     }
 
-    // 讀取購物車的資料，動態顯示商品和總金額
+    // 把購物車商品和金額顯示出來
     function showCart() {
         const cartList = document.getElementById("cartList");
         const cartTotal = document.getElementById("cartTotal");
         const cartSubtotal = document.getElementById("cartSubtotal");
         const cartShipping = document.getElementById("cartShipping");
 
-        // 如果目前頁面沒有購物車清單，就不執行
+        // 如果目前頁面沒有購物車清單就不執行
         if (!cartList || !cartTotal) return;
 
         // 讀取購物車資料
@@ -557,7 +557,7 @@ document.addEventListener("DOMContentLoaded", function() {
             return sum + item.price * item.quantity;
         }, 0);
 
-        // 計算運費：滿1000免運，未滿1000收120元
+        // 商品金額滿1000可免運費，未滿1000就收120元運費
         const shipping = subtotal >= 1000 ? 0 : 120;
 
         // 計算應付金額
@@ -591,9 +591,7 @@ document.addEventListener("DOMContentLoaded", function() {
     
         // 找到對應商品
         const item = cart.find(function(item) {
-            return item.id === id &&
-                   item.size === size &&
-                   item.flavor === flavor;
+            return item.id === id && item.size === size && item.flavor === flavor;
         });
     
         if(!item) return;
@@ -633,7 +631,7 @@ document.addEventListener("DOMContentLoaded", function() {
 
     let selectedProduct = null;
 
-    // 點加入購物車，開啟商品選擇視窗
+    // 點加入購物車後讓使用者選擇尺寸和口味
     const productList = document.getElementById("productList");
 
     if(productList) {
@@ -656,8 +654,7 @@ document.addEventListener("DOMContentLoaded", function() {
             sizeOptions.innerHTML = selectedProduct.sizes.map(function(size, index) {
                 return `
                     <label>
-                        <input type="radio" name="size" value="${index}"
-                            ${index === 0 ? "checked" : ""} required>
+                        <input type="radio" name="size" value="${index}" ${index === 0 ? "checked" : ""} required>
                         ${size.name} $${size.price}
                     </label>
                 `;
@@ -670,8 +667,7 @@ document.addEventListener("DOMContentLoaded", function() {
                 flavorOptions.innerHTML = selectedProduct.flavor.map(function(flavor, index) {
                     return `
                         <label>
-                            <input type="radio" name="flavor" value="${flavor}"
-                                ${index === 0 ? "checked" : ""} required>
+                            <input type="radio" name="flavor" value="${flavor}" ${index === 0 ? "checked" : ""} required>
                             ${flavor}
                         </label>
                     `;
@@ -689,14 +685,14 @@ document.addEventListener("DOMContentLoaded", function() {
         });
     }
 
-    // 關閉視窗
+    // 關閉商品選擇視窗
     if(closeCartModal) {
         closeCartModal.addEventListener("click", function() {
             cartModal.close();
         });
     }
 
-    // 取得使用者選擇的商品規格和數量，儲存到LocalStorage
+    // 把使用者選好的尺寸、口味、數量存進購物車
     const productChooseForm = document.getElementById("productChooseForm");
 
     if(productChooseForm) {
@@ -717,9 +713,7 @@ document.addEventListener("DOMContentLoaded", function() {
                 'input[name="flavor"]:checked'
             );
 
-            const flavor = selectedFlavor
-                ? selectedFlavor.value
-                : "固定內容";
+            const flavor = selectedFlavor ? selectedFlavor.value : "固定內容";
 
             // 取得數量
             const quantity = Number(cartQuantity.value);
@@ -734,9 +728,7 @@ document.addEventListener("DOMContentLoaded", function() {
 
             // 檢查是否已有相同商品、尺寸和口味
             const existingProduct = cart.find(function(item) {
-                return item.id === selectedProduct.id &&
-                       item.size === size.name &&
-                       item.flavor === flavor;
+                return item.id === selectedProduct.id && item.size === size.name && item.flavor === flavor;
             });
 
             if(existingProduct) {
@@ -835,7 +827,7 @@ if(orderForm) {
 
     let selectedCategory = validCategories.includes(urlCategory)? urlCategory: "all";
 
-    // 依照關鍵字、分類、特色、口味、價格去篩選商品
+    // 根據使用者選擇的條件去找出符合的商品
     function chooseProduct() {
 
         const keyword = search ? search.value.trim().toLowerCase() : "";
@@ -859,13 +851,11 @@ if(orderForm) {
 
             const matchName = item.name.toLowerCase().includes(keyword);
 
-            const matchCategory = selectedCategory === "all" ||
-                item.category === selectedCategory;
+            const matchCategory = selectedCategory === "all" || item.category === selectedCategory;
 
-            const matchFeature = selectedFeature.length === 0 ||
-                selectedFeature.some(function(feature) {
-                    return item.features.includes(feature);
-                });
+            const matchFeature = selectedFeature.length === 0 || selectedFeature.some(function(feature) {
+                return item.features.includes(feature);
+            });
 
             const flavorMap = {
                 lemon: ["檸檬"],
@@ -902,8 +892,7 @@ if(orderForm) {
                 });
             }
 
-            return matchName && matchCategory && matchFeature &&
-                   matchFlavor && matchPrice;
+            return matchName && matchCategory && matchFeature && matchFlavor && matchPrice;
         });
 
         const sortType = sortSelect ? sortSelect.value : "";
@@ -949,8 +938,7 @@ if(orderForm) {
     
                     const keyword = search.value.trim();
     
-                    window.location.href =
-                        `AllProducts.html?keyword=${encodeURIComponent(keyword)}`;
+                    window.location.href = `AllProducts.html?keyword=${encodeURIComponent(keyword)}`;
                 }
             });
         }
@@ -1020,9 +1008,7 @@ if(orderForm) {
         const params = new URLSearchParams(window.location.search);
         const category = params.get("category");
 
-        selectedCategory = validCategories.includes(category)
-            ? category
-            : "all";
+        selectedCategory = validCategories.includes(category) ? category : "all";
 
         currentPage = 1;
         chooseProduct();
@@ -1031,7 +1017,7 @@ if(orderForm) {
     chooseProduct();
 });
 
-// Footer 購物須知與配送須知彈出視窗
+// Footer 購物須知和配送須知的視窗
 document.addEventListener("DOMContentLoaded", function() {
 
     const modal = document.getElementById("infoModal");
