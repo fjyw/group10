@@ -319,34 +319,3 @@ footer .copyright {
       justify-content: flex-start;
   }
 }
-
-/* 大螢幕桌機 RWD */
-@media (min-width: 1600px) {
-  header {
-      max-width: 1600px;
-      margin: 0 auto;
-  }
-
-  header nav a,
-  header .utilities a,
-  header .utilities input {
-      font-size: 18px;
-  }
-
-  footer {
-      max-width: 1600px;
-      margin: 50px auto 0;
-  }
-
-  footer h2 {
-      font-size: 26px;
-  }
-
-  footer .footer_info p {
-      font-size: 18px;
-  }
-
-  footer .copyright {
-      font-size: 16px;
-  }
-}
