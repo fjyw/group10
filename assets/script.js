@@ -486,60 +486,86 @@ document.addEventListener("DOMContentLoaded", function() {
     function showCart() {
         const cartList = document.getElementById("cartList");
         const cartTotal = document.getElementById("cartTotal");
-    
+        const cartSubtotal = document.getElementById("cartSubtotal");
+        const cartShipping = document.getElementById("cartShipping");
+
         // 如果目前頁面沒有購物車清單，就不執行
-        if(!cartList || !cartTotal) return;
-    
+        if (!cartList || !cartTotal) return;
+
         // 讀取購物車資料
         const cart = getCartData();
-    
+
         // 購物車沒有商品
-        if(cart.length === 0) {
+        if (cart.length === 0) {
             cartList.innerHTML = "<p>目前購物車沒有商品。</p>";
+
+            if (cartSubtotal) cartSubtotal.textContent = 0;
+            if (cartShipping) cartShipping.textContent = 0;
             cartTotal.textContent = 0;
+
             return;
         }
-    
+
         // 顯示商品資料
         cartList.innerHTML = cart.map(function(item) {
-            const subtotal = item.price * item.quantity;
-    
-        return `
-            <div class="cart_item">
+            const itemSubtotal = item.price * item.quantity;
 
-                <img class="cart_product_image"
-                    src="${item.image}"
-                    alt="${item.name}">
-        
-                <div class="cart_product_info">
-                    <h3>${item.name}</h3>
-                    <p>規格：${item.size}</p>
-                    <p>口味：${item.flavor}</p>
-                    <p>單價：$${item.price}</p>
-        
-                    <div class="cart_quantity">
-                        <span>數量</span>
-                        <button type="button" class="minusCart" data-id="${item.id}" data-size="${item.size}" data-flavor="${item.flavor}">－</button>
-                        <span>${item.quantity}</span>
-                        <button type="button" class="plusCart" data-id="${item.id}" data-size="${item.size}" data-flavor="${item.flavor}">＋</button>
+            return `
+                <div class="cart_item">
+
+                    <img class="cart_product_image"
+                        src="${item.image}"
+                        alt="${item.name}">
+
+                    <div class="cart_product_info">
+                        <h3>${item.name}</h3>
+                        <p>規格：${item.size}</p>
+                        <p>口味：${item.flavor}</p>
+                        <p>單價：$${item.price}</p>
+
+                        <div class="cart_quantity">
+                            <span>數量</span>
+                            <button type="button" class="minusCart"
+                                data-id="${item.id}"
+                                data-size="${item.size}"
+                                data-flavor="${item.flavor}">－</button>
+
+                            <span>${item.quantity}</span>
+
+                            <button type="button" class="plusCart"
+                                data-id="${item.id}"
+                                data-size="${item.size}"
+                                data-flavor="${item.flavor}">＋</button>
+                        </div>
+                    </div>
+
+                    <div class="cart_item_action">
+                        <p class="cart_subtotal">$${itemSubtotal}</p>
+                        <button type="button" class="deleteCart"
+                            data-id="${item.id}"
+                            data-size="${item.size}"
+                            data-flavor="${item.flavor}">
+                            刪除商品
+                        </button>
                     </div>
                 </div>
-        
-                <div class="cart_item_action">
-                    <p class="cart_subtotal">$${subtotal}</p>
-                    <button type="button" class="deleteCart" data-id="${item.id}" data-size="${item.size}" data-flavor="${item.flavor}">
-                        刪除商品
-                    </button>
-                </div>
-            </div>
-        `;
-    }).join("");
-    
-        // 計算所有商品總金額
-        const total = cart.reduce(function(sum, item) {
+            `;
+        }).join("");
+
+        // 計算商品小計
+        const subtotal = cart.reduce(function(sum, item) {
             return sum + item.price * item.quantity;
         }, 0);
-    
+
+        // 計算運費：滿1000免運，未滿1000收120元
+        const shipping = subtotal >= 1000 ? 0 : 120;
+
+        // 計算應付金額
+        const total = subtotal + shipping;
+
+        // 顯示金額
+        if (cartSubtotal) cartSubtotal.textContent = subtotal;
+        if (cartShipping) cartShipping.textContent = shipping;
         cartTotal.textContent = total;
     }
 
@@ -736,69 +762,59 @@ document.addEventListener("DOMContentLoaded", function() {
         });
     }
 
-    // 訂購資訊選宅配到家顯示填地址的欄位，選門市自取的話填地址的欄位會隱藏
-    // 配送方式、地址、日期、表單送出
-    const orderForm = document.getElementById("orderForm");
+    // 配送方式固定宅配、地址、日期、表單送出
+const orderForm = document.getElementById("orderForm");
 
-    if(orderForm) {
-        const delivery = document.getElementById("delivery");
-        const address = document.getElementById("address");
-        const addressCategory = document.getElementById("addressCategory");
+if(orderForm) {
 
-        delivery.addEventListener("change", function() {
-            if(delivery.value === "home") {
-                addressCategory.style.display = "flex";
-                address.required = true;
-            } else if(delivery.value === "store") {
-                addressCategory.style.display = "none";
-                address.required = false;
-                address.value = "";
-            } else {
-                addressCategory.style.display = "flex";
-                address.required = false;
-            }
-        });
+    // 收件地址設為必填
+    const address = document.getElementById("address");
 
-        const orderDate = document.getElementById("date");
-        
-        if(orderDate) {
-            const today = new Date();
-            const year = today.getFullYear();
-            const month = String(today.getMonth() + 1).padStart(2, "0");
-            const day = String(today.getDate()).padStart(2, "0");
-            orderDate.min = `${year}-${month}-${day}`;
+    if(address) {
+        address.required = true;
+    }
+
+    // 設定最早可選的送達日期
+    const orderDate = document.getElementById("date");
+
+    if(orderDate) {
+        const today = new Date();
+        const year = today.getFullYear();
+        const month = String(today.getMonth() + 1).padStart(2, "0");
+        const day = String(today.getDate()).padStart(2, "0");
+        orderDate.min = `${year}-${month}-${day}`;
+    }
+
+    // 表單送出
+    orderForm.addEventListener("submit", function(event) {
+        event.preventDefault();
+
+        // 讀取購物車資料
+        const cart = JSON.parse(localStorage.getItem("cart")) || [];
+
+        // 確認購物車有沒有商品
+        if(cart.length === 0) {
+            alert("購物車目前沒有商品，請先選購商品！");
+            return;
         }
 
-        orderForm.addEventListener("submit", function(event) {
-            event.preventDefault();
-        
-            // 讀取購物車資料
-            const cart = JSON.parse(localStorage.getItem("cart")) || [];
-        
-            // 確認購物車有沒有商品
-            if(cart.length === 0) {
-                alert("購物車目前沒有商品，請先選購商品！");
-                return;
-            }
-        
-            // 前往付款頁面
-            // 儲存收件資訊
-            const orderInfo = {
-                recipient: document.getElementById("recipient").value,
-                phone: document.getElementById("phone").value,
-                email: document.getElementById("email").value,
-                delivery: document.getElementById("delivery").value,
-                address: document.getElementById("address").value,
-                date: document.getElementById("date").value,
-                other: document.getElementById("other").value
-            };
+        // 儲存收件資訊
+        const orderInfo = {
+            recipient: document.getElementById("recipient").value,
+            phone: document.getElementById("phone").value,
+            email: document.getElementById("email").value,
+            delivery: "home",
+            address: document.getElementById("address").value,
+            date: document.getElementById("date").value,
+            other: document.getElementById("other").value
+        };
 
-            localStorage.setItem("orderInfo", JSON.stringify(orderInfo));
+        localStorage.setItem("orderInfo", JSON.stringify(orderInfo));
 
-            // 前往付款頁面
-            window.location.href = "Checkout.html";
-        });
-    }
+        // 前往付款頁面
+        window.location.href = "Checkout.html";
+    });
+}
 
     // 取得搜尋欄、商品分類、清除條件、排序選單
     const search = document.getElementById("search");
