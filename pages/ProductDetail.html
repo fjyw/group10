@@ -91,23 +91,114 @@
 
   <script>
     const CART_KEY = "cart";
-    const teaLinks = { "抹茶": "ProductDetail.html?id=3&flavor=抹茶", "焙茶": "ProductDetail.html?id=3&flavor=焙茶" };
+    const IMG_DIR = "../assets/images/";
+
     const goods = [
-      { id: 1, name: "無麩質減糖生乳捲", img: "../assets/images/product1.jpg", price1: 90, label1: "單片", price2: 500, label2: "整條", flavors: ["原味", "抹茶", "焙茶"], flavorLinks: teaLinks, tag: "減糖、無麩質", desc: "採用純米粉取代傳統麵粉，搭配減糖鮮奶油，口感綿密清爽。", reviews: [["陳小姐", 5, "無麩質版本吃起來完全不乾，減糖鮮奶油非常清爽。"], ["林先生", 5, "家裡有麩質過敏的長輩，終於能安心一起吃生乳捲。"], ["周同學", 4, "退冰十分鐘再切口感最好，配黑咖啡剛剛好。"]] },
-      { id: 2, name: "北海道鮮乳生乳捲", img: "../assets/images/product2.jpg", price1: 85, label1: "單片", price2: 450, label2: "整條", flavors: ["原味", "抹茶", "焙茶"], flavorLinks: teaLinks, tag: "店家推薦、季節限定", desc: "使用北海道鮮乳製作濃醇內餡，搭配鬆軟戚風蛋糕體。", reviews: [["王太太", 5, "奶香濃郁但不膩口，小朋友一次可以吃兩片。"], ["許小姐", 5, "蛋糕體很蓬鬆，鮮乳內餡像在吃霜淇淋。"], ["趙先生", 5, "冰冷凍半退冰吃起來超驚艷，回購第二次了。"]] },
-      { id: 3, name: "日式茶香生乳捲", img: "../assets/images/product3.jpg", price1: 80, label1: "單片", price2: 480, label2: "整條", flavors: ["抹茶", "焙茶", "伯爵"], tag: "減糖、無麩質", desc: "嚴選日式茶粉融入蛋糕與鮮奶油中，茶香回甘。", reviews: [["葉小姐", 5, "抹茶尾韻帶點微苦回甘，不是死甜的那種。"], ["吳先生", 5, "焙茶香氣很突出，配熱煎茶很搭。"], ["劉同學", 4, "伯爵茶味很優雅，推薦給喜歡茶系甜點的人。"]] },
-      { id: 4, name: "黑糖風味生乳捲", img: "../assets/images/product4.jpg", price1: 90, label1: "單片", price2: 490, label2: "整條", flavors: ["黑糖"], tag: "店家推薦", desc: "黑糖香氣搭配滑順鮮奶油，溫潤不膩。", reviews: [["蔡小姐", 5, "黑糖味道很溫潤順口，長輩一吃就愛上。"], ["張先生", 5, "不會太甜，黑糖與鮮奶油比例拿捏得很好。"], ["郭小姐", 5, "冷藏隔天吃風味更融合，下午茶首選。"]] },
-      { id: 5, name: "手作巴斯克蛋糕", img: "../assets/images/product5.png", price1: 680, label1: "6吋", price2: 880, label2: "8吋", flavors: ["原味", "抹茶", "巧克力"], tag: "減糖、店家推薦", desc: "高溫烘烤焦香外層，內裡半熟綿密滑順。", reviews: [["鄭小姐", 5, "表層焦香微苦，裡面滑順綿密，口感層次很棒。"], ["謝先生", 5, "慶生買了 8 吋，大家一致說比外面咖啡廳好吃。"], ["何小姐", 4, "巧克力口味濃郁不厚重，減糖吃起來沒負擔。"]] },
-      { id: 6, name: "經典糖霜蛋糕", img: "../assets/images/product6.png", price1: 610, label1: "6吋", price2: 780, label2: "8吋", flavors: ["檸檬", "伯爵", "巧克力"], tag: "無麩質", desc: "紮實濕潤磅蛋糕體淋上薄脆糖霜。", reviews: [["蘇小姐", 5, "檸檬糖霜酸甜剛好，外層脆脆的口感很加分。"], ["彭先生", 5, "磅蛋糕體不會乾硬，常溫回溫一下超香。"], ["賴太太", 5, "伯爵香氣迷人，帶去野餐大家都問哪家買的。"]] },
-      { id: 7, name: "法式手作甜塔", img: "../assets/images/product7.png", price1: 750, label1: "6吋", price2: 950, label2: "8吋", flavors: ["巧克力", "檸檬", "乳酪"], tag: "無麩質、季節限定", desc: "香酥塔皮搭配滑順內餡。", reviews: [["江小姐", 5, "塔皮烤得很酥香，切開不會馬上散掉。"], ["洪先生", 5, "乳酪內餡細緻，搭配塔皮的奶香很順口。"], ["潘同學", 4, "檸檬塔酸度夠味，夏天吃很消暑。"]] },
-      { id: 8, name: "經典茶香蛋糕", img: "../assets/images/product8.png", price1: 600, label1: "6吋", price2: 800, label2: "8吋", flavors: ["伯爵", "焙茶", "抹茶"], tag: "減糖、無麩質", desc: "茶葉研磨入糕體，充滿淡雅茶香。", reviews: [["廖小姐", 5, "每一口都吃得到茶葉細末的香氣，非常耐吃。"], ["戴先生", 5, "減糖設計很貼心，單吃不配飲料也不膩。"], ["朱小姐", 5, "焙茶口味溫和順口，很適合拿來送長輩。"]] },
-      { id: 9, name: "手工鑽石餅乾", img: "../assets/images/product9.png", price1: 150, label1: "小包", price2: 390, label2: "大包", flavors: ["伯爵", "奶油", "巧克力"], tag: "店家推薦", desc: "外圈裹上細砂糖，酥脆帶有奶油香氣。", reviews: [["胡同學", 5, "外圈砂糖顆粒咬起來喀滋喀滋，超涮嘴。"], ["鍾小姐", 5, "奶油香氣很純粹，放在辦公室一下子就被搶光。"], ["莊先生", 4, "大包份量很夠，夾鏈包裝保存方便。"]] },
-      { id: 10, name: "法式手工沙布列", img: "../assets/images/product10.png", price1: 160, label1: "小包", price2: 410, label2: "大包", flavors: ["海鹽可可", "奶油", "抹茶"], tag: "季節限定", desc: "微鹹海鹽襯托奶油與可可風味。", reviews: [["蕭小姐", 5, "海鹽可可鹹甜平衡得超好，可可味很濃厚。"], ["呂先生", 5, "質地酥鬆化口，配美式咖啡很享受。"], ["田小姐", 5, "抹茶沙布列不會太甜，茶香停留在嘴裡很久。"]] },
-      { id: 11, name: "無麩質手工餅乾", img: "../assets/images/product11.png", price1: 180, label1: "小包", price2: 480, label2: "大包", flavors: ["原味", "巧克力", "蔓越莓"], tag: "無麩質", desc: "專為無麩質飲食設計，酥香不刮口。", reviews: [["曾太太", 5, "無麩質餅乾通常容易粉粉的，這款意外酥脆。"], ["孫小姐", 5, "蔓越莓果乾給得很大方，酸甜很好吃。"], ["羅先生", 4, "買給小孩當點心很放心，成分單純。"]] },
-      { id: 12, name: "減糖手工曲奇", img: "../assets/images/product12.png", price1: 150, label1: "小包", price2: 390, label2: "大包", flavors: ["巧克力", "抹茶", "奶油"], tag: "減糖、季節限定", desc: "低糖配方依然保有入口即化的綿酥口感。", reviews: [["丁小姐", 5, "真的入口即化，減糖版吃多也不會覺得負擔。"], ["涂先生", 5, "巧克力曲奇香濃不膩，一下就嗑掉半包。"], ["沈同學", 5, "奶油口味很經典，追劇必備點心。"]] },
-      { id: 13, name: "綜合手作甜點禮盒", img: "../assets/images/product13.png", price1: 1100, label1: "小盒", price2: 1500, label2: "大盒", flavors: ["固定內容"], tag: "店家推薦", desc: "精選人氣生乳捲與手工餅乾組合，送禮體面。", reviews: [["魏小姐", 5, "禮盒設計很有質感，送客戶非常體面。"], ["袁先生", 5, "一次可以吃到生乳捲跟多種餅乾，很划算。"], ["方太太", 5, "包裝防護做得很到位，宅配來完全沒碎。"]] },
-      { id: 14, name: "生乳捲雙享禮盒", img: "../assets/images/product14.png", price1: 1100, label1: "小盒", price2: 1500, label2: "大盒", flavors: ["原味", "抹茶", "焙茶"], tag: "季節限定、減糖", desc: "一次擁有兩條人氣生乳捲。", reviews: [["馮小姐", 5, "家庭聚會買雙享禮盒剛剛好，兩種口味都滿足。"], ["宋先生", 5, "冷凍宅配很新鮮，提袋也很漂亮。"], ["曹小姐", 5, "原味搭抹茶最受歡迎，下次節日再回購。"]] },
-      { id: 15, name: "季節限定茶香禮盒", img: "../assets/images/product15.png", price1: 650, label1: "小盒", price2: 950, label2: "大盒", flavors: ["固定內容"], tag: "季節限定、減糖", desc: "集結抹茶、焙茶與伯爵系列茶香甜點。", reviews: [["施小姐", 5, "茶控一定會愛這盒，三種茶香各有特色。"], ["柯先生", 4, "送給喜歡喝茶的朋友，對方說非常合口味。"], ["余太太", 5, "甜度控制得很剛好，配烏龍茶超絕配。"]] }
+      {
+        id: 1, name: "無麩質減糖生乳捲", img: "product1.jpg",
+        flavorImgs: { "原味": "product1.jpg", "抹茶": "product1_matcha.png", "焙茶": "product1_roastedtea.jpg" },
+        price1: 90, label1: "單片", price2: 500, label2: "整條", flavors: ["原味", "抹茶", "焙茶"],
+        tag: "減糖、無麩質", desc: "採用純米粉取代傳統麵粉，搭配減糖鮮奶油，口感綿密清爽。",
+        reviews: [["陳小姐", 5, "無麩質版本吃起來完全不乾，減糖鮮奶油非常清爽。"], ["林先生", 5, "家裡有麩質過敏的長輩，終於能安心一起吃生乳捲。"], ["周同學", 4, "退冰十分鐘再切口感最好，配黑咖啡剛剛好。"]]
+      },
+      {
+        id: 2, name: "北海道鮮乳生乳捲", img: "product2.jpg",
+        flavorImgs: { "原味": "product2.jpg", "抹茶": "product2_matcha.jpg", "焙茶": "product2_roastedtea.jpg" },
+        price1: 85, label1: "單片", price2: 450, label2: "整條", flavors: ["原味", "抹茶", "焙茶"],
+        tag: "店家推薦、季節限定", desc: "使用北海道鮮乳製作濃醇內餡，搭配鬆軟戚風蛋糕體。",
+        reviews: [["王太太", 5, "奶香濃郁但不膩口，小朋友一次可以吃兩片。"], ["許小姐", 5, "蛋糕體很蓬鬆，鮮乳內餡像在吃霜淇淋。"], ["趙先生", 5, "冰冷凍半退冰吃起來超驚艷，回購第二次了。"]]
+      },
+      {
+        id: 3, name: "日式茶香生乳捲", img: "product3.jpg",
+        flavorImgs: { "抹茶": "product3.jpg", "焙茶": "product3_earlgrey.jpg", "伯爵": "product3_roastedtea.jpg" },
+        price1: 80, label1: "單片", price2: 480, label2: "整條", flavors: ["抹茶", "焙茶", "伯爵"],
+        tag: "減糖、無麩質", desc: "嚴選日式茶粉融入蛋糕與鮮奶油中，茶香回甘。",
+        reviews: [["葉小姐", 5, "抹茶尾韻帶點微苦回甘，不是死甜的那種。"], ["吳先生", 5, "焙茶香氣很突出，配熱煎茶很搭。"], ["劉同學", 4, "伯爵茶味很優雅，推薦給喜歡茶系甜點的人。"]]
+      },
+      {
+        id: 4, name: "黑糖風味生乳捲", img: "product4.jpg",
+        flavorImgs: { "黑糖": "product4.jpg" },
+        price1: 90, label1: "單片", price2: 490, label2: "整條", flavors: ["黑糖"],
+        tag: "店家推薦", desc: "黑糖香氣搭配滑順鮮奶油，溫潤不膩。",
+        reviews: [["蔡小姐", 5, "黑糖味道很溫潤順口，長輩一吃就愛上。"], ["張先生", 5, "不會太甜，黑糖與鮮奶油比例拿捏得很好。"], ["郭小姐", 5, "冷藏隔天吃風味更融合，下午茶首選。"]]
+      },
+      {
+        id: 5, name: "手作巴斯克蛋糕", img: "product5.png",
+        flavorImgs: { "原味": "product5.png", "抹茶": "product5_matcha.jpg", "巧克力": "product5_chocolate.jpg" },
+        price1: 680, label1: "6吋", price2: 880, label2: "8吋", flavors: ["原味", "抹茶", "巧克力"],
+        tag: "減糖、店家推薦", desc: "高溫烘烤焦香外層，內裡半熟綿密滑順。",
+        reviews: [["鄭小姐", 5, "表層焦香微苦，裡面滑順綿密，口感層次很棒。"], ["謝先生", 5, "慶生買了 8 吋，大家一致說比外面咖啡廳好吃。"], ["何小姐", 4, "巧克力口味濃郁不厚重，減糖吃起來沒負擔。"]]
+      },
+      {
+        id: 6, name: "經典糖霜蛋糕", img: "product6.png",
+        flavorImgs: { "檸檬": "product6.png", "伯爵": "product6_earlgrey.jpg", "巧克力": "product6_chocolate.jpg" },
+        price1: 610, label1: "6吋", price2: 780, label2: "8吋", flavors: ["檸檬", "伯爵", "巧克力"],
+        tag: "無麩質", desc: "紮實濕潤磅蛋糕體淋上薄脆糖霜。",
+        reviews: [["蘇小姐", 5, "檸檬糖霜酸甜剛好，外層脆脆的口感很加分。"], ["彭先生", 5, "磅蛋糕體不會乾硬，常溫回溫一下超香。"], ["賴太太", 5, "伯爵香氣迷人，帶去野餐大家都問哪家買的。"]]
+      },
+      {
+        id: 7, name: "法式手作甜塔", img: "product7.png",
+        flavorImgs: { "乳酪": "product7_cheese.jpg", "巧克力": "product7_chocolate.jpg", "檸檬": "product7.png" },
+        price1: 750, label1: "6吋", price2: 950, label2: "8吋", flavors: ["巧克力", "檸檬", "乳酪"],
+        tag: "無麩質、季節限定", desc: "香酥塔皮搭配滑順內餡。",
+        reviews: [["江小姐", 5, "塔皮烤得很酥香，切開不會馬上散掉。"], ["洪先生", 5, "乳酪內餡細緻，搭配塔皮的奶香很順口。"], ["潘同學", 4, "檸檬塔酸度夠味，夏天吃很消暑。"]]
+      },
+      {
+        id: 8, name: "經典茶香蛋糕", img: "product8.png",
+        flavorImgs: { "伯爵": "product8.png", "焙茶": "product8_roastedtea.jpg", "抹茶": "product8_matcha.jpg" },
+        price1: 600, label1: "6吋", price2: 800, label2: "8吋", flavors: ["伯爵", "焙茶", "抹茶"],
+        tag: "減糖、無麩質", desc: "茶葉研磨入糕體，充滿淡雅茶香。",
+        reviews: [["廖小姐", 5, "每一口都吃得到茶葉細末的香氣，非常耐吃。"], ["戴先生", 5, "減糖設計很貼心，單吃不配飲料也不膩。"], ["朱小姐", 5, "焙茶口味溫和順口，很適合拿來送長輩。"]]
+      },
+      {
+        id: 9, name: "手工鑽石餅乾", img: "product9.png",
+        flavorImgs: { "奶油": "product9.png", "伯爵": "product9_earlgrey.jpg", "巧克力": "product9_chocolate.jpg" },
+        price1: 150, label1: "小包", price2: 390, label2: "大包", flavors: ["伯爵", "奶油", "巧克力"],
+        tag: "店家推薦", desc: "外圈裹上細砂糖，酥脆帶有奶油香氣。",
+        reviews: [["胡同學", 5, "外圈砂糖顆粒咬起來喀滋喀滋，超涮嘴。"], ["鍾小姐", 5, "奶油香氣很純粹，放在辦公室一下子就被搶光。"], ["莊先生", 4, "大包份量很夠，夾鏈包裝保存方便。"]]
+      },
+      {
+        id: 10, name: "法式手工沙布列", img: "product10.png",
+        flavorImgs: { "奶油": "product10.png", "抹茶": "product10_matcha.jpg", "海鹽可可": "product10_seasaltcocoa.jpg" },
+        price1: 160, label1: "小包", price2: 410, label2: "大包", flavors: ["海鹽可可", "奶油", "抹茶"],
+        tag: "季節限定", desc: "微鹹海鹽襯托奶油與可可風味。",
+        reviews: [["蕭小姐", 5, "海鹽可可鹹甜平衡得超好，可可味很濃厚。"], ["呂先生", 5, "質地酥鬆化口，配美式咖啡很享受。"], ["田小姐", 5, "抹茶沙布列不會太甜，茶香停留在嘴裡很久。"]]
+      },
+      {
+        id: 11, name: "無麩質手工餅乾", img: "product11.png",
+        flavorImgs: { "巧克力": "product11.png", "原味": "product11_origin.jpg", "蔓越莓": "product11_cranberry.jpg" },
+        price1: 180, label1: "小包", price2: 480, label2: "大包", flavors: ["原味", "巧克力", "蔓越莓"],
+        tag: "無麩質", desc: "專為無麩質飲食設計，酥香不刮口。",
+        reviews: [["曾太太", 5, "無麩質餅乾通常容易粉粉的，這款意外酥脆。"], ["孫小姐", 5, "蔓越莓果乾給得很大方，酸甜很好吃。"], ["羅先生", 4, "買給小孩當點心很放心，成分單純。"]]
+      },
+      {
+        id: 12, name: "減糖手工曲奇", img: "product12.png",
+        flavorImgs: { "奶油": "product12.png", "巧克力": "product12_chocolate.jpg", "抹茶": "product12_matcha.jpg" },
+        price1: 150, label1: "小包", price2: 390, label2: "大包", flavors: ["巧克力", "抹茶", "奶油"],
+        tag: "減糖、季節限定", desc: "低糖配方依然保有入口即化的綿酥口感。",
+        reviews: [["丁小姐", 5, "真的入口即化，減糖版吃多也不會覺得負擔。"], ["涂先生", 5, "巧克力曲奇香濃不膩，一下就嗑掉半包。"], ["沈同學", 5, "奶油口味很經典，追劇必備點心。"]]
+      },
+      {
+        id: 13, name: "綜合手作甜點禮盒", img: "product13.png",
+        flavorImgs: { "固定內容": "product13.png" },
+        price1: 1100, label1: "小盒", price2: 1500, label2: "大盒", flavors: ["固定內容"],
+        tag: "店家推薦", desc: "精選人氣生乳捲與手工餅乾組合，送禮體面。",
+        reviews: [["魏小姐", 5, "禮盒設計很有質感，送客戶非常體面。"], ["袁先生", 5, "一次可以吃到生乳捲跟多種餅乾，很划算。"], ["方太太", 5, "包裝防護做得很到位，宅配來完全沒碎。"]]
+      },
+      {
+        id: 14, name: "生乳捲雙享禮盒", img: "product14.png",
+        flavorImgs: { "原味": "product14.png", "抹茶": "product14_matcha.png", "焙茶": "product14_roastedtea.png" },
+        price1: 1100, label1: "小盒", price2: 1500, label2: "大盒", flavors: ["原味", "抹茶", "焙茶"],
+        tag: "季節限定、減糖", desc: "一次擁有兩條人氣生乳捲。",
+        reviews: [["馮小姐", 5, "家庭聚會買雙享禮盒剛剛好，兩種口味都滿足。"], ["宋先生", 5, "冷凍宅配很新鮮，提袋也很漂亮。"], ["曹小姐", 5, "原味搭抹茶最受歡迎，下次節日再回購。"]]
+      },
+      {
+        id: 15, name: "季節限定茶香禮盒", img: "product15.png",
+        flavorImgs: { "固定內容": "product15.png" },
+        price1: 650, label1: "小盒", price2: 950, label2: "大盒", flavors: ["固定內容"],
+        tag: "季節限定、減糖", desc: "集結抹茶、焙茶與伯爵系列茶香甜點。",
+        reviews: [["施小姐", 5, "茶控一定會愛這盒，三種茶香各有特色。"], ["柯先生", 4, "送給喜歡喝茶的朋友，對方說非常合口味。"], ["余太太", 5, "甜度控制得很剛好，配烏龍茶超絕配。"]]
+      }
     ];
 
     const getCart = () => { try { return JSON.parse(localStorage.getItem(CART_KEY)) || []; } catch { return []; } };
@@ -119,14 +210,22 @@
     $(function () {
       const params = new URLSearchParams(window.location.search);
       const item = goods.find(g => g.id === parseInt(params.get("id"), 10)) || goods[0];
-      const currentFlavor = item.flavors.includes(params.get("flavor")) ? params.get("flavor") : item.flavors[0];
-      const imgUrl = (item.flavorImgs && item.flavorImgs[currentFlavor]) || item.img;
+      let currentFlavor = item.flavors.includes(params.get("flavor")) ? params.get("flavor") : item.flavors[0];
+      const fallbackSrc = IMG_DIR + item.img;
+
+      const setImgByFlavor = (flavor) => {
+        const file = (item.flavorImgs && item.flavorImgs[flavor]) || item.img;
+        const imgUrl = IMG_DIR + file;
+        $("#pImg").off("error").on("error", function () {
+          if ($(this).attr("src") !== fallbackSrc) $(this).attr("src", fallbackSrc);
+        }).attr("src", imgUrl);
+      };
 
       $("#pName, #pNamePath").text(item.name);
       $("#pTag").text("特色：" + item.tag);
       $("#pDesc, #tabDesc").text(item.desc);
       $("#pPrice").text("$" + item.price2);
-      $("#pImg").off("error").on("error", function () { if (this.src.indexOf(item.img.slice(2)) === -1) $(this).attr("src", item.img); }).attr("src", imgUrl);
+      setImgByFlavor(currentFlavor);
       $("#t3").html(item.reviews.map(([u, s, t]) => `<div class="review_box"><b>${u} (${s}星)</b>：${t}</div>`).join(""));
       saveCart(getCart());
 
@@ -141,7 +240,13 @@
         item.flavors.map(f => `<button type="button" class="opt_btn flav_b${f === currentFlavor ? " on" : ""}" data-flavor="${f}">${f}</button>`).join("")
       ).on("click", ".flav_b", function () {
         const f = $(this).data("flavor");
-        location.href = (item.flavorLinks && item.flavorLinks[f]) || `ProductDetail.html?id=${item.id}&flavor=${encodeURIComponent(f)}`;
+        currentFlavor = f;
+        $(".flav_b").removeClass("on");
+        $(this).addClass("on");
+        setImgByFlavor(f);
+        const nextUrl = new URL(window.location.href);
+        nextUrl.searchParams.set("flavor", f);
+        history.replaceState(null, "", nextUrl.toString());
       });
 
       $("#minusBtn").click(() => { const n = +$("#qty").val(); if (n > 1) $("#qty").val(n - 1); });
